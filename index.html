@@ -656,7 +656,7 @@ async function syncSummaries() {
 async function q(p) { const r = await p; if (r.error) throw r.error; return r.data; }
 const ERR_KEYS = ['no_access', 'group_full', 'event_full', 'owner_cannot_leave', 'not_allowed', 'not_attending'];
 function errMsg(e) { const m = String(e?.message || e || ''); const k = ERR_KEYS.find(x => m.includes(x)); return k ? tt('err_' + k) : tt('offline'); }
-function fail(e) { console.error(e); alert(errMsg(e)); }
+function fail(e) { console.error(e); const m = errMsg(e); alert(m === tt('offline') ? m + '\n\n[' + (e?.code || '') + '] ' + (e?.message || e) : m); }
 
 async function loadOfficial() {
   try {
@@ -1864,7 +1864,7 @@ render();
 if (CLOUD) {
   (async () => {
     await loadOfficial();
-    try { await loadAccount(); } catch (e) { console.error(e); alert(tt('offline')); }
+    try { await loadAccount(); } catch (e) { console.error(e); alert(tt('offline') + '\n\n[' + (e?.code || '') + '] ' + (e?.message || e)); }
     authReady = true; render(); afterLogin();
   })();
   sb.auth.onAuthStateChange(evt => {
@@ -1872,7 +1872,7 @@ if (CLOUD) {
     setTimeout(async () => {
       if (evt === 'SIGNED_OUT') { me = null; resetCaches(); }
       const wasId = me && me.id;
-      try { await loadAccount(); } catch (e) { console.error(e); alert(tt('offline')); }
+      try { await loadAccount(); } catch (e) { console.error(e); alert(tt('offline') + '\n\n[' + (e?.code || '') + '] ' + (e?.message || e)); }
       if (me && me.id !== wasId) resetCaches();
       authReady = true;
       if (evt === 'SIGNED_IN' && view.name === 'account') go('groups'); else render();
