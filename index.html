@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ko" spellcheck="false">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Golf.Paper</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+:root{
+  --dk:#0b3f33; --dk2:#1d5a49; --lt:#e6f2ea; --line:#c9d6cd; --ink:#1b1b1b;
+  --red:#d6342c; --bg:#f6f8f6; --muted:#7a8a80; --total:#fbfaf0;
+  --gold:#f0a500; --gold-ink:#9a6700; --gold-bg:#ffe9a8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  -webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font-family:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+.top{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:#f4f5f4}
+.topbar{background:#f4f5f4;border-bottom:1px solid #e1e4e1;font-size:13px}
+.topbar .wrap{display:flex;align-items:center;justify-content:flex-end;gap:4px;height:36px}
+.toplinks{display:flex;align-items:center}
+.toplinks a{color:#555;text-decoration:none;cursor:pointer;padding:4px 12px;font-size:13px;position:relative}
+.toplinks a+a::before{content:'';position:absolute;left:0;top:50%;height:11px;margin-top:-5px;border-left:1px solid #ccc}
+.toplinks a:hover,.toplinks a.on{color:var(--dk);font-weight:700}
+.langseg{display:inline-flex;border:1px solid #cfd5cf;border-radius:999px;overflow:hidden;margin-left:8px;background:#fff}
+.langseg button{background:transparent;color:#666;border:0;padding:3px 11px;font-size:12.5px;font-weight:600}
+.langseg button.on{background:var(--dk);color:#fff}
+.sstat{font-size:12px;color:#777;white-space:nowrap;margin-right:auto}
+.sstat.fail{color:var(--red);font-weight:700}
+.mainbar{background:var(--dk);color:#fff;transition:background .2s}
+.mainbar .wrap{display:flex;align-items:stretch;height:72px}
+.logo{display:block;height:34px;width:auto;cursor:pointer;flex:0 0 auto;align-self:center;margin-right:26px}
+.top nav{display:flex;align-items:stretch;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.top nav button{flex:1 1 0;min-width:92px;white-space:nowrap;background:transparent;color:#e3efe8;border:0;border-left:1px solid rgba(255,255,255,.16);border-radius:0;padding:0 6px;font-size:16.5px;font-weight:700}
+.top nav button:last-child{border-right:1px solid rgba(255,255,255,.16)}
+.top nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+.top nav button.on{background:var(--dk2);color:#fff;box-shadow:inset 0 -4px 0 #fff}
+@media (max-width:620px){.wrap{padding:0 10px}.mainbar .wrap{height:54px}.logo{height:22px;margin-right:10px}.top nav button{min-width:62px;font-size:13.5px;padding:0 6px}
+  .sstat{display:none}.sstat.fail{display:inline}.toplinks a{padding:4px 8px;font-size:12px}.langseg button{padding:3px 8px;font-size:12px}.topbar .wrap{height:32px}}
+/* 영어일 때 긴 메뉴(친구·그룹)는 글자 길이에 맞춤 */
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--bg);border-top:1px solid var(--line)}
+.foot .wrap{display:flex;gap:14px;align-items:center;height:36px;font-size:12.5px;color:var(--muted)}
+main{padding-bottom:70px !important}
+.foot a{color:var(--muted);cursor:pointer;text-decoration:underline}
+.tabbar{display:none}
+.csearch{display:flex;align-items:center;gap:8px;margin:12px 0 0}
+.csearch input{max-width:360px}
+/* ===== 모바일 ===== */
+.msc{min-width:0 !important;table-layout:fixed}
+.msc th,.msc td{height:46px}
+.msc col.m-h{width:54px} .msc col.m-p{width:40px} .msc col.m-s{width:auto} .msc col.m-t{width:52px}
+.msc td.mh{line-height:1.05;background:var(--lt)}
+.msc td.mh b{font-size:17px;color:var(--dk)}
+.msc td.mh small{display:block;font-size:10px;color:var(--muted);font-weight:500}
+.msc td.mp{font-weight:600;color:#4f6b5d;background:var(--lt)}
+.msc tr.mtot td{background:var(--total);font-weight:800;height:50px}
+.msc td.inp input{min-height:46px}
+@media (max-width:620px){
+  .top nav{display:none}
+  .mainbar .wrap{height:50px}
+  .logo{height:24px}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(58px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 10px rgba(0,0,0,.05)}
+  .tabbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;padding:7px 0 6px;color:#8a958f;font-size:11px;font-weight:600}
+  .tabbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar button.on{color:var(--dk)}
+  .tabbar button.on span{font-weight:800}
+  main{padding-bottom:calc(110px + env(safe-area-inset-bottom)) !important}
+  .foot{bottom:calc(58px + env(safe-area-inset-bottom))}
+  .foot .wrap{height:30px;font-size:12px}
+  h2{font-size:19px}
+  .card.list-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"d s h" "n s h";column-gap:10px;row-gap:2px}
+  .list-item .date{grid-area:d;min-width:0;font-size:13px;color:var(--muted)}
+  .list-item>.ri,.list-item>.sub{grid-area:n}
+  .list-item .score{grid-area:s;margin:0}
+  .list-item .hc{grid-area:h;min-width:58px}
+  .cr{display:inline-block}
+  .rsum .k{flex:1}
+  .btn{padding:10px 12px}
+  .filters{gap:8px}.filters label{flex:1}.filters select{min-width:0;width:100%}
+  .csearch input{max-width:none}
+  .toolbar .row .btn{flex:1;justify-content:center;white-space:nowrap;font-size:13px;padding:10px 6px}
+}
+@media (max-width:900px){.top nav button{white-space:normal;line-height:1.15;font-size:15px;min-width:0}}
+body.orange{--dk:#d9480f;--dk2:#f76707;--lt:#fff0e4;--line:#efd4c0;--bg:#fbf7f3;--total:#fffaf3}
+/* 설명 아이콘 (마우스를 올리면 설명) */
+.info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1.6px solid #8a978f;color:#6c7a72;
+  font:700 11px/1 Georgia,"Times New Roman",serif;font-style:italic;cursor:help;vertical-align:3px;margin-left:7px;outline:none}
+.info:hover,.info:focus{border-color:var(--dk);color:var(--dk)}
+.info .tip{display:none;position:absolute;top:25px;left:-14px;z-index:40;width:max-content;max-width:min(340px,82vw);background:#1e2723;color:#fff;
+  font:500 13px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-style:normal;padding:10px 13px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:left;white-space:normal;letter-spacing:0}
+.info .tip b{color:#ffd76a}
+.info:hover .tip,.info:focus .tip{display:block}
+main{max-width:980px;margin:0 auto;padding:18px 14px 80px}
+@media (max-width:620px){main{padding:14px 10px 80px}}
+h2{font-size:18px;margin:6px 0 12px}
+.btn{background:var(--dk);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.btn:disabled{opacity:.6}
+.btn.ghost{background:#fff;color:var(--dk);border:1px solid var(--line)}
+.btn.danger{background:#fff;color:var(--red);border:1px solid #efc4c1}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.list-item{display:flex;align-items:center;gap:12px;cursor:pointer}
+.list-item .date{font-weight:700;min-width:92px}
+.list-item .sub{color:var(--muted);font-size:13px}
+.list-item .score{margin-left:auto;font-size:22px;font-weight:800;color:var(--dk);text-align:center}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=date],input[type=number],input[type=email],input[type=password],input[type=search],select,textarea{
+  font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;width:100%}
+input::placeholder{text-transform:none}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--lt);color:var(--dk);vertical-align:2px}
+
+/* ---- scorecard ---- */
+.sc-title{display:flex;align-items:baseline;gap:8px;margin:18px 0 6px;flex-wrap:wrap}
+.sc-title b{font-size:19px;color:var(--dk)}
+.sc-title small{letter-spacing:.08em;color:#6b6b6b;font-size:11px}
+.sc-wrap{overflow-x:auto;border:2px solid var(--dk);border-radius:8px;background:#fff}
+table.sc{border-collapse:collapse;width:100%;min-width:720px;table-layout:fixed}
+.sc th,.sc td{border:1px solid var(--line);text-align:center;padding:0;height:34px;font-size:14px}
+.sc col.lab{width:120px} .sc col.tot{width:66px}
+.sc th.lab,.sc td.lab{position:sticky;left:0;z-index:2;background:#fff;font-weight:700;font-size:13px;white-space:nowrap;padding:0 8px}
+.sc thead th{background:var(--dk);color:#fff;font-size:16px;font-weight:800;height:36px;border-color:#24584a}
+.sc thead th.lab{background:var(--dk);color:#fff;font-size:13px}
+.sc tr.info td{background:var(--lt);font-weight:600}
+.sc tr.info td.lab{background:var(--lt)}
+.sc tr.info.par td{font-weight:500;font-size:13px}
+.sc td.tot{background:var(--total);font-weight:700}
+.sc tr.big td{height:48px}
+.sc tr.big td.lab{font-size:15px}
+.sc tr.sec td{border-top:2px solid var(--dk)}
+.sc tr.tg td{height:44px}
+.sc td.tap{cursor:pointer;font-family:inherit;font-weight:600;font-size:22px}
+.sc td.tap:active{background:#f1f6f2}
+.sc td.hatch{background:repeating-linear-gradient(135deg,#f2f2f2 0 5px,#d9d9d9 5px 6px);cursor:default}
+.O{color:var(--dk)} .X{color:#222}
+.sc td.inp input{border:0;width:100%;height:100%;min-height:44px;text-align:center;background:transparent;border-radius:0;padding:0;
+  font-family:inherit;font-weight:600;font-size:22px;color:var(--ink)}
+.sc td.inp.score input{font-size:24px}
+.sc td.inp input:focus{outline:2px solid var(--dk2);outline-offset:-2px;background:#f4faf6}
+.sc td.inp input.bad{background:#fdecea}
+.tot-sub{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.hc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;border-radius:10px;background:var(--gold-bg);color:var(--gold-ink);padding:4px 8px;line-height:1.1}
+.hc small{font-size:10.5px;font-weight:600}
+.hc b{font-size:17px;font-weight:800}
+.cr{font-size:12px;color:var(--muted);font-weight:600;margin-left:4px}
+.rsum{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.rsum .k{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;text-align:center;line-height:1.15}
+.rsum .k small{display:block;font-size:11px;color:var(--muted)}
+.rsum .k b{font-size:20px;color:var(--dk)}
+.rsum .k.gold{background:var(--gold-bg);border-color:#f3cf6a}.rsum .k.gold b{color:var(--gold-ink)}
+.hint{font-size:12px;color:var(--muted);margin:6px 2px 0}
+
+/* ---- 기록 ---- */
+.sec-h{font-size:16px;font-weight:800;color:var(--dk);margin:24px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:8px 14px;font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--dk);color:#fff;font-weight:700}
+.seg button:disabled{opacity:.45;cursor:default}
+.rec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.rec-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:6px}
+.rec-head .name{font-weight:700;font-size:15px;margin-right:auto}
+.rec-head .stat{text-align:right}
+.rec-head .stat b{display:block;font-size:26px;color:var(--red);line-height:1.1}
+.rec-head .metric-name{font-size:19px;font-weight:800}
+.recgrid .rec-head{align-items:center}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:inherit}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 0 4px}
+.legend i{display:inline-block;vertical-align:middle;margin-right:5px}
+.lg-avg{width:18px;border-top:2px dashed var(--red)}
+.lg-hcp{width:18px;border-top:3px solid var(--gold)}
+.lg-best{width:11px;height:11px;border-radius:50%;background:#ffc21a;border:2px solid var(--gold-ink)}
+.vals{display:flex;gap:4px;overflow-x:auto;font-size:12px;color:var(--muted);padding-top:4px}
+.vals span{flex:0 0 auto;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:#fafcfa}
+.vals span b{color:var(--ink)}
+.vals span.best{background:var(--gold-bg);border-color:var(--gold)}
+.recgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:10px}
+@media (max-width:600px){.rec-head .name{flex-basis:100%}.rec-head .stat{text-align:left}}
+.recgrid .rec{margin:0}
+.scorebox{}
+.note{font-size:12px;color:var(--muted);margin:4px 0 0}
+
+/* ---- 골프장 ---- */
+table.edit{border-collapse:collapse;width:100%}
+table.edit th,table.edit td{border:1px solid var(--line);padding:4px;text-align:center;font-size:13px}
+table.edit th{background:var(--lt)}
+table.edit input{padding:6px 4px;text-align:center;font-size:14px}
+.club-h{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;color:var(--dk);margin:22px 0 10px;padding-left:10px;border-left:4px solid var(--dk)}
+.club-h small{font-size:12px;font-weight:600;color:var(--muted)}
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:4px 0 6px}
+.toolbar .hint{margin:0 0 10px}
+.toolbar.selmode{background:#fffaf0;border-color:#f3cf6a}
+.listzone{border-top:2px solid var(--line);margin-top:16px;padding-top:2px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:620px){.cgrid{grid-template-columns:1fr}}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.ccard:hover{border-color:#9bbca7}
+.ccard.sel{border:2px solid var(--gold);background:#fffaf0;padding:11px 13px}
+.ccard-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ccard-h b{font-size:17px}
+.ccard-h input{width:20px;height:20px;accent-color:var(--dk)}
+.ccard-h .btn{margin-left:auto}
+.cstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cstats div{background:var(--lt);border-radius:9px;padding:7px 4px;text-align:center;line-height:1.2}
+.cstats small{display:block;font-size:11.5px;color:#4f6b5d;font-weight:600}
+.cstats b{font-size:19px;color:var(--dk)}
+.cstats em{display:block;font-style:normal;font-size:10.5px;color:var(--muted)}
+table.stat{border-collapse:collapse;width:100%;min-width:640px}
+table.stat th,table.stat td{border:1px solid var(--line);padding:6px 2px;text-align:center;font-size:13px}
+table.stat th{background:var(--dk);color:#fff}
+table.stat td:first-child{font-weight:700;background:var(--lt)}
+.good{color:#1c7a3e;font-weight:700} .bad{color:var(--red);font-weight:700}
+.filebtn input{display:none}
+
+/* ---- 랭킹 / 친구·그룹 / 계정 ---- */
+.notice{background:var(--lt);border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 12px;line-height:1.55}
+.rank-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+table.rank{border-collapse:separate;border-spacing:0;width:100%;min-width:1040px;table-layout:fixed}
+table.rank th,table.rank td{border-right:1px solid #e3ebe5;border-bottom:1px solid #e3ebe5;text-align:center;padding:0;height:40px;font-size:13px;white-space:nowrap}
+table.rank th{background:var(--dk);color:#fff;font-weight:700;height:34px;white-space:normal;line-height:1.15;padding:4px 3px}
+table.rank col.c-rk{width:34px} table.rank col.c-pl{width:118px} table.rank col.c-mv{width:80px}
+table.rank{min-width:940px}
+table.rank td.rd{font-size:12px}
+table.rank .stk{position:sticky;z-index:1;background:#fff}
+table.rank th.stk{background:var(--dk);z-index:2}
+table.rank .s1{left:0} table.rank .s2{left:34px;text-align:left;padding-left:8px;overflow:hidden;text-overflow:ellipsis}
+table.rank td.rk{font-weight:800;background:var(--lt)}
+table.rank td.mv{font-weight:800;font-size:15px;color:var(--red);background:#fffdf3}
+table.rank td.rd{font-variant-numeric:tabular-nums;color:var(--ink)}
+table.rank td.rd.pad{color:#c4cec7}
+table.rank td.rd.hl{background:var(--gold-bg);font-weight:800;color:var(--gold-ink)}
+table.rank tr.me td{background:#fff7dc}
+table.rank tr.me td.rk{background:#ffe7a0}
+table.rank tr.me td.rd.hl{background:#ffd76a}
+.cc{display:inline-block;font-size:10.5px;border:1px solid var(--line);border-radius:5px;padding:0 4px;color:var(--muted);margin-left:5px;font-weight:500}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.filters label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.filters select{width:auto;min-width:140px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px;align-items:start}
+.code{font-size:26px;font-weight:800;letter-spacing:.14em;color:var(--dk)}
+.item{display:flex;align-items:center;gap:8px;border-top:1px solid #edf1ee;padding:9px 0}
+.item:first-child{border-top:0}
+.item .grow{flex:1;min-width:0}
+.err{color:var(--red);font-size:13px;min-height:1.2em;margin:8px 0 0}
+.auth{max-width:440px}
+</style>
+</head>
+<body spellcheck="false">
+<header class="top">
+  <div class="topbar"><div class="wrap">
+    <span class="sstat" id="sstat"></span>
+    <span class="toplinks" id="toplinks"></span>
+    <span class="langseg"><button id="lang-en" onclick="setLang('en')">EN</button><button id="lang-ko" onclick="setLang('ko')">한국어</button></span>
+  </div></div>
+  <div class="mainbar"><div class="wrap">
+    <img class="logo" alt="Golf.Paper" onclick="go('home')" src="data:image/png;base64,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">
+    <nav id="nav"></nav>
+  </div></div>
+</header>
+<main id="app"></main>
+<footer class="foot"><div class="wrap"><a onclick="go('backup')" id="foot-backup"></a><span>© Golf.Paper</span></div></footer>
+<nav class="tabbar" id="tabbar"></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* =========================================================
+   ▼ Supabase 연결 정보 — 온라인 공개할 때 채움
+   비워 두면 "이 브라우저에만 저장" 모드로 동작
+   ========================================================= */
+const SUPABASE_URL = '';
+const SUPABASE_ANON_KEY = '';
+
+/* =========================================================
+   공식 골프장 (운영자가 등록) — 여기 있는 골프장 라운드만 세계 랭킹에 들어감 (지금은 비어 있음)
+   id 는 한 번 정하면 바꾸지 말 것 (라운드 기록이 이 id 로 연결됨)
+   ========================================================= */
+const mkHoles = (d, p) => d.map((dist, i) => ({ dist, par: p[i] }));
+const OFFICIAL_COURSES = [
+  // 예: { id: 'off-torrey-south-front', club: 'Torrey Pines', nine: 'South Front', unit: 'yd', rating: 37.6, holes: mkHoles([...], [...]) },
+];
+const OFFICIAL_IDS = new Set(OFFICIAL_COURSES.map(c => c.id));
+/* 처음 쓰는 사람에게 '직접 추가'로 넣어 주는 골프장 (예전 기본 골프장) */
+const STARTER_COURSES = [
+  { id: 'c-powell-birch', club: '포웰CC 안성', nine: 'Birch Hill', unit: 'm', holes: mkHoles([323,281,424,399,416,177,386,126,440], [4,4,5,4,5,3,4,3,5]) },
+  { id: 'c-powell-oak', club: '포웰CC 안성', nine: 'Oak Hill', unit: 'm', holes: mkHoles([299,435,493,340,127,454,408,158,345], [4,4,4,4,3,5,4,3,4]) },
+  { id: 'c-korea-public', club: '코리아 퍼블릭', nine: '9홀', unit: 'm', holes: mkHoles([280,210,140,280,240,100,160,100,310], [5,4,3,5,4,3,4,3,5]) },
+  { id: 'c-wonder-south', club: '원더클럽 신라CC', nine: 'South', unit: 'm', holes: mkHoles([320,440,290,410,160,310,530,160,400], [4,5,4,4,3,4,5,3,4]) },
+  { id: 'c-wonder-west', club: '원더클럽 신라CC', nine: 'West', unit: 'm', holes: mkHoles([430,370,360,310,160,350,320,150,530], [5,4,4,4,3,4,4,3,5]) },
+  { id: 'c-wonder-east', club: '원더클럽 신라CC', nine: 'East', unit: 'm', holes: mkHoles([320,310,460,140,340,390,190,480,380], [4,4,5,3,4,4,3,5,4]) },
+  { id: 'c-paju-east', club: '파주CC', nine: '동코스', unit: 'm', holes: mkHoles([351,338,126,499,142,487,279,307,358], [4,4,3,5,3,5,4,4,4]) },
+  { id: 'c-paju-west', club: '파주CC', nine: '서코스', unit: 'm', holes: mkHoles([323,336,477,163,324,352,184,483,328], [4,4,5,3,4,4,3,5,4]) },
+  { id: 'c-hd-lake', club: '힐데스하임CC', nine: '레이크', unit: 'm', holes: mkHoles([310,137,386,337,152,412,365,324,347], [4,3,5,4,3,5,4,4,4]) },
+  { id: 'c-hd-valley', club: '힐데스하임CC', nine: '밸리', unit: 'm', holes: mkHoles([287,443,145,298,325,477,353,141,482], [4,4,3,4,4,5,4,3,5]) },
+  { id: 'c-hd-hill', club: '힐데스하임CC', nine: '힐', unit: 'm', holes: mkHoles([354,136,320,445,322,343,505,145,343], [4,3,4,5,4,4,5,3,4]) },
+];
+
+/* =========================================================
+   언어 (한국어 / English)
+   ========================================================= */
+const I18N = {
+ko: {
+  switchTo:'EN', nav_home:'라운드', nav_records:'기록', nav_courses:'골프장', nav_rank:'랭킹', nav_social:'친구·그룹', nav_backup:'백업', nav_account:'계정',
+  roundsH:'라운드 기록', newRoundBtn:'＋ 새 라운드', holesScored:'{0}홀 기록', nineRound:' · 9홀 라운드', noRounds:'아직 기록이 없어요.<br>‘새 라운드’를 눌러 시작해 보세요.',
+  needCourse:'먼저 골프장을 등록해 주세요.', addCourse:'골프장 추가', newRoundH:'새 라운드', date:'날짜', front9:'전반 9홀', back9:'후반 9홀',
+  nineHint:'9홀짜리 골프장이면 전반·후반을 같은 코스로 고르면 돼요.', start:'시작하기', cancel:'취소',
+  grpOfficial:'공식 골프장', grpMine:'직접 추가한 골프장',
+  roundNotFound:'라운드를 찾을 수 없어요.', toList:'← 목록', del:'삭제',
+  nineOnlyHint:'9홀만 있는 라운드라 기록 통계·랭킹에서 빠져요 →', addBack:'＋ 후반 9홀 추가',
+  delRoundQ:'이 라운드 기록을 삭제할까요? 되돌릴 수 없어요.', searchPh:'골프장·코스 이름으로 검색', noSearch:'검색 결과가 없어요.', puttsShort:'퍼트', tab_home:'라운드', tab_records:'기록', tab_courses:'골프장', tab_rank:'랭킹', tab_social:'친구', tab_account:'내 계정', nav_login:'로그인', nav_signup:'회원가입', nav_events:'이벤트', nav_logout:'로그아웃', eventsH:'이벤트', noEvents:'진행 중인 이벤트가 없어요.', comingOnline:'온라인 서비스를 열면 쓸 수 있어요.', lenLbl:'전장', ninesN:'코스 {0}개', selectAll:'전체 선택', selectNone:'전체 선택 해제', selCount:'{0}개 선택됨', pickHint:'내보낼 골프장을 눌러서 고르세요', exportSelBtn:'⬇ 선택한 {0}개 내보내기', pickToExport:'내보낼 골프장을 골라 주세요.', undo:'↶ 되돌리기', crFull:'코스레이팅',
+  crLabel:'코스레이팅 (이 9홀)', crPh:'비우면 파와 같음', crHint:'18홀 코스레이팅이 74.4면 전반·후반 9홀에 각각 37.2처럼 나눠 적어요. 비워 두면 파 수로 계산해요.', crBad:'코스레이팅은 9홀 기준 20~60 사이 숫자로 적어 주세요.', crIsPar:'파 기준', noOfficial:'아직 등록된 공식 골프장이 없어요.',
+  front:'전반', back:'후반', hole:'홀', total:'합계', distU:'거리 ({0})', par:'파', score:'스코어', fwHit:'페어웨이 적중', putts:'퍼트 수',
+  recordsH:'기록', scAll:'전체', scOff:'공식만', scoreBox:'라운드 타수', allClubs:'전체 골프장', need18:'18홀을 모두 기록한 라운드가 생기면 보여요.',
+  shotStats:'샷 지표', m_fw:'페어웨이 적중률', m_gir:'GIR', m_putts:'퍼트 수 (18홀)',
+  noData:'아직 데이터가 없어요.', avg:'평균', hcp:'핸디캡', best:'베스트', noRec:'기록 없음', recentN:'최근 {0}라운드',
+  coursesH:'골프장', tabOfficial:'공식', tabMine:'직접 추가', addCourseBtn:'＋ 골프장 추가', exportCourses:'⬇ 내보내기', importCourses:'⬆ 불러오기',
+  officialHint:'운영자가 등록한 골프장이에요. 공식 골프장에서 친 라운드만 세계 랭킹에 들어가요.',
+  mineHint:'목록에 없는 골프장은 여기서 직접 추가하세요. 내 기록과 친구·그룹 랭킹에 쓰이고, 내보내기 파일로 친구와 공유할 수 있어요.',
+  courseSub:'파 {0} · {1}{2} · 기록 {3}번', edit:'수정', noMine:'직접 추가한 골프장이 없어요.',
+  nothingToExport:'내보낼 골프장이 없어요.', importedCourses:'골프장 {0}개를 추가했어요.', skippedCourses:' (이미 있는 {0}개는 건너뜀)', notCourseFile:'골프장 파일이 아니에요',
+  editCourseH:'골프장 수정', addCourseH:'골프장 추가', clubName:'골프장 이름', clubPh:'예: 포웰CC 안성', nineName:'코스(9홀) 이름', ninePh:'예: Birch Hill, OUT, 동코스',
+  distPar:'홀별 거리·파', unit:'거리 단위', distRow:'거리({0})', courseEditHint:'여기서 고쳐도 이미 저장된 라운드 기록은 그때 값 그대로 남아요.', save:'저장',
+  needNames:'골프장 이름과 코스 이름을 적어 주세요.', dupCourse:'같은 이름의 골프장·코스가 이미 있어요.', delCourseQ:'이 골프장을 목록에서 지울까요? (지난 라운드 기록은 남아요)',
+  courseNotFound:'골프장을 찾을 수 없어요.', toCourses:'← 골프장', myPlays:'내 기록 {0}번', parDist:'파 / 거리', avgScore:'평균 스코어', fairway:'페어웨이', avgPutts:'평균 퍼트',
+  diffHint:'초록 = 평균 파 근처, 빨강 = 평균 더블보기 근처인 어려운 홀',
+  playsH:'이 코스에서 친 라운드', noPlays:'이 코스에서 기록한 라운드가 아직 없어요.', playSub:'FW {0}/{1} · GIR {2}/9 · 퍼트 {3}',
+  backupH:'백업', backupLocal:'기록은 <b>지금 쓰는 브라우저 안</b>에 저장돼요. 브라우저 기록을 지우거나 다른 기기로 옮기면 사라지니까 가끔 파일로 내보내 두세요.',
+  backupCloud:'기록은 <b>내 계정(서버)</b>에 저장돼요. 따로 보관하고 싶을 때 파일로 내보내세요.',
+  exportBtn:'⬇ 백업 파일 내보내기', importP:'백업 파일 불러오기 (지금 기록은 백업 파일 내용으로 <b>바뀝니다</b>) · 예전 야디지북 백업도 돼요',
+  counts:'직접 추가한 골프장 {0}개 · 라운드 {1}개 저장됨', notBackup:'Golf.Paper 백업 파일이 아니에요', importQ:'골프장 {0}개, 라운드 {1}개를 불러올까요?', importFail:'불러오기 실패: ',
+  saving:'저장 중…', saved:'저장됨', saveFail:'저장 실패 · 다시 시도 중', leaveQ:'아직 저장 중이에요.',
+  loginNeeded:'라운드를 기록하려면 로그인하세요. 기록은 계정에 저장돼서 휴대폰·컴퓨터 어디서든 이어서 쓸 수 있어요.', goLogin:'로그인 / 회원가입',
+  uploadLocalQ:'이 브라우저에 저장된 기록(골프장 {0}개, 라운드 {1}개)이 있어요. 내 계정으로 옮길까요?',
+  rankH:'랭킹', world:'세계', friends:'친구', group:'그룹', country:'국가', allCountries:'전체 국가', chooseGroup:'그룹', metric:'항목',
+  mt_avg:'평균 스코어', mt_hcp:'핸디캡', mt_fw:'페어웨이 안착률', mt_gir:'GIR', mt_putts:'퍼팅 수', mt_best:'베스트 스코어',
+  colRecent:'최근 20라운드',
+  player:'플레이어', you:'나', loading:'불러오는 중…', nobody:'5라운드 이상 기록한 사람이 아직 없어요.',
+  rankNoteWorld:'평균·핸디캡·베스트는 <b>코스레이팅 대비</b> 타수로 계산해요 (레이팅이 없으면 파). 세계 랭킹은 <b>공식 골프장</b> 라운드만 세요. 친구·그룹 랭킹은 직접 추가한 골프장 라운드도 포함해요. 18홀을 모두 기록한 최근 20라운드 기준, <b>최소 5라운드</b> 이상만 표시돼요.',
+  hcpNote:'핸디캡 = 최근 20라운드 중 잘 친 8라운드의 코스레이팅 대비 평균 타수',
+  socialLogin:'친구·그룹 랭킹은 로그인하면 쓸 수 있어요.', noGroups:'먼저 그룹을 만들거나 초대 코드로 가입하세요.', offline:'서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.',
+  localNote:'지금은 <b>이 브라우저에만 저장</b>하는 모드예요. 랭킹에는 나만 나오고, 친구·그룹·계정 기능은 온라인 서비스를 열면 켜져요.',
+  me:'나',
+  socialH:'친구·그룹', myCode:'내 친구 코드', copy:'복사', copied:'복사했어요: {0}', addFriend:'친구 코드로 추가', add:'추가', friendAdded:'친구를 추가했어요.', notFound:'해당 코드를 찾을 수 없어요.',
+  noFriends:'아직 친구가 없어요. 내 코드를 공유하거나 친구 코드를 입력하세요.', remove:'삭제', groupsH:'그룹', groupName:'그룹 이름', create:'만들기', joinCode:'초대 코드로 가입', join:'가입',
+  joined:'그룹에 가입했어요.', created:'그룹을 만들었어요. 초대 코드 {0}을(를) 공유하세요.', leave:'나가기', inviteCode:'초대 코드', leaveQ2:'이 그룹에서 나갈까요?',
+  accountH:'계정', signIn:'로그인', signUp:'회원가입', email:'이메일', password:'비밀번호 (6자 이상)', handle:'골퍼 이름 (랭킹에 표시)',
+  toSignIn:'이미 계정이 있나요? 로그인', toSignUp:'처음인가요? 회원가입', checkEmail:'이메일로 온 인증 링크를 누른 뒤 로그인하세요.',
+  signOut:'로그아웃', saveProfile:'프로필 저장', profileSaved:'프로필을 저장했어요.', handleTaken:'이미 쓰는 골퍼 이름이에요.', signedInAs:'{0}(으)로 로그인됨'
+},
+en: {
+  switchTo:'한국어', nav_home:'Rounds', nav_records:'Stats', nav_courses:'Courses', nav_rank:'Rankings', nav_social:'Friends & groups', nav_backup:'Backup', nav_account:'Account',
+  roundsH:'Rounds', newRoundBtn:'＋ New round', holesScored:'{0} holes scored', nineRound:' · 9-hole round', noRounds:'No rounds yet.<br>Tap “New round” to get started.',
+  needCourse:'Add a course first.', addCourse:'Add course', newRoundH:'New round', date:'Date', front9:'Front 9', back9:'Back 9',
+  nineHint:'Playing a 9-hole course twice? Pick the same nine for front and back.', start:'Start', cancel:'Cancel',
+  grpOfficial:'Official courses', grpMine:'My courses',
+  roundNotFound:'Round not found.', toList:'← Rounds', del:'Delete',
+  nineOnlyHint:'9-hole rounds are left out of stats and rankings →', addBack:'＋ Add back 9',
+  delRoundQ:'Delete this round? This can’t be undone.', searchPh:'Search by club or nine', noSearch:'No courses match.', puttsShort:'Putts', tab_home:'Rounds', tab_records:'Stats', tab_courses:'Courses', tab_rank:'Ranks', tab_social:'Friends', tab_account:'Me', nav_login:'Sign in', nav_signup:'Sign up', nav_events:'Events', nav_logout:'Sign out', eventsH:'Events', noEvents:'No events right now.', comingOnline:'Available once the online service opens.', lenLbl:'Length', ninesN:'{0} nines', selectAll:'Select all', selectNone:'Clear all', selCount:'{0} selected', pickHint:'tap the courses you want to export', exportSelBtn:'⬇ Export {0} selected', pickToExport:'Pick at least one course to export.', undo:'↶ Undo', crFull:'Course rating',
+  crLabel:'Course rating (this nine)', crPh:'Blank = same as par', crHint:'If the 18-hole course rating is 74.4, enter about 37.2 for each nine. Leave it blank to use par.', crBad:'Enter a 9-hole course rating between 20 and 60.', crIsPar:'par', noOfficial:'No official courses yet.',
+  front:'Front', back:'Back', hole:'Hole', total:'Total', distU:'Distance ({0})', par:'Par', score:'Score', fwHit:'Fairway hit', putts:'Putts',
+  recordsH:'Stats', scAll:'All', scOff:'Official only', scoreBox:'Round scores', allClubs:'All courses', need18:'Shows up once you have a fully scored 18-hole round.',
+  shotStats:'Shot stats', m_fw:'Fairways hit', m_gir:'Greens in regulation', m_putts:'Putts (per 18)',
+  noData:'No data yet.', avg:'Avg', hcp:'Handicap', best:'Best', noRec:'not recorded', recentN:'Last {0} rounds',
+  coursesH:'Courses', tabOfficial:'Official', tabMine:'My courses', addCourseBtn:'＋ Add course', exportCourses:'⬇ Export', importCourses:'⬆ Import',
+  officialHint:'Courses added by Golf.Paper. Only rounds on official courses count toward the world ranking.',
+  mineHint:'Course not listed? Add it here. Your own courses count for your stats and friend/group rankings, and you can share them with an export file.',
+  courseSub:'Par {0} · {1} {2} · played {3}×', edit:'Edit', noMine:'You haven’t added any courses yet.',
+  nothingToExport:'No courses to export.', importedCourses:'Added {0} courses.', skippedCourses:' (skipped {0} already in your list)', notCourseFile:'This isn’t a course file',
+  editCourseH:'Edit course', addCourseH:'Add course', clubName:'Golf club', clubPh:'e.g. Torrey Pines', nineName:'Nine (9 holes)', ninePh:'e.g. Front, Back, South',
+  distPar:'Distance & par by hole', unit:'Distance unit', distRow:'Dist ({0})', courseEditHint:'Editing a course doesn’t change rounds you already saved.', save:'Save',
+  needNames:'Enter both the club name and the nine name.', dupCourse:'A course with this club and nine name already exists.', delCourseQ:'Remove this course? (Past rounds stay.)',
+  courseNotFound:'Course not found.', toCourses:'← Courses', myPlays:'{0} rounds played', parDist:'Par / dist', avgScore:'Avg score', fairway:'Fairway', avgPutts:'Avg putts',
+  diffHint:'Green = averaging near par, red = tough holes averaging near double bogey',
+  playsH:'Rounds on this nine', noPlays:'No rounds on this nine yet.', playSub:'FW {0}/{1} · GIR {2}/9 · Putts {3}',
+  backupH:'Backup', backupLocal:'Your data is stored <b>in this browser only</b>. Clearing browser data or switching devices loses it, so export a backup now and then.',
+  backupCloud:'Your data is stored <b>in your account</b>. Export a file whenever you want your own copy.',
+  exportBtn:'⬇ Export backup file', importP:'Import a backup file (your current data will be <b>replaced</b>) · old Yardage Book backups work too',
+  counts:'{0} of your own courses · {1} rounds saved', notBackup:'This isn’t a Golf.Paper backup file', importQ:'Import {0} courses and {1} rounds?', importFail:'Import failed: ',
+  saving:'Saving…', saved:'Saved', saveFail:'Save failed · retrying', leaveQ:'Still saving.',
+  loginNeeded:'Sign in to record rounds. Everything is saved to your account, so you can pick up on any phone or computer.', goLogin:'Sign in / Create account',
+  uploadLocalQ:'This browser has saved data ({0} courses, {1} rounds). Move it into your account?',
+  rankH:'Rankings', world:'World', friends:'Friends', group:'Group', country:'Country', allCountries:'All countries', chooseGroup:'Group', metric:'Rank by',
+  mt_avg:'Scoring average', mt_hcp:'Handicap', mt_fw:'Fairways hit', mt_gir:'GIR', mt_putts:'Putts', mt_best:'Best score',
+  colRecent:'Last 20 rounds',
+  player:'Player', you:'you', loading:'Loading…', nobody:'No one has 5 or more rounds here yet.',
+  rankNoteWorld:'Average, handicap and best are measured against <b>course rating</b> (par if no rating). The world ranking counts <b>official courses</b> only. Friend and group rankings also count courses players added themselves. Based on each player’s last 20 fully scored 18-hole rounds; <b>at least 5 rounds</b> required.',
+  hcpNote:'Handicap = average strokes over course rating across the best 8 of the last 20 rounds',
+  socialLogin:'Sign in to see friend and group rankings.', noGroups:'Create a group or join one with an invite code first.', offline:'Couldn’t reach the server. Check your connection.',
+  localNote:'You’re in <b>this-browser-only</b> mode. Rankings show just you; friends, groups and accounts turn on once the online service opens.',
+  me:'Me',
+  socialH:'Friends & groups', myCode:'Your friend code', copy:'Copy', copied:'Copied: {0}', addFriend:'Add a friend by code', add:'Add', friendAdded:'Friend added.', notFound:'No match for that code.',
+  noFriends:'No friends yet. Share your code or enter theirs.', remove:'Remove', groupsH:'Groups', groupName:'Group name', create:'Create', joinCode:'Join with an invite code', join:'Join',
+  joined:'You joined the group.', created:'Group created. Share invite code {0}.', leave:'Leave', inviteCode:'Invite code', leaveQ2:'Leave this group?',
+  accountH:'Account', signIn:'Sign in', signUp:'Create account', email:'Email', password:'Password (6+ characters)', handle:'Golfer name (shown in rankings)',
+  toSignIn:'Already have an account? Sign in', toSignUp:'New here? Create an account', checkEmail:'Check your email for the confirmation link, then sign in.',
+  signOut:'Sign out', saveProfile:'Save profile', profileSaved:'Profile saved.', handleTaken:'That golfer name is taken.', signedInAs:'Signed in as {0}'
+}};
+let lang = (() => { try { return localStorage.getItem('yb.lang'); } catch (e) { return null; } })()
+  || ((navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+const tt = (k, ...a) => { let s = I18N[lang][k] ?? I18N.ko[k] ?? k; a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); }); return s; };
+function setLang(l) { lang = l; try { localStorage.setItem('yb.lang', lang); } catch (e) {} render(); }
+const COUNTRIES = ['US','KR','CA','JP','GB','AU','CN','TW','TH','VN','PH','DE','FR','ES','SE','ZA','MX','NZ','IE','IN'];
+
+/* =========================================================
+   데이터 저장
+   - 온라인 전: 이 브라우저(localStorage)에 저장 (예전 야디지북과 같은 저장 칸)
+   - 온라인 후: 내 계정(Supabase)에 저장 + 18홀 라운드 요약을 랭킹용으로 올림
+   ========================================================= */
+const KEY = 'yardagebook-v1';
+const CLOUD = !!(SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase);
+const sb = CLOUD ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const emptyDb = () => ({ courses: [], rounds: [] });
+const onlyRounds = d => ({ courses: Array.isArray(d?.courses) ? d.courses : [], rounds: Array.isArray(d?.rounds) ? d.rounds : [], starterAdded: !!d?.starterAdded });
+
+function loadLocal() {
+  try { const s = localStorage.getItem(KEY); if (s) { const d = JSON.parse(s); if (Array.isArray(d.courses) && Array.isArray(d.rounds)) return d; } } catch (e) {}
+  return null;
+}
+let db = CLOUD ? emptyDb() : (loadLocal() || emptyDb());
+let me = null;
+let authReady = !CLOUD;
+
+const isOfficialId = id => OFFICIAL_IDS.has(id);
+const allCourses = () => OFFICIAL_COURSES.concat(db.courses);
+const findCourse = id => allCourses().find(c => c.id === id);
+const isOfficialRound = r => r.cards.length > 0 && r.cards.every(c => isOfficialId(c.courseId));
+const sameCourse = (a, b) => a.club.trim().toLowerCase() === b.club.trim().toLowerCase() && a.nine.trim().toLowerCase() === b.nine.trim().toLowerCase();
+
+function migrate() {
+  // 예전에 공식이었던 기본 골프장(off-…) → 직접 추가 골프장(c-…)으로 옮기기
+  db.rounds.forEach(r => r.cards.forEach(c => { if (/^off-/.test(c.courseId) && !isOfficialId(c.courseId)) c.courseId = 'c-' + c.courseId.slice(4); }));
+  // 기본 골프장을 '직접 추가'에 한 번만 넣어 주기 (이미 같은 골프장이 있으면 건너뜀)
+  if (!db.starterAdded) {
+    STARTER_COURSES.forEach(sc => { if (!db.courses.some(c => c.id === sc.id || sameCourse(c, sc))) db.courses.push(JSON.parse(JSON.stringify(sc))); });
+    db.starterAdded = true;
+  }
+  // 직접 추가한 골프장 중 공식 골프장과 같은 것은 공식으로 합치기 (지난 라운드도 공식으로 연결)
+  const map = {};
+  db.courses = db.courses.filter(c => {
+    const o = OFFICIAL_COURSES.find(x => sameCourse(x, c));
+    if (o) { map[c.id] = o.id; return false; }
+    if (isOfficialId(c.id)) { const nid = uid(); map[c.id] = nid; c.id = nid; }   // 공식 id 를 흉내 낸 골프장은 일반 골프장으로
+    return true;
+  });
+  db.rounds.forEach(r => r.cards.forEach(c => { if (map[c.courseId]) c.courseId = map[c.courseId]; }));
+}
+migrate();
+
+let saveTimer = null, saving = false, saveAgain = false, dirty = false;
+function setStatus(s) { const el = document.getElementById('sstat'); if (!el) return; el.textContent = s ? tt(s) : ''; el.className = 'sstat' + (s === 'saveFail' ? ' fail' : ''); }
+function save() {
+  if (!CLOUD) {
+    try { localStorage.setItem(KEY, JSON.stringify(db)); }
+    catch (e) { alert('Save failed / 저장 실패: ' + e.message); }
+    return;
+  }
+  if (!me) return;
+  dirty = true; setStatus('saving');
+  clearTimeout(saveTimer); saveTimer = setTimeout(flushSave, 1200);
+}
+async function flushSave() {
+  clearTimeout(saveTimer);
+  if (!CLOUD || !me) return;
+  if (saving) { saveAgain = true; return; }
+  saving = true; dirty = false;
+  try {
+    const { error } = await sb.from('books').upsert({ user_id: me.id, data: onlyRounds(db), updated_at: new Date().toISOString() });
+    if (error) throw error;
+    await syncSummaries();
+    setStatus(dirty ? 'saving' : 'saved');
+  } catch (e) {
+    console.error(e); dirty = true; setStatus('saveFail');
+    saveTimer = setTimeout(flushSave, 5000);
+  } finally {
+    saving = false;
+    if (saveAgain) { saveAgain = false; flushSave(); }
+  }
+}
+window.addEventListener('beforeunload', e => { if (CLOUD && (dirty || saving)) { flushSave(); e.preventDefault(); e.returnValue = tt('leaveQ'); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && dirty) flushSave(); });
+
+/* ---- 랭킹용 요약: 18홀을 모두 기록한 라운드만 ---- */
+let synced = {};
+function summarize(r) {
+  const s = { round_id: r.id, played_on: r.date, course: roundName(r).slice(0, 80), course_ids: r.cards.map(c => c.courseId), official: isOfficialRound(r),
+              par: 0, rating: roundRating(r), strokes: 0, putts: 0, putt_n: 0, gir: 0, gir_n: 0, fw: 0, fw_n: 0 };
+  r.cards.forEach(c => c.holes.forEach((h, i) => {
+    const P = c.snap.holes[i];
+    s.par += +P.par; s.strokes += +P.par + h.score;
+    if (h.putts != null) { s.putts += h.putts; s.putt_n++; }
+    if (h.gir) { s.gir_n++; if (h.gir === 'O') s.gir++; }
+    if (P.par > 3 && h.fw) { s.fw_n++; if (h.fw === 'O') s.fw++; }
+  }));
+  return s;
+}
+const isFull = r => r.date && r.cards.length === 2 && r.cards.every(cardDone);
+const sumKey = s => JSON.stringify([s.played_on, s.course, s.course_ids, s.par, +s.rating, s.strokes, s.putts, s.putt_n, s.gir, s.gir_n, s.fw, s.fw_n]);
+async function syncSummaries() {
+  const cur = {}; db.rounds.filter(isFull).forEach(r => cur[r.id] = summarize(r));
+  const up = Object.values(cur).filter(s => !synced[s.round_id] || sumKey(synced[s.round_id]) !== sumKey(s));
+  const gone = Object.keys(synced).filter(id => !cur[id]);
+  if (up.length) { const { error } = await sb.from('round_summaries').upsert(up.map(({ official, ...s }) => ({ ...s, user_id: me.id }))); if (error) throw error; }
+  if (gone.length) { const { error } = await sb.from('round_summaries').delete().eq('user_id', me.id).in('round_id', gone); if (error) throw error; }
+  synced = cur;
+}
+
+/* ---- 로그인 상태 불러오기 ---- */
+async function loadAccount() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { me = null; db = emptyDb(); synced = {}; return; }
+  if (me && me.id === session.user.id) return;
+  const p = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+  if (p.error) throw p.error;
+  me = { ...(p.data || { id: session.user.id, handle: '', country: 'US', friend_code: '' }), email: session.user.email };
+  const b = await sb.from('books').select('data').eq('user_id', me.id).maybeSingle();
+  if (b.error) throw b.error;
+  const s = await sb.from('round_summaries').select('*').eq('user_id', me.id);
+  if (s.error) throw s.error;
+  synced = {}; s.data.forEach(x => synced[x.round_id] = x);
+  if (b.data) { db = onlyRounds(b.data.data); migrate(); }
+  else {
+    db = emptyDb();
+    const local = loadLocal();
+    if (local && (local.rounds.length || local.courses.length) && confirm(tt('uploadLocalQ', local.courses.length, local.rounds.length))) db = onlyRounds(local);
+    migrate(); dirty = true; await flushSave();
+  }
+}
+
+/* ---- 공통 ---- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtRel = v => v == null ? '' : (v > 0 ? '+' + v : String(v));
+const fmtPar = v => v == null || !Number.isFinite(v) ? '-' : v === 0 ? 'E' : (v > 0 ? '+' : '') + (Number.isInteger(v) ? v : v.toFixed(1));
+const fmtHcp = v => fmt1(v);   // 코스레이팅 대비 몇 타 (+11.6 = 레이팅보다 11.6타 많이)
+const courseLabel = c => `${c.club} ${c.nine}`;
+const parOf = c => c.holes.reduce((a, h) => a + (+h.par || 0), 0);
+const ratingOf = c => c && c.rating != null && c.rating !== '' && Number.isFinite(+c.rating) ? +c.rating : null;
+// 카드(9홀)의 코스레이팅: 골프장에 적힌 값 → 없으면 파
+const cardRating = card => ratingOf(findCourse(card.courseId)) ?? ratingOf(card.snap) ?? parOf(card.snap);
+const roundRating = r => Math.round(r.cards.reduce((a, c) => a + cardRating(c), 0) * 10) / 10;
+const fmt1 = v => v == null || !Number.isFinite(v) ? '-' : (Math.round(v * 10) / 10 === 0 ? 'E' : (v > 0 ? '+' : '') + (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, ''));
+const fmtCR = v => (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, '');
+const unitOf = c => c?.unit || 'm';
+const emptyHole = () => ({ score: null, fw: '', gir: '', putts: null });
+function roundName(r) {
+  const clubs = [...new Set(r.cards.map(c => c.snap.club))], nines = [...new Set(r.cards.map(c => c.snap.nine))];
+  if (clubs.length > 1) return r.cards.map(c => c.snap.club + ' ' + c.snap.nine).join(' + ');
+  return nines.length > 1 ? `${clubs[0]} · ${nines.join(' + ')}` : clubs[0];
+}
+const info = (...keys) => `<span class="info" tabindex="0" role="button" aria-label="info">i<span class="tip">${keys.filter(Boolean).map(k => tt(k)).join('<br><br>')}</span></span>`;
+const segHTML = (opts, cur, fn) => `<span class="seg">${opts.map(([v, label, dis]) => `<button class="${cur === v ? 'on' : ''}" ${dis ? 'disabled' : ''} onclick="${fn}('${v}')">${label}</button>`).join('')}</span>`;
+
+/* =========================================================
+   화면 이동
+   ========================================================= */
+let view = { name: 'home' };
+function go(name, arg) { if (name !== 'courses') exportSel = null; view = { name, arg }; render(); window.scrollTo(0, 0); }
+const NAV = [['home'], ['records'], ['courses'], ['rank'], ['social']];
+const NAV_MAP = { home: 'home', round: 'home', newRound: 'home', courses: 'courses', course: 'courses', courseEdit: 'courses', backup: 'backup', records: 'records', rank: 'rank', social: 'social', account: 'account', events: 'events' };
+const TAB_ICONS = {
+  home: '<svg viewBox="0 0 24 24"><path d="M6 21V3l11 4.5L6 12"/><path d="M3 21h14"/></svg>',
+  records: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>',
+  courses: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  rank: '<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>',
+  account: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/></svg>',
+  social: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.5 2 4.5 4.9"/></svg>',
+};
+const PRIVATE = ['home', 'round', 'newRound', 'records', 'courses', 'course', 'courseEdit', 'backup'];
+
+function render() {
+  document.documentElement.lang = lang;
+  document.getElementById('lang-en').className = lang === 'en' ? 'on' : '';
+  document.getElementById('lang-ko').className = lang === 'ko' ? 'on' : '';
+  document.body.classList.toggle('orange', view.name === 'rank' || view.name === 'social');
+  document.getElementById('foot-backup').textContent = tt('nav_backup');
+  const on = n => view.name === n ? 'class="on"' : '';
+  document.getElementById('toplinks').innerHTML = CLOUD && me
+    ? `<a ${on('account')} onclick="go('account')">${esc(me.handle || tt('nav_account'))}</a><a onclick="signOut()">${tt('nav_logout')}</a><a ${on('events')} onclick="go('events')">${tt('nav_events')}</a>`
+    : `<a ${view.name === 'account' && authMode === 'in' ? 'class="on"' : ''} onclick="goAuth('in')">${tt('nav_login')}</a><a ${view.name === 'account' && authMode === 'up' ? 'class="on"' : ''} onclick="goAuth('up')">${tt('nav_signup')}</a><a ${on('events')} onclick="go('events')">${tt('nav_events')}</a>`;
+  document.getElementById('nav').innerHTML = NAV.map(n => n === '|' ? '<span class="nav-sep"></span>'
+    : `<button class="${NAV_MAP[view.name] === n[0] ? 'on' : ''}" onclick="go('${n[0]}')">${tt('nav_' + n[0])}</button>`).join('');
+  document.getElementById('tabbar').innerHTML = [...NAV, ['account']].map(n => `<button class="${NAV_MAP[view.name] === n[0] ? 'on' : ''}" onclick="go('${n[0]}')">${TAB_ICONS[n[0]]}<span>${tt('tab_' + n[0])}</span></button>`).join('');
+  const app = document.getElementById('app');
+  if (!authReady) { app.innerHTML = `<div class="empty">${tt('loading')}</div>`; return; }
+  if (CLOUD && !me && PRIVATE.includes(view.name)) { app.innerHTML = vNeedLogin(); unbindRound(); return; }
+  const V = { home: vHome, newRound: vNewRound, round: vRound, courses: vCourses, courseEdit: vCourseEdit, course: vCourseStats,
+              backup: vBackup, records: vRecords, rank: vRank, social: vSocial, account: vAccount, events: vEvents }[view.name];
+  app.innerHTML = V(view.arg);
+  if (view.name === 'round') bindRound(); else unbindRound();
+  if (view.name === 'rank') loadBoard();
+  if (view.name === 'social' && CLOUD && me && (friendList == null || myGroups == null)) loadSocial();
+  document.querySelector('.top nav button.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+const vNeedLogin = () => `<div class="card auth" style="margin-top:20px"><p style="margin-top:0">${tt('loginNeeded')}</p>
+  <button class="btn" onclick="go('account')">${tt('goLogin')}</button></div>`;
+
+/* =========================================================
+   계산
+   ========================================================= */
+function cardTotals(card) {
+  const H = card.holes, P = card.snap.holes;
+  let rel = 0, strokes = 0, scored = 0, fw = 0, fwN = 0, gir = 0, putts = 0, puttN = 0;
+  H.forEach((h, i) => {
+    if (h.score != null) { rel += h.score; strokes += P[i].par + h.score; scored++; }
+    if (P[i].par > 3) { fwN++; if (h.fw === 'O') fw++; }
+    if (h.gir === 'O') gir++;
+    if (h.putts != null) { putts += h.putts; puttN++; }
+  });
+  return { rel, strokes, scored, fw, fwN, gir, putts, puttN,
+           dist: P.reduce((a, h) => a + (+h.dist || 0), 0), par: P.reduce((a, h) => a + (+h.par || 0), 0) };
+}
+function roundTotals(r) {
+  let strokes = 0, rel = 0, putts = 0, scored = 0, par = 0;
+  r.cards.forEach(c => { const t = cardTotals(c); strokes += t.strokes; rel += t.rel; putts += t.putts; scored += t.scored; par += t.par; });
+  const rating = roundRating(r), done = r.cards.length > 0 && r.cards.every(cardDone);
+  return { strokes, rel, putts, scored, par, rating, hcp: done ? strokes - rating : null };
+}
+
+/* =========================================================
+   홈: 라운드 목록
+   ========================================================= */
+function vHome() {
+  const rs = [...db.rounds].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  return `
+  <div class="row"><h2>${tt('roundsH')}${CLOUD ? '' : info('localNote')}</h2><span class="spacer"></span>
+    <button class="btn" onclick="go('newRound')">${tt('newRoundBtn')}</button></div>
+  ${rs.length ? rs.map(r => {
+      const t = roundTotals(r);
+      return `<div class="card list-item" onclick="go('round','${esc(r.id)}')">
+        <div class="date">${esc(r.date)}</div>
+        <div class="ri"><div>${esc(roundName(r))}<span class="cr">CR ${fmtCR(t.rating)}</span> ${isOfficialRound(r) ? `<span class="badge">${tt('tabOfficial')}</span>` : ''}</div>
+          <div class="sub">${tt('holesScored', t.scored)}${r.cards.length < 2 ? tt('nineRound') : ''}</div></div>
+        <div class="score">${t.scored ? t.strokes : '-'}<span class="tot-sub">${t.scored ? fmtRel(t.rel) : ''}</span></div>
+        <div class="hc"><small>${tt('hcp')}</small><b>${t.hcp == null ? '-' : fmt1(t.hcp)}</b></div>
+      </div>`; }).join('')
+    : `<div class="empty">${tt('noRounds')}</div>`}`;
+}
+
+/* =========================================================
+   새 라운드
+   ========================================================= */
+function courseOptions() {
+  const og = (label, list) => list.length ? `<optgroup label="${esc(label)}">${list.map(c => `<option value="${esc(c.id)}">${esc(courseLabel(c))}</option>`).join('')}</optgroup>` : '';
+  return og(tt('grpOfficial'), OFFICIAL_COURSES) + og(tt('grpMine'), db.courses);
+}
+function vNewRound() {
+  const opts = courseOptions();
+  setTimeout(syncBack, 0);
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  return `<h2>${tt('newRoundH')}${info('nineHint')}</h2>
+  <div class="card">
+    <label class="f">${tt('date')}</label><input type="date" id="nr-date" value="${today}">
+    <label class="f">${tt('front9')}</label><select id="nr-c1" onchange="syncBack()">${opts}</select>
+    <label class="f">${tt('back9')}</label><select id="nr-c2">${opts}</select>
+    <div class="row" style="margin-top:14px"><button class="btn" onclick="createRound()">${tt('start')}</button>
+      <button class="btn ghost" onclick="go('home')">${tt('cancel')}</button></div>
+  </div>`;
+}
+function syncBack() {
+  const c1 = findCourse(document.getElementById('nr-c1')?.value); if (!c1) return;
+  const other = allCourses().find(c => c.club === c1.club && c.id !== c1.id);
+  document.getElementById('nr-c2').value = (other || c1).id;
+}
+function makeCard(courseId) {
+  const c = findCourse(courseId);
+  return { courseId, snap: JSON.parse(JSON.stringify({ club: c.club, nine: c.nine, unit: unitOf(c), holes: c.holes })),
+           holes: c.holes.map(emptyHole) };
+}
+function createRound() {
+  const c1 = document.getElementById('nr-c1').value, c2 = document.getElementById('nr-c2').value;
+  const r = { id: uid(), date: document.getElementById('nr-date').value, cards: [makeCard(c1), makeCard(c2)] };
+  db.rounds.push(r); save(); go('round', r.id);
+}
+
+/* =========================================================
+   라운드 기록 화면 (스코어카드: 스코어 · 페어웨이 · GIR · 퍼트)
+   ========================================================= */
+const curRound = () => db.rounds.find(r => r.id === view.arg);
+
+function vRound(id) {
+  const r = curRound();
+  if (undoRound !== id) { undoStack = []; undoRound = id; pendingSnap = null; }
+  if (!r) return `<div class="empty">${tt('roundNotFound')}</div>`;
+  return `
+  <div class="row">
+    <button class="btn ghost sm" onclick="go('home')">${tt('toList')}</button>
+    <input type="date" value="${esc(r.date)}" style="width:auto" onchange="pushUndo();curRound().date=this.value;save();updateSummary()">
+    <button class="btn ghost sm" id="undo-btn" onclick="undo()" ${undoStack.length ? '' : 'disabled'}>${tt('undo')}</button>
+    ${CLOUD ? `<button class="btn sm" onclick="manualSave()">${tt('save')}</button>` : ''}
+    <span class="spacer"></span>
+    <button class="btn danger sm" onclick="delRound()">${tt('del')}</button>
+  </div>
+  <div>
+    <div class="rsum" id="rsum">${summaryHTML(r)}</div>
+    ${r.cards.map((c, ci) => `<div id="card-${ci}">${cardHTML(c, ci)}</div>`).join('')}
+    ${r.cards.length < 2 ? `<div class="row" style="margin-top:10px"><span class="hint" style="margin:0">${tt('nineOnlyHint')}</span>
+      <select id="add-c" style="flex:1;max-width:360px">${courseOptions()}</select>
+      <button class="btn ghost sm" onclick="addCard()">${tt('addBack')}</button></div>` : ''}
+  </div>`;
+}
+function addCard() { pushUndo(); const r = curRound(); r.cards.push(makeCard(document.getElementById('add-c').value)); save(); render(); }
+function summaryHTML(r) {
+  const t = roundTotals(r);
+  return `<div class="k"><small>${tt('total')}</small><b>${t.scored ? t.strokes : '-'}</b></div>
+    <div class="k"><small>${tt('crFull')}</small><b>${fmtCR(t.rating)}</b></div>
+    <div class="k gold"><small>${tt('hcp')}</small><b>${t.hcp == null ? '-' : fmt1(t.hcp)}</b></div>`;
+}
+function updateSummary() { const el = document.getElementById('rsum'), r = curRound(); if (el && r) el.innerHTML = summaryHTML(r); }
+
+/* ---- 되돌리기: 이 라운드에서 바꾼 것을 하나씩 취소 ---- */
+let undoStack = [], undoRound = null, pendingSnap = null;
+function pushUndo(snap) {
+  const r = curRound(); if (!r) return;
+  if (undoRound !== r.id) { undoStack = []; undoRound = r.id; }
+  undoStack.push(snap || JSON.stringify(r)); if (undoStack.length > 200) undoStack.shift();
+  const b = document.getElementById('undo-btn'); if (b) b.disabled = false;
+}
+function undo() {
+  const r = curRound(); if (!r || undoRound !== r.id || !undoStack.length) return;
+  const prev = JSON.parse(undoStack.pop());
+  Object.keys(r).forEach(k => delete r[k]); Object.assign(r, prev);
+  pendingSnap = null; save(); render();
+}
+async function manualSave() { dirty = true; await flushSave(); }
+function delRound() {
+  if (!confirm(tt('delRoundQ'))) return;
+  db.rounds = db.rounds.filter(r => r.id !== view.arg); save(); go('home');
+}
+
+const mqMobile = window.matchMedia('(max-width:620px)');
+const isMobile = () => mqMobile.matches;
+mqMobile.addEventListener?.('change', () => render());
+function cardHTML(card, ci) {
+  if (isMobile()) return cardHTMLMobile(card, ci);
+  const P = card.snap.holes, H = card.holes, t = cardTotals(card);
+  const idx = [...Array(9).keys()];
+  const td = (inner, cls = '', attrs = '') => `<td class="${cls}" ${attrs}>${inner}</td>`;
+  const tog = (f, i, hatch) => hatch ? td('', 'hatch')
+      : td(`<span class="${esc(H[i][f])}">${esc(H[i][f])}</span>`, 'tap', `data-act="tog" data-ci="${ci}" data-hi="${i}" data-f="${f}"`);
+  const T = totCells(t);
+  const numIn = (f, i) => `<td class="inp ${f}"><input type="text" autocomplete="off" enterkeyhint="next"
+      inputmode="${f === 'putts' ? 'numeric' : 'text'}" data-num="${f}" data-ci="${ci}" data-hi="${i}"
+      value="${f === 'score' ? fmtRel(H[i].score) : (H[i].putts ?? '')}" placeholder=""></td>`;
+  return `
+  <div class="sc-title"><b>${esc(card.snap.club)} ${esc(card.snap.nine)}</b>
+    <small>GOLF.PAPER · PAR ${t.par} · CR ${fmtCR(cardRating(card))}</small>${isOfficialId(card.courseId) ? `<span class="badge">${tt('tabOfficial')}</span>` : ''}<span class="spacer"></span>
+    <span style="font-size:13px;color:var(--muted);font-weight:600">${ci === 0 ? tt('front') : tt('back')}</span></div>
+  <div class="sc-wrap"><table class="sc">
+    <colgroup><col class="lab">${idx.map(() => '<col>').join('')}<col class="tot"></colgroup>
+    <thead><tr><th class="lab">${tt('hole')}</th>${idx.map(i => `<th>${i + 1}</th>`).join('')}<th style="font-size:13px">${tt('total')}</th></tr></thead>
+    <tbody>
+      <tr class="info"><td class="lab">${tt('distU', unitOf(card.snap))}</td>${idx.map(i => td(esc(P[i].dist))).join('')}<td class="tot">${t.dist.toLocaleString()}</td></tr>
+      <tr class="info par"><td class="lab">${tt('par')}</td>${idx.map(i => td(esc(P[i].par))).join('')}<td class="tot">${t.par}</td></tr>
+      <tr class="big"><td class="lab">${tt('score')}</td>${idx.map(i => numIn('score', i)).join('')}
+        <td class="tot" style="font-size:22px" data-tot="score">${T.score}</td></tr>
+      <tr class="sec tg"><td class="lab">${tt('fwHit')}</td>${idx.map(i => tog('fw', i, P[i].par <= 3)).join('')}<td class="tot" data-tot="fw">${T.fw}</td></tr>
+      <tr class="tg"><td class="lab">GIR</td>${idx.map(i => tog('gir', i)).join('')}<td class="tot" data-tot="gir">${T.gir}</td></tr>
+      <tr class="big sec"><td class="lab">${tt('putts')}</td>${idx.map(i => numIn('putts', i)).join('')}
+        <td class="tot" style="font-size:20px" data-tot="putts">${T.putts}</td></tr>
+    </tbody>
+  </table></div>`;
+}
+// 휴대폰: 홀이 세로로 한 줄씩 (홀 | 파 | 스코어 | 페어웨이 | GIR | 퍼트)
+function cardHTMLMobile(card, ci) {
+  const P = card.snap.holes, H = card.holes, t = cardTotals(card), T = totCells(t);
+  const tog = (f, i, hatch) => hatch ? `<td class="hatch"></td>`
+      : `<td class="tap" data-act="tog" data-ci="${ci}" data-hi="${i}" data-f="${f}"><span class="${esc(H[i][f])}">${esc(H[i][f])}</span></td>`;
+  const numIn = (f, i) => `<td class="inp ${f}"><input type="text" autocomplete="off" enterkeyhint="next"
+      inputmode="${f === 'putts' ? 'numeric' : 'text'}" data-num="${f}" data-ci="${ci}" data-hi="${i}"
+      value="${f === 'score' ? fmtRel(H[i].score) : (H[i].putts ?? '')}"></td>`;
+  return `
+  <div class="sc-title"><b>${esc(card.snap.club)} ${esc(card.snap.nine)}</b><span class="spacer"></span>
+    <span style="font-size:13px;color:var(--muted);font-weight:600">${ci === 0 ? tt('front') : tt('back')}</span></div>
+  <div class="hint" style="margin:-2px 2px 6px">PAR ${t.par} · CR ${fmtCR(cardRating(card))} · ${t.dist.toLocaleString()}${unitOf(card.snap)}</div>
+  <div class="sc-wrap"><table class="sc msc">
+    <colgroup><col class="m-h"><col class="m-p"><col class="m-s"><col class="m-t"><col class="m-t"><col class="m-s"></colgroup>
+    <thead><tr><th>${tt('hole')}</th><th>${tt('par')}</th><th>${tt('score')}</th><th>FW</th><th>GIR</th><th>${tt('puttsShort')}</th></tr></thead>
+    <tbody>
+      ${P.map((p, i) => `<tr><td class="mh"><b>${i + 1}</b><small>${esc(p.dist)}</small></td><td class="mp">${esc(p.par)}</td>
+        ${numIn('score', i)}${tog('fw', i, p.par <= 3)}${tog('gir', i)}${numIn('putts', i)}</tr>`).join('')}
+      <tr class="mtot"><td>${tt('total')}</td><td>${t.par}</td><td data-tot="score" style="font-size:20px">${T.score}</td><td data-tot="fw" style="font-size:12px">${T.fw}</td><td data-tot="gir" style="font-size:12px">${T.gir}</td><td data-tot="putts" style="font-size:18px">${T.putts}</td></tr>
+    </tbody>
+  </table></div>`;
+}
+function totCells(t) {
+  return { score: t.scored ? `${t.strokes}<span class="tot-sub">${fmtRel(t.rel)}</span>` : '',
+           fw: `${t.fw} / ${t.fwN}`, gir: `${t.gir} / 9`, putts: t.puttN ? t.putts : '' };
+}
+function updateTotals(ci) {
+  const T = totCells(cardTotals(curRound().cards[ci]));
+  document.querySelectorAll(`#card-${ci} [data-tot]`).forEach(el => el.innerHTML = T[el.dataset.tot]);
+}
+// 스코어: +1, 0, -1 처럼 파 기준으로 입력 (부호 없이 1 이라고 쳐도 +1)
+function parseNum(f, v) {
+  v = v.trim().replace(/[＋]/g, '+').replace(/[−–－]/g, '-');
+  if (v === '') return { ok: true, val: null };
+  if (f === 'score') return /^[+-]?\d{1,2}$/.test(v) ? { ok: true, val: parseInt(v, 10) } : { ok: v === '+' || v === '-', partial: true };
+  return /^\d{1,2}$/.test(v) ? { ok: true, val: parseInt(v, 10) } : { ok: false };
+}
+function rerenderCard(ci) {
+  const el = document.getElementById('card-' + ci);
+  if (el) el.innerHTML = cardHTML(curRound().cards[ci], ci);
+}
+function unbindRound() { const app = document.getElementById('app'); app.onclick = app.oninput = app.onkeydown = app.onchange = null; }
+// 칸을 누르면 그 전 상태를 되돌리기용으로 기억 (focusin 은 addEventListener 로만 동작)
+document.getElementById('app').addEventListener('focusin', e => {
+  if (view.name !== 'round' || !e.target.dataset?.num) return;
+  pendingSnap = JSON.stringify(curRound()); setTimeout(() => e.target.select(), 0);
+});
+function bindRound() {
+  const app = document.getElementById('app');
+  app.onclick = e => {
+    const el = e.target.closest('[data-act="tog"]'); if (!el) return;
+    const ci = +el.dataset.ci, hi = +el.dataset.hi, f = el.dataset.f;
+    const h = curRound().cards[ci]?.holes[hi]; if (!h) return;
+    pushUndo(); h[f] = { '': 'O', 'O': 'X', 'X': '' }[h[f] || '']; save(); rerenderCard(ci);
+  };
+  app.oninput = e => {
+    const el = e.target; if (!el.dataset.num) return;
+    const ci = +el.dataset.ci, hi = +el.dataset.hi, f = el.dataset.num;
+    const r = parseNum(f, el.value);
+    el.classList.toggle('bad', !r.ok);
+    if (r.ok && !r.partial && curRound().cards[ci].holes[hi][f] !== r.val) {
+      if (pendingSnap) { pushUndo(pendingSnap); pendingSnap = null; }
+      curRound().cards[ci].holes[hi][f] = r.val; save(); updateTotals(ci); updateSummary();
+    }
+  };
+  app.onkeydown = e => {
+    const el = e.target; if (!el.dataset.num) return;
+    const dir = { Enter: 1, ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!dir) return;
+    e.preventDefault();
+    const all = [...document.querySelectorAll(`[data-num="${el.dataset.num}"]`)];
+    const nx = all[all.indexOf(el) + dir];
+    if (nx) { nx.focus(); nx.select(); } else if (e.key === 'Enter') el.blur();
+  };
+
+  app.onchange = e => {
+    const el = e.target; if (!el.dataset.num) return;
+    const h = curRound().cards[+el.dataset.ci].holes[+el.dataset.hi], f = el.dataset.num;
+    el.value = f === 'score' ? fmtRel(h.score) : (h.putts ?? ''); el.classList.remove('bad');
+  };
+}
+
+/* =========================================================
+   통계용 공통 계산
+   ========================================================= */
+const byDateAsc = (a, b) => (a.date || '').localeCompare(b.date || '') || 0;
+const cardDone = c => c.holes.every(h => h.score != null);
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const mmdd = d => d ? d.slice(5).replace('-', '/') : '';
+const pctTxt = v => v == null ? '-' : Math.round(v * 100) + '%';
+// 핸디캡: 최근 20라운드 중 잘 친 8라운드의 평균 오버파 (8라운드가 안 되면 있는 만큼 중 상위 40%)
+function handicapOf(toPars) {
+  if (!toPars.length) return { hcp: null, used: [] };
+  const n = toPars.length >= 20 ? 8 : Math.max(1, Math.round(toPars.length * 0.4));
+  const order = toPars.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]).slice(0, n);
+  return { hcp: mean(order.map(o => o[0])), used: order.map(o => o[1]) };
+}
+
+function roundRates(r) {
+  const c = { fw: [0, 0], gir: [0, 0] };
+  let putts = 0, puttN = 0;
+  r.cards.forEach(card => card.holes.forEach((h, i) => {
+    for (const k in c) {
+      if (k === 'fw' && card.snap.holes[i].par <= 3) continue;
+      if (h[k]) { c[k][1]++; if (h[k] === 'O') c[k][0]++; }
+    }
+    if (h.putts != null) { putts += h.putts; puttN++; }
+  }));
+  const o = {};
+  for (const k in c) o[k] = c[k][1] ? c[k][0] / c[k][1] : null;
+  o.putts = puttN ? putts / puttN * 18 : null;
+  return o;
+}
+
+/* ---- 작은 차트 (최근 20개) ---- */
+function trendChart(pts, opt) {
+  if (!pts.length) return `<div class="note">${tt('noData')}</div>`;
+  const W = opt.W || 600, H = opt.H || 190, L = 34, Rt = 10, Tp = 18, B = 24;
+  const vs = pts.map(p => p.v).filter(v => v != null), avg = mean(vs);
+  const hy = opt.hcp && opt.hcp.y != null ? opt.hcp.y : null;
+  let lo, hi;
+  if (opt.pct) { lo = 0; hi = 1; }
+  else if (!vs.length) { lo = 0; hi = 1; }
+  else { const ex = [...vs, avg].concat(hy != null ? [hy] : []); lo = Math.min(...ex); hi = Math.max(...ex); const pad = Math.max(2, (hi - lo) * 0.25); lo = Math.floor(lo - pad); hi = Math.ceil(hi + pad); }
+  const n = pts.length, step = (W - L - Rt) / Math.max(n, 1);
+  const x = i => L + step * (i + 0.5), y = v => Tp + (H - Tp - B) * (1 - (v - lo) / (hi - lo || 1));
+  const ticks = opt.pct ? [0, .5, 1] : [lo, Math.round((lo + hi) / 2), hi];
+  const fmt = opt.fmt || (v => v);
+  let g = ticks.map(t => `<line x1="${L}" x2="${W - Rt}" y1="${y(t)}" y2="${y(t)}" stroke="#e6ebe7"/>
+      ${avg != null && Math.abs(y(t) - y(avg)) < 22 ? '' : `<text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="#8a978f">${opt.pct ? Math.round(t * 100) + '%' : t}</text>`}`).join('');
+  // 베스트 (가장 낮은 값) 위치
+  const bestI = opt.best && vs.length ? pts.reduce((bi, p, i) => p.v != null && (bi < 0 || p.v < pts[bi].v) ? i : bi, -1) : -1;
+  let marks = '';
+  if (opt.pct) {
+    const bw = Math.min(22, step - 4);
+    marks = pts.map((p, i) => {
+      if (p.v == null) return `<rect x="${x(i) - bw / 2}" y="${y(0) - 6}" width="${bw}" height="6" rx="2" fill="#222"/>`;
+      const top = y(p.v), h = Math.max(0, y(0) - top);
+      return `<path d="M${x(i) - bw / 2},${y(0)} V${top + Math.min(4, h)} q0,-4 4,-4 h${bw - 8} q4,0 4,4 V${y(0)} Z" fill="#1d5a49" opacity=".85"/>`; }).join('');
+  } else {
+    const segs = [[]];
+    pts.forEach((p, i) => p.v == null ? segs.push([]) : segs[segs.length - 1].push(`${x(i)},${y(p.v)}`));
+    marks = segs.filter(sg => sg.length > 1).map(sg => `<polyline points="${sg.join(' ')}" fill="none" stroke="#1d5a49" stroke-width="2" stroke-linejoin="round"/>`).join('');
+  }
+  // 평균선 (빨강 점선)
+  if (avg != null) marks += `<line x1="${L}" x2="${W - Rt}" y1="${y(avg)}" y2="${y(avg)}" stroke="#d6342c" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="${L - 5}" y="${y(avg) - 4}" text-anchor="end" font-size="8.5" fill="#d6342c">${tt('avg')}</text>
+    <text x="${L - 5}" y="${y(avg) + 8}" text-anchor="end" font-size="10" font-weight="700" fill="#d6342c">${opt.pct ? Math.round(avg * 100) + '%' : fmt(avg)}</text>`;
+  // 핸디캡선 (노랑 실선, 오른쪽 끝에 값)
+  if (hy != null) marks += `<line x1="${L}" x2="${W - Rt}" y1="${y(hy)}" y2="${y(hy)}" stroke="#f0a500" stroke-width="2.5"/>
+    <text x="${W - Rt - 2}" y="${y(hy) + (y(hy) - Tp < 14 ? 13 : -5)}" text-anchor="end" font-size="11" font-weight="800" fill="#9a6700" stroke="#fff" stroke-width="3" paint-order="stroke">${tt('hcp')} ${fmtHcp(opt.hcp.v)}</text>`;
+  // 점 (선 그래프) — 베스트는 노란 큰 동그라미
+  if (!opt.pct) marks += pts.map((p, i) => p.v == null
+      ? `<rect x="${x(i) - 7}" y="${H - B - 6}" width="14" height="6" rx="2" fill="#222"/>`
+      : i === bestI ? `<circle cx="${x(i)}" cy="${y(p.v)}" r="7.5" fill="#ffc21a" stroke="#9a6700" stroke-width="2"/>`
+      : `<circle cx="${x(i)}" cy="${y(p.v)}" r="4.5" fill="#1d5a49" stroke="#fff" stroke-width="2"/>`).join('');
+  // 숫자
+  const li = n - 1;
+  const crowded = step < 30, fs = step >= 40 ? 12 : step >= 26 ? 10.5 : 9;
+  const lab = v => opt.pct && crowded ? String(Math.round(v * 100)) : fmt(v);
+  marks += pts.map((p, i) => {
+    const yy = p.v == null ? (opt.pct ? y(0) - 6 : H - B - 6) - 5 : y(p.v) - (opt.pct ? 5 : i === bestI ? 12 : 9);
+    const isB = i === bestI;
+    return `<text x="${x(i)}" y="${yy}" text-anchor="middle" font-size="${isB ? fs + 1.5 : fs}" font-weight="${isB ? 900 : 700}"
+      fill="${isB ? '#9a6700' : '#1b1b1b'}" stroke="#fff" stroke-width="3" paint-order="stroke">${p.v == null ? '-' : lab(p.v)}</text>`; }).join('');
+  const every = n > 10 ? 2 : 1;
+  const xl = pts.map((p, i) => ((i % every === 0 && !(every > 1 && i === li - 1)) || i === li) ? `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#8a978f">${esc(p.label)}</text>` : '').join('');
+  const hits = pts.map((p, i) => `<rect x="${x(i) - step / 2}" y="${Tp}" width="${step}" height="${H - Tp - B}" fill="transparent"><title>${esc(p.tip || p.label)} · ${p.v == null ? tt('noRec') : fmt(p.v)}</title></rect>`).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${g}${marks}${xl}${hits}</svg>`;
+}
+
+/* =========================================================
+   기록 탭: [전체 | 공식만] → 최근 20라운드
+   ========================================================= */
+let recState = { scope: 'all', club: '' };
+function setRec(k, v) { recState[k] = v; render(); }
+const clubOf = r => [...new Set(r.cards.map(c => c.snap.club))].join(' / ');
+
+function vRecords() {
+  const fmt0 = v => Number.isInteger(v) ? String(v) : v.toFixed(1);
+  const pool = [...db.rounds].sort(byDateAsc).filter(r => recState.scope === 'all' || isOfficialRound(r));
+
+  /* --- 라운드 타수 (18홀 완주) : 전체 / 골프장 선택 --- */
+  const full = pool.filter(r => r.cards.length === 2 && r.cards.every(cardDone));
+  const clubs = [...new Set(full.map(clubOf))];
+  if (recState.club && !clubs.includes(recState.club)) recState.club = '';
+  const recent = full.filter(r => !recState.club || clubOf(r) === recState.club).slice(-20);
+  const pts = recent.map(r => { const t = roundTotals(r); return { label: mmdd(r.date), tip: r.date + ' ' + roundName(r), v: t.strokes, cr: t.rating }; });
+  const { hcp } = handicapOf(pts.map(p => p.v - p.cr));
+  const hcpY = hcp == null ? null : mean(pts.map(p => p.cr)) + hcp;   // 핸디캡(코스레이팅 대비)을 타수로 바꿔 선으로 그리기
+  const bestV = pts.length ? Math.min(...pts.map(p => p.v)) : null;
+  const scoreSec = `
+    <div class="rec scorebox">
+      <div class="rec-head">
+        <div class="name"><select onchange="setRec('club', this.value)" style="width:auto;max-width:100%;font-weight:700">
+          <option value="">${tt('allClubs')}</option>
+          ${clubs.map(c => `<option value="${esc(c)}" ${c === recState.club ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+        <span class="hint" style="margin:0">${tt('recentN', pts.length)}</span>
+      </div>
+      ${pts.length ? `<div class="legend"><span><i class="lg-avg"></i>${tt('avg')}</span><span><i class="lg-hcp"></i>${tt('hcp')}</span><span><i class="lg-best"></i>${tt('best')}</span></div>
+      ${trendChart(pts, { fmt: fmt0, best: true, hcp: { y: hcpY, v: hcp }, W: isMobile() ? 420 : 840, H: isMobile() ? 230 : 250 })}
+      <div class="vals">${[...pts].reverse().map(p => `<span class="${p.v === bestV ? 'best' : ''}">${esc(p.label)} <b>${p.v}</b></span>`).join('')}</div>`
+      : `<div class="note">${tt('need18')}</div>`}
+    </div>`;
+
+  /* --- 샷 지표 (최근 20라운드) --- */
+  const recent20 = pool.filter(r => r.cards.length === 2 && r.cards.some(c => c.holes.some(h => h.score != null || h.fw || h.gir || h.putts != null))).slice(-20);
+  const rates = recent20.map(r => ({ r, x: roundRates(r) }));
+  const metric = (key, name, pct) => {
+    const mp = rates.map(o => ({ label: mmdd(o.r.date), tip: o.r.date, v: o.x[key] }));
+    const f = pct ? pctTxt : v => Number.isInteger(v) ? String(v) : v.toFixed(1);
+    const a = mean(mp.filter(p => p.v != null).map(p => p.v));
+    return `<div class="rec">
+      <div class="rec-head"><div class="name metric-name">${name}</div><div class="stat"><b>${a == null ? '-' : f(a)}</b></div></div>
+      ${trendChart(mp, { pct, fmt: f, W: 420, H: 170 })}
+    </div>`;
+  };
+
+  return `<div class="row" style="margin-top:4px">
+    ${segHTML([['all', tt('scAll')], ['official', tt('scOff')]], recState.scope, 'setRecScope')}</div>
+  <div class="sec-h">${tt('scoreBox')}</div>
+  ${scoreSec}
+  <div class="sec-h">${tt('shotStats')}</div>
+  <div class="recgrid">
+    ${metric('fw', tt('m_fw'), true)}
+    ${metric('gir', tt('m_gir'), true)}
+    ${metric('putts', tt('m_putts'), false)}
+  </div>`;
+}
+function setRecScope(v) { recState.scope = v; recState.club = ''; render(); }
+
+/* =========================================================
+   골프장: [공식 | 직접 추가]
+   ========================================================= */
+let courseTab = OFFICIAL_COURSES.length ? 'official' : 'mine';
+function setCourseTab(v) { courseTab = v; exportSel = null; render(); }
+let exportSel = null;   // 내보내기 선택 중이면 선택한 골프장 id 모음
+function courseListHTML(list, editable) {
+  const clubs = {};
+  list.forEach(c => (clubs[c.club] = clubs[c.club] || []).push(c));
+  return Object.entries(clubs).map(([club, cs]) => `
+    <div class="club-h">${esc(club)} <small>${tt('ninesN', cs.length)}</small></div>
+    <div class="cgrid">${cs.map(c => {
+      const par = parOf(c), cr = ratingOf(c), sel = exportSel && exportSel.has(c.id);
+      const click = exportSel ? `toggleExport('${esc(c.id)}')` : `go('course','${esc(c.id)}')`;
+      return `<div class="ccard ${sel ? 'sel' : ''}" onclick="${click}">
+        <div class="ccard-h">${exportSel ? `<input type="checkbox" ${sel ? 'checked' : ''} tabindex="-1">` : ''}<b>${esc(c.nine)}</b>
+          ${editable && !exportSel ? `<button class="btn ghost sm" onclick="event.stopPropagation();go('courseEdit','${esc(c.id)}')">${tt('edit')}</button>` : ''}</div>
+        <div class="cstats">
+          <div><small>${tt('par')}</small><b>${par}</b></div>
+          <div><small>${tt('lenLbl')}</small><b>${c.holes.reduce((a, h) => a + (+h.dist || 0), 0).toLocaleString()}</b><em>${unitOf(c)}</em></div>
+          <div><small>CR</small><b>${fmtCR(cr ?? par)}</b>${cr == null ? `<em>${tt('crIsPar')}</em>` : ''}</div>
+        </div>
+      </div>`; }).join('')}</div>`).join('');
+}
+function vCourses() {
+  const head = `<div class="row" style="margin:4px 0 12px">
+    ${segHTML([['official', tt('tabOfficial')], ['mine', tt('tabMine')]], courseTab, 'setCourseTab')}${info(courseTab === 'official' ? 'officialHint' : 'mineHint')}</div>`;
+  const search = `<div class="csearch"><input type="search" id="course-q" value="${esc(courseQuery)}" placeholder="${esc(tt('searchPh'))}" oninput="courseQuery=this.value;updateCourseList()"></div>`;
+  if (courseTab === 'official') return `${head}${search}
+    <div class="listzone" id="course-list">${courseListBody()}</div>`;
+  const tools = exportSel ? `
+  <div class="toolbar selmode">
+    <p class="hint"><b>${tt('selCount', exportSel.size)}</b> · ${tt('pickHint')}</p>
+    <div class="row">
+      <button class="btn ghost sm" onclick="selectAllExport(true)">${tt('selectAll')}</button>
+      <button class="btn ghost sm" onclick="selectAllExport(false)">${tt('selectNone')}</button>
+      <span class="spacer"></span>
+      <button class="btn ghost" onclick="exportSel=null;render()">${tt('cancel')}</button>
+      <button class="btn" ${exportSel.size ? '' : 'disabled'} onclick="exportCourses()">${tt('exportSelBtn', exportSel.size)}</button>
+    </div>
+  </div>` : `
+  <div class="toolbar">
+    <div class="row">
+      <button class="btn" onclick="go('courseEdit')">${tt('addCourseBtn')}</button>
+      <button class="btn ghost" onclick="startExport()">${tt('exportCourses')}</button>
+      <label class="btn ghost filebtn">${tt('importCourses')}<input type="file" accept=".json,application/json" onchange="importCourses(this.files[0]);this.value=''"></label>
+    </div>
+  </div>`;
+  return `${head}${tools}${search}<div class="listzone" id="course-list">${courseListBody()}</div>`;
+}
+function startExport() { if (!db.courses.length) return alert(tt('nothingToExport')); exportSel = new Set(); render(); }
+function toggleExport(id) { exportSel.has(id) ? exportSel.delete(id) : exportSel.add(id); render(); }
+function selectAllExport(on) { exportSel = new Set(on ? filterCourses(db.courses).map(c => c.id) : []); render(); }
+let courseQuery = '';
+const filterCourses = list => { const q = courseQuery.trim().toLowerCase(); return q ? list.filter(c => `${c.club} ${c.nine}`.toLowerCase().includes(q)) : list; };
+function courseListBody() {
+  const base = courseTab === 'official' ? OFFICIAL_COURSES : db.courses;
+  if (!base.length) return `<div class="empty">${tt(courseTab === 'official' ? 'noOfficial' : 'noMine')}</div>`;
+  const list = filterCourses(base);
+  return list.length ? courseListHTML(list, courseTab !== 'official') : `<div class="empty">${tt('noSearch')}</div>`;
+}
+function updateCourseList() { const el = document.getElementById('course-list'); if (el) el.innerHTML = courseListBody(); }
+function downloadJSON(obj, name) {
+  const blob = new Blob([JSON.stringify(obj, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  const d = new Date(), z = n => String(n).padStart(2, '0');
+  a.download = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}_${name}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function exportCourses() {
+  const list = db.courses.filter(c => exportSel && exportSel.has(c.id));
+  if (!list.length) return alert(tt('pickToExport'));
+  exportSel = null; render();
+  downloadJSON({ app: 'golf.paper', type: 'courses', version: 1, courses: list.map(({ club, nine, unit, rating, holes }) => ({ club, nine, unit: unit || 'm', rating: ratingOf({ rating }), holes })) }, 'golfpaper-courses');
+}
+const validCourse = c => c && typeof c.club === 'string' && typeof c.nine === 'string' && c.club.trim() && c.nine.trim()
+  && Array.isArray(c.holes) && c.holes.length === 9 && c.holes.every(h => [3, 4, 5, 6].includes(+h.par));
+function importCourses(file) {
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(rd.result);
+      const list = Array.isArray(d) ? d : d.courses;   // 골프장 파일이나 백업 파일 둘 다 받기
+      if (!Array.isArray(list) || !list.some(validCourse)) throw new Error(tt('notCourseFile'));
+      let added = 0, skipped = 0;
+      list.filter(validCourse).forEach(c => {
+        if (allCourses().some(x => sameCourse(x, c))) { skipped++; return; }
+        const cr = ratingOf(c);
+        db.courses.push({ id: uid(), club: c.club.trim().slice(0, 40), nine: c.nine.trim().slice(0, 40), unit: c.unit === 'yd' ? 'yd' : 'm', rating: cr != null && cr >= 20 && cr <= 60 ? cr : null,
+          holes: c.holes.map(h => ({ dist: Math.max(0, Math.round(+h.dist || 0)), par: +h.par })) });
+        added++;
+      });
+      save(); courseTab = 'mine'; render();
+      alert(tt('importedCourses', added) + (skipped ? tt('skippedCourses', skipped) : ''));
+    } catch (e) { alert(tt('importFail') + e.message); }
+  };
+  rd.readAsText(file);
+}
+
+function vCourseEdit(id) {
+  if (id && isOfficialId(id)) return vCourseStats(id);
+  const c = db.courses.find(x => x.id === id) || { club: '', nine: '', unit: lang === 'en' ? 'yd' : 'm', holes: Array.from({ length: 9 }, () => ({ dist: '', par: 4 })) };
+  const clubs = [...new Set(allCourses().map(x => x.club))];
+  return `<h2>${id ? tt('editCourseH') : tt('addCourseH')}${info('courseEditHint')}</h2>
+  <div class="card">
+    <label class="f">${tt('clubName')}</label>
+    <input type="text" id="ce-club" list="club-list" maxlength="40" value="${esc(c.club)}" placeholder="${esc(tt('clubPh'))}">
+    <datalist id="club-list">${clubs.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+    <label class="f">${tt('nineName')}</label>
+    <input type="text" id="ce-nine" maxlength="40" value="${esc(c.nine)}" placeholder="${esc(tt('ninePh'))}">
+    <label class="f">${tt('crLabel')}${info('crHint')}</label>
+    <input type="number" step="0.1" inputmode="decimal" id="ce-cr" style="width:160px" value="${ratingOf(c) ?? ''}" placeholder="${esc(tt('crPh'))}">
+    <label class="f">${tt('unit')}</label>
+    <select id="ce-unit" style="width:auto">${['m', 'yd'].map(u => `<option ${unitOf(c) === u ? 'selected' : ''}>${u}</option>`).join('')}</select>
+    <label class="f">${tt('distPar')}</label>
+    ${isMobile() ? `<table class="edit">
+      <tr><th>${tt('hole')}</th><th>${tt('distRow', unitOf(c))}</th><th>${tt('par')}</th></tr>
+      ${c.holes.map((h, i) => `<tr><th>${i + 1}</th><td><input type="number" inputmode="numeric" id="ce-d${i}" value="${esc(h.dist)}"></td>
+        <td><select id="ce-p${i}" style="padding:6px 2px">${[3, 4, 5, 6].map(p => `<option ${+h.par === p ? 'selected' : ''}>${p}</option>`).join('')}</select></td></tr>`).join('')}
+    </table>` : `<div style="overflow-x:auto"><table class="edit">
+      <tr><th>${tt('hole')}</th>${c.holes.map((_, i) => `<th>${i + 1}</th>`).join('')}</tr>
+      <tr><th>${tt('distRow', unitOf(c))}</th>${c.holes.map((h, i) => `<td><input type="number" inputmode="numeric" id="ce-d${i}" value="${esc(h.dist)}"></td>`).join('')}</tr>
+      <tr><th>${tt('par')}</th>${c.holes.map((h, i) => `<td><select id="ce-p${i}" style="padding:6px 2px">${[3, 4, 5, 6].map(p => `<option ${+h.par === p ? 'selected' : ''}>${p}</option>`).join('')}</select></td>`).join('')}</tr>
+    </table></div>`}
+    <div class="row" style="margin-top:12px">
+      <button class="btn" onclick="saveCourse('${esc(id || '')}')">${tt('save')}</button>
+      <button class="btn ghost" onclick="go('courses')">${tt('cancel')}</button>
+      <span class="spacer"></span>
+      ${id ? `<button class="btn danger sm" onclick="delCourse('${esc(id)}')">${tt('del')}</button>` : ''}
+    </div>
+  </div>`;
+}
+function saveCourse(id) {
+  const club = document.getElementById('ce-club').value.trim(), nine = document.getElementById('ce-nine').value.trim();
+  const unit = document.getElementById('ce-unit').value;
+  const crRaw = document.getElementById('ce-cr').value.trim(), rating = crRaw === '' ? null : Math.round(+crRaw * 10) / 10;
+  if (!club || !nine) return alert(tt('needNames'));
+  if (rating != null && !(rating >= 20 && rating <= 60)) return alert(tt('crBad'));
+  if (allCourses().some(x => x.id !== id && sameCourse(x, { club, nine }))) return alert(tt('dupCourse'));
+  const holes = [...Array(9).keys()].map(i => ({ dist: +document.getElementById('ce-d' + i).value || 0, par: +document.getElementById('ce-p' + i).value }));
+  if (id) Object.assign(db.courses.find(x => x.id === id), { club, nine, unit, rating, holes });
+  else db.courses.push({ id: uid(), club, nine, unit, rating, holes });
+  save(); courseTab = 'mine'; go('courses');
+}
+function delCourse(id) {
+  if (!confirm(tt('delCourseQ'))) return;
+  db.courses = db.courses.filter(x => x.id !== id); save(); courseTab = 'mine'; go('courses');
+}
+
+/* ---- 골프장별 지난 기록 ---- */
+function vCourseStats(id) {
+  const c = findCourse(id);
+  if (!c) return `<div class="empty">${tt('courseNotFound')}</div>`;
+  const plays = [];
+  db.rounds.forEach(r => r.cards.forEach(k => { if (k.courseId === id) plays.push({ r, k }); }));
+  plays.sort((a, b) => (b.r.date || '').localeCompare(a.r.date || ''));
+  const idx = [...Array(9).keys()];
+  const per = idx.map(i => {
+    let sc = [], fw = [0, 0], gir = [0, 0], pt = [];
+    plays.forEach(({ k }) => {
+      const h = k.holes[i]; if (!h) return;
+      if (h.score != null) sc.push(h.score);
+      if (h.fw) { fw[1]++; if (h.fw === 'O') fw[0]++; }
+      if (h.gir) { gir[1]++; if (h.gir === 'O') gir[0]++; }
+      if (h.putts != null) pt.push(h.putts);
+    });
+    return { sc: mean(sc), fw, gir, pt: mean(pt) };
+  });
+  const pct = ([a, b]) => b ? Math.round(a / b * 100) + '%' : '-';
+  const scCls = v => v == null ? '' : v <= 0.3 ? 'good' : v >= 1.5 ? 'bad' : '';
+  return `<div class="row"><button class="btn ghost sm" onclick="courseTab='${isOfficialId(id) ? 'official' : 'mine'}';go('courses')">${tt('toCourses')}</button></div>
+  <h2 style="margin-top:12px">${esc(courseLabel(c))}<span class="cr">CR ${fmtCR(ratingOf(c) ?? parOf(c))}</span> ${isOfficialId(id) ? `<span class="badge">${tt('tabOfficial')}</span>` : ''} · ${tt('myPlays', plays.length)}${plays.length ? info('diffHint') : ''}</h2>
+  ${plays.length ? `
+  <div class="sc-wrap"><table class="stat">
+    <tr><th>${tt('hole')}</th>${idx.map(i => `<th>${i + 1}</th>`).join('')}</tr>
+    <tr><td>${tt('parDist')}</td>${idx.map(i => `<td>${esc(c.holes[i].par)}<br><small>${esc(c.holes[i].dist)}${unitOf(c)}</small></td>`).join('')}</tr>
+    <tr><td>${tt('avgScore')}</td>${per.map(p => `<td class="${scCls(p.sc)}">${p.sc == null ? '-' : fmtRel(Math.round(p.sc * 10) / 10)}</td>`).join('')}</tr>
+    <tr><td>${tt('fairway')}</td>${per.map((p, i) => `<td>${c.holes[i].par <= 3 ? '·' : pct(p.fw)}</td>`).join('')}</tr>
+    <tr><td>GIR</td>${per.map(p => `<td>${pct(p.gir)}</td>`).join('')}</tr>
+    <tr><td>${tt('avgPutts')}</td>${per.map(p => `<td>${p.pt == null ? '-' : p.pt.toFixed(1)}</td>`).join('')}</tr>
+  </table></div>
+  <h2 style="margin-top:18px;font-size:16px">${tt('playsH')}</h2>
+  ${plays.map(({ r, k }) => { const t = cardTotals(k);
+      return `<div class="card list-item" onclick="go('round','${esc(r.id)}')"><div class="date">${esc(r.date)}</div>
+        <div class="sub">${tt('playSub', t.fw, t.fwN, t.gir, t.putts)}</div>
+        <div class="score">${t.scored ? t.strokes : '-'}</div></div>`; }).join('')}`
+  : `<div class="empty">${tt('noPlays')}</div>`}`;
+}
+
+/* =========================================================
+   백업
+   ========================================================= */
+function vBackup() {
+  return `<h2>${tt('backupH')}</h2>
+  <div class="card">
+    <p style="margin-top:0">${CLOUD ? tt('backupCloud') : tt('backupLocal')}</p>
+    <div class="row"><button class="btn" onclick="downloadJSON({ app: 'golf.paper', type: 'backup', ...onlyRounds(db) }, 'golfpaper-backup')">${tt('exportBtn')}</button></div>
+  </div>
+  <div class="card">
+    <p style="margin-top:0">${tt('importP')}</p>
+    <input type="file" accept=".json,application/json" onchange="importData(this.files[0])">
+  </div>
+  <p class="hint">${tt('counts', db.courses.length, db.rounds.length)}</p>`;
+}
+function importData(file) {
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(rd.result);
+      if (!Array.isArray(d.courses) || !Array.isArray(d.rounds)) throw new Error(tt('notBackup'));
+      if (!confirm(tt('importQ', d.courses.length, d.rounds.length))) return;
+      // 골프장·라운드만 가져오기 (같은 브라우저에 있는 예전 연습 기록은 그대로 둠)
+      db = CLOUD ? onlyRounds(d) : { ...db, ...onlyRounds(d) };
+      migrate(); save(); if (CLOUD) flushSave(); go('home');
+    } catch (e) { alert(tt('importFail') + e.message); }
+  };
+  rd.readAsText(file);
+}
+
+/* =========================================================
+   랭킹 — 세계: 공식 골프장 라운드만 / 친구·그룹: 전체 라운드
+   선수마다 최근 20라운드(18홀 완주)를 받아서 화면에서 계산
+   ========================================================= */
+const MIN_ROUNDS = 5;
+const rankState = { scope: 'world', country: '', metric: 'avg', group: '' };
+let friendList = null, myGroups = null;
+function setRank(k, v) { rankState[k] = v; if (k === 'scope' || k === 'metric') render(); else loadBoard(); }
+const sumK = (L, k) => L.reduce((a, s) => a + (+s[k] || 0), 0);
+const toPar = s => s.strokes - (s.rating != null ? +s.rating : s.par);   // 코스레이팅 대비 (레이팅 없으면 파)
+const RANK = {
+  avg:   { asc: true,  val: L => mean(L.map(toPar)), show: v => fmt1(v), cell: s => s.strokes },
+  hcp:   { asc: true,  val: L => handicapOf(L.map(toPar)).hcp, show: fmtHcp, cell: s => s.strokes, hl: L => handicapOf(L.map(toPar)).used },
+  fw:    { asc: false, val: L => sumK(L, 'fw_n') ? sumK(L, 'fw') / sumK(L, 'fw_n') : null, show: v => Math.round(v * 100) + '%', cell: s => s.fw_n ? Math.round(100 * s.fw / s.fw_n) + '%' : '-' },
+  gir:   { asc: false, val: L => sumK(L, 'gir_n') ? sumK(L, 'gir') / sumK(L, 'gir_n') : null, show: v => Math.round(v * 100) + '%', cell: s => s.gir_n ? Math.round(100 * s.gir / s.gir_n) + '%' : '-' },
+  putts: { asc: true,  val: L => sumK(L, 'putt_n') ? sumK(L, 'putts') * 18 / sumK(L, 'putt_n') : null, show: v => v.toFixed(1), cell: s => s.putt_n ? Math.round(s.putts * 18 / s.putt_n) : '-' },
+  best:  { asc: true,  val: L => Math.min(...L.map(toPar)), show: (v, L) => { const b = L.reduce((m, s) => toPar(s) < toPar(m) ? s : m); return `${b.strokes} <small style="font-weight:600">(${fmt1(toPar(b))})</small>`; },
+           cell: s => s.strokes, hl: L => { const m = Math.min(...L.map(toPar)); return [L.findIndex(s => toPar(s) === m)]; } },
+};
+
+function vRank() {
+  const s = rankState, social = CLOUD && me;
+  if (!social) s.scope = 'world';
+  return `<h2>${tt('rankH')}${info('rankNoteWorld', s.metric === 'hcp' && 'hcpNote', !CLOUD && 'localNote')}</h2>
+  <div class="filters">
+    ${segHTML(['world', 'friends', 'group'].map(k => [k, tt(k), k !== 'world' && !social]), s.scope, 'setRankScope')}
+    ${s.scope === 'world' && CLOUD ? `<label>${tt('country')}<select onchange="setRank('country',this.value)"><option value="">${tt('allCountries')}</option>${COUNTRIES.map(c => `<option ${s.country === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>` : ''}
+    ${s.scope === 'group' ? `<label>${tt('chooseGroup')}<select onchange="setRank('group',this.value)">${(myGroups || []).map(g => `<option value="${esc(g.id)}" ${s.group === g.id ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></label>` : ''}
+    <label>${tt('metric')}<select onchange="setRank('metric',this.value)">${Object.keys(RANK).map(k => `<option value="${k}" ${s.metric === k ? 'selected' : ''}>${tt('mt_' + k)}</option>`).join('')}</select></label>
+  </div>
+  ${CLOUD && !me ? `<p class="hint" style="margin:0 0 10px">${tt('socialLogin')} <a href="#" onclick="go('account');return false">${tt('signIn')}</a></p>` : ''}
+  <div class="rank-wrap" id="board"><div class="empty">${tt('loading')}</div></div>
+`;
+}
+function setRankScope(v) { setRank('scope', v); }
+
+// 선수 목록: [{user_id, handle, country, rounds: [오래된 → 최근 요약 최대 20개]}]
+function localPlayers() {
+  const official = rankState.scope === 'world';
+  const L = db.rounds.filter(isFull).filter(r => !official || isOfficialRound(r)).sort(byDateAsc).slice(-20).map(summarize);
+  return [{ user_id: 'local', handle: tt('me'), country: '', rounds: L }];
+}
+async function cloudPlayers() {
+  const s = rankState; let ids = null;
+  if (s.scope === 'friends') { if (friendList == null) friendList = await apiFriends(); ids = [me.id, ...friendList.map(f => f.id)]; }
+  if (s.scope === 'group') {
+    if (myGroups == null) myGroups = await apiGroups();
+    if (!myGroups.length) return { msg: tt('noGroups') };
+    if (!myGroups.some(g => g.id === s.group)) { s.group = myGroups[0].id; render(); return { stop: true }; }
+    const m = await sb.from('group_members').select('user_id').eq('group_id', s.group); if (m.error) throw m.error;
+    ids = m.data.map(x => x.user_id);
+  }
+  let q = sb.from('ranking_rounds').select('user_id,handle,country,' + (s.scope === 'world' ? 'official20' : 'all20')).limit(2000);
+  if (ids) q = q.in('user_id', ids);
+  if (s.scope === 'world' && s.country) q = q.eq('country', s.country);
+  const r = await q; if (r.error) throw r.error;
+  return { players: r.data.map(p => ({ user_id: p.user_id, handle: p.handle, country: p.country, rounds: (s.scope === 'world' ? p.official20 : p.all20) || [] })) };
+}
+async function loadBoard() {
+  const el = () => document.getElementById('board');
+  try {
+    let players;
+    if (!CLOUD) players = localPlayers();
+    else { const r = await cloudPlayers(); if (r.stop) return; if (r.msg) { if (el()) el().innerHTML = `<div class="empty">${r.msg}</div>`; return; } players = r.players; }
+    if (!el()) return;
+    const M = RANK[rankState.metric];
+    const rows = players.filter(p => p.rounds.length >= MIN_ROUNDS).map(p => ({ ...p, v: M.val(p.rounds) }))
+      .sort((a, b) => (a.v == null) - (b.v == null) || (M.asc ? a.v - b.v : b.v - a.v));
+    if (!rows.length) { el().innerHTML = `<div class="empty">${tt('nobody')}</div>`; return; }
+    let rank = 0, prev;
+    el().innerHTML = `<table class="rank">
+      <colgroup><col class="c-rk"><col class="c-pl"><col class="c-mv">${'<col>'.repeat(20)}</colgroup>
+      <tr><th class="stk s1">#</th><th class="stk s2">${tt('player')}</th><th>${tt('mt_' + rankState.metric)}</th><th colspan="20">${tt('colRecent')}</th></tr>
+      ${rows.map((p, i) => {
+        if (p.v !== prev) { rank = i + 1; prev = p.v; }
+        const mine = p.user_id === 'local' || (me && p.user_id === me.id);
+        const pad = 20 - p.rounds.length, hl = new Set((M.hl ? M.hl(p.rounds) : []).map(j => j + pad));
+        const cells = Array.from({ length: 20 }, (_, j) => j < pad ? `<td class="rd pad">-</td>`
+          : `<td class="rd ${hl.has(j) ? 'hl' : ''}" title="${esc(p.rounds[j - pad].played_on)}${p.rounds[j - pad].rating != null ? ' · CR ' + esc(fmtCR(+p.rounds[j - pad].rating)) + ' · ' + esc(fmt1(toPar(p.rounds[j - pad]))) : ''}">${esc(M.cell(p.rounds[j - pad]))}</td>`).join('');
+        return `<tr class="${mine ? 'me' : ''}"><td class="stk s1 rk">${rank}</td>
+          <td class="stk s2">${esc(p.handle)}${mine && CLOUD ? ` <span class="hint">(${tt('you')})</span>` : ''}${p.country ? `<span class="cc">${esc(p.country)}</span>` : ''}</td>
+          <td class="mv">${p.v == null ? '-' : M.show(p.v, p.rounds)}</td>${cells}</tr>`;
+      }).join('')}</table>`;
+  } catch (e) { console.error(e); if (el()) el().innerHTML = `<div class="empty">${tt('offline')}</div>`; }
+}
+
+/* =========================================================
+   친구 · 그룹
+   ========================================================= */
+async function apiFriends() {
+  const f = await sb.from('friends').select('friend_id').eq('user_id', me.id); if (f.error) throw f.error;
+  const ids = f.data.map(x => x.friend_id); if (!ids.length) return [];
+  const p = await sb.from('profiles').select('id,handle,country').in('id', ids); if (p.error) throw p.error;
+  return p.data.sort((a, b) => a.handle.localeCompare(b.handle));
+}
+async function apiGroups() { const g = await sb.from('groups').select('id,name,code,owner').order('name'); if (g.error) throw g.error; return g.data; }
+async function loadSocial() {
+  try { [friendList, myGroups] = await Promise.all([apiFriends(), apiGroups()]); }
+  catch (e) { console.error(e); friendList = friendList || []; myGroups = myGroups || []; alert(tt('offline')); }
+  if (view.name === 'social') render();
+}
+function vSocial() {
+  if (!CLOUD) return `<h2>${tt('socialH')}${info('localNote')}</h2><div class="card empty">${tt('comingOnline')}</div>`;
+  if (!me) return `<h2>${tt('socialH')}</h2>${vNeedLogin()}`;
+  const fl = friendList, gl = myGroups;
+  return `<h2>${tt('socialH')}</h2>
+  <div class="two">
+    <div class="card">
+      <div class="sec-h" style="margin-top:4px">${tt('friends')}</div>
+      <div class="row"><div><div class="hint" style="margin:0">${tt('myCode')}</div><div class="code">${esc(me.friend_code)}</div></div>
+        <button class="btn ghost sm" onclick="copyText('${esc(me.friend_code)}')">${tt('copy')}</button></div>
+      <form class="row" style="margin:12px 0" onsubmit="addFriend(event)"><input type="text" id="f-code" maxlength="6" autocomplete="off" placeholder="${esc(tt('addFriend'))}" style="flex:1;text-transform:uppercase"><button class="btn">${tt('add')}</button></form>
+      ${fl == null ? `<div class="hint">${tt('loading')}</div>` : fl.length ? fl.map(f => `<div class="item"><span class="grow">${esc(f.handle)}<span class="cc">${esc(f.country)}</span></span>
+        <button class="btn ghost sm" onclick="removeFriend('${esc(f.id)}')">${tt('remove')}</button></div>`).join('') : `<div class="hint">${tt('noFriends')}</div>`}
+    </div>
+    <div class="card">
+      <div class="sec-h" style="margin-top:4px">${tt('groupsH')}</div>
+      <form class="row" onsubmit="createGroup(event)"><input type="text" id="g-name" maxlength="40" placeholder="${esc(tt('groupName'))}" style="flex:1"><button class="btn">${tt('create')}</button></form>
+      <form class="row" style="margin:8px 0 12px" onsubmit="joinGroup(event)"><input type="text" id="g-code" maxlength="6" autocomplete="off" placeholder="${esc(tt('joinCode'))}" style="flex:1;text-transform:uppercase"><button class="btn ghost">${tt('join')}</button></form>
+      ${gl == null ? `<div class="hint">${tt('loading')}</div>` : gl.length ? gl.map(g => `<div class="item"><span class="grow"><b>${esc(g.name)}</b><br><span class="hint">${tt('inviteCode')} <b>${esc(g.code)}</b></span></span>
+        <button class="btn ghost sm" onclick="copyText('${esc(g.code)}')">${tt('copy')}</button>
+        <button class="btn ghost sm" onclick="leaveGroup('${esc(g.id)}')">${tt('leave')}</button></div>`).join('') : `<div class="hint">${tt('noGroups')}</div>`}
+    </div>
+  </div>`;
+}
+async function copyText(v) { try { await navigator.clipboard.writeText(v); alert(tt('copied', v)); } catch (e) { prompt('', v); } }
+async function addFriend(e) {
+  e.preventDefault();
+  const code = document.getElementById('f-code').value.trim().toUpperCase(); if (!code) return;
+  try {
+    const p = await sb.from('profiles').select('id').eq('friend_code', code).maybeSingle(); if (p.error) throw p.error;
+    if (!p.data || p.data.id === me.id) return alert(tt('notFound'));
+    const r = await sb.from('friends').insert({ friend_id: p.data.id }); if (r.error && r.error.code !== '23505') throw r.error;
+    friendList = await apiFriends(); render(); alert(tt('friendAdded'));
+  } catch (err) { console.error(err); alert(tt('offline')); }
+}
+async function removeFriend(id) {
+  try { const r = await sb.from('friends').delete().eq('user_id', me.id).eq('friend_id', id); if (r.error) throw r.error; friendList = friendList.filter(f => f.id !== id); render(); }
+  catch (err) { console.error(err); alert(tt('offline')); }
+}
+async function createGroup(e) {
+  e.preventDefault();
+  const name = document.getElementById('g-name').value.trim(); if (!name) return;
+  try { const r = await sb.rpc('create_group', { p_name: name }); if (r.error) throw r.error; myGroups = await apiGroups(); render(); alert(tt('created', r.data.code)); }
+  catch (err) { console.error(err); alert(tt('offline')); }
+}
+async function joinGroup(e) {
+  e.preventDefault();
+  const code = document.getElementById('g-code').value.trim(); if (!code) return;
+  try { const r = await sb.rpc('join_group', { p_code: code }); if (r.error) throw r.error;
+    if (!r.data) return alert(tt('notFound')); myGroups = await apiGroups(); render(); alert(tt('joined')); }
+  catch (err) { console.error(err); alert(tt('offline')); }
+}
+async function leaveGroup(id) {
+  if (!confirm(tt('leaveQ2'))) return;
+  try { const r = await sb.from('group_members').delete().eq('group_id', id).eq('user_id', me.id); if (r.error) throw r.error; myGroups = myGroups.filter(g => g.id !== id); render(); }
+  catch (err) { console.error(err); alert(tt('offline')); }
+}
+
+/* =========================================================
+   계정
+   ========================================================= */
+let authMode = 'in';
+function goAuth(m) { authMode = m; go('account'); }
+function vEvents() { return `<h2>${tt('eventsH')}</h2><div class="card empty">${tt('noEvents')}</div>`; }
+function vAccount() {
+  if (!CLOUD) return `<h2>${authMode === 'up' ? tt('signUp') : tt('signIn')}${info('localNote')}</h2><div class="card empty">${tt('comingOnline')}</div>`;
+  if (me) return `<h2>${tt('accountH')}</h2>
+  <form class="card auth" onsubmit="saveProfile(event)">
+    <div class="hint" style="margin:0 0 6px">${tt('signedInAs', esc(me.email))}</div>
+    <label class="f">${tt('handle')}</label><input type="text" id="p-handle" minlength="2" maxlength="20" required value="${esc(me.handle)}">
+    <label class="f">${tt('country')}</label><select id="p-country">${COUNTRIES.map(c => `<option ${me.country === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+    <p class="err" id="p-err"></p>
+    <div class="row"><button class="btn">${tt('saveProfile')}</button><span class="spacer"></span>
+      <button type="button" class="btn ghost" onclick="signOut()">${tt('signOut')}</button></div>
+  </form>`;
+  const up = authMode === 'up';
+  return `<h2>${up ? tt('signUp') : tt('signIn')}</h2>
+  <form class="card auth" onsubmit="doAuth(event)">
+    <label class="f">${tt('email')}</label><input type="email" id="a-email" autocomplete="email" required>
+    <label class="f">${tt('password')}</label><input type="password" id="a-pass" minlength="6" autocomplete="${up ? 'new-password' : 'current-password'}" required>
+    ${up ? `<label class="f">${tt('handle')}</label><input type="text" id="a-handle" minlength="2" maxlength="20" required>
+    <label class="f">${tt('country')}</label><select id="a-country">${COUNTRIES.map(c => `<option ${c === (lang === 'ko' ? 'KR' : 'US') ? 'selected' : ''}>${c}</option>`).join('')}</select>` : ''}
+    <p class="err" id="a-err"></p>
+    <div class="row"><button class="btn" id="a-btn">${up ? tt('signUp') : tt('signIn')}</button></div>
+    <p style="margin:12px 0 0"><a href="#" onclick="authMode='${up ? 'in' : 'up'}';render();return false">${up ? tt('toSignIn') : tt('toSignUp')}</a></p>
+  </form>`;
+}
+async function doAuth(e) {
+  e.preventDefault();
+  const btn = document.getElementById('a-btn'), err = document.getElementById('a-err'); btn.disabled = true; err.textContent = '';
+  const email = document.getElementById('a-email').value.trim(), password = document.getElementById('a-pass').value;
+  try {
+    const { data, error } = authMode === 'up'
+      ? await sb.auth.signUp({ email, password, options: { data: { handle: document.getElementById('a-handle').value.trim(), country: document.getElementById('a-country').value } } })
+      : await sb.auth.signInWithPassword({ email, password });
+    if (error) { err.textContent = error.message; return; }
+    if (authMode === 'up' && !data.session) { authMode = 'in'; render(); document.getElementById('a-err').textContent = tt('checkEmail'); return; }
+  } catch (x) { err.textContent = tt('offline'); }
+  finally { if (btn.isConnected) btn.disabled = false; }
+}
+async function saveProfile(e) {
+  e.preventDefault();
+  const handle = document.getElementById('p-handle').value.trim(), country = document.getElementById('p-country').value;
+  const r = await sb.from('profiles').update({ handle, country }).eq('id', me.id);
+  if (r.error) { document.getElementById('p-err').textContent = r.error.code === '23505' ? tt('handleTaken') : tt('offline'); return; }
+  me = { ...me, handle, country }; alert(tt('profileSaved'));
+}
+async function signOut() { if (dirty || saving) await flushSave(); await sb.auth.signOut(); }
+
+/* =========================================================
+   시작
+   ========================================================= */
+render();
+if (CLOUD) {
+  loadAccount().catch(e => { console.error(e); alert(tt('offline')); }).finally(() => { authReady = true; render(); });
+  sb.auth.onAuthStateChange(evt => {
+    if (evt !== 'SIGNED_IN' && evt !== 'SIGNED_OUT') return;
+    setTimeout(async () => {
+      if (evt === 'SIGNED_OUT') { me = null; friendList = myGroups = null; }
+      try { await loadAccount(); } catch (e) { console.error(e); alert(tt('offline')); }
+      authReady = true;
+      if (evt === 'SIGNED_IN' && view.name === 'account') go('home'); else render();
+    }, 0);
+  });
+}
+</script>
+</body>
+</html>
