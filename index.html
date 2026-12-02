@@ -793,9 +793,8 @@ body[data-theme=account] .tabbar button.on{color:#111}
 .rtop .btn{flex:none;padding-left:10px;padding-right:10px}
 .sm-hello.tap{cursor:pointer}
 /* ---- v0.3.0 ---- */
-.tabbar::after{content:'';position:absolute;left:0;right:0;top:100%;height:240px;background:#fff}
 .modeseg{display:flex;align-self:center;margin-left:auto;background:rgba(255,255,255,.16);border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}
-.top nav + .modeseg{margin-left:12px}
+@media (min-width:621px){.modeseg{margin-left:12px}}
 .modeseg button{border:0;background:none;color:#e9f2ed;font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;line-height:1}
 .modeseg button.on{background:#fff;color:var(--dk)}
 .hs-title{display:flex;align-items:baseline;gap:8px;margin:14px 2px 6px}
@@ -828,6 +827,14 @@ body[data-theme=account] .tabbar button.on{color:#111}
 .hsc td.cur{background:#FFF4E8 !important}
 .hs-sub{font-size:12.5px;color:var(--muted);margin:6px 4px 0;text-align:right}
 .hs-sub b{color:var(--ink,#222);font-size:14px}
+/* iOS 26 사파리: 고정 하단바가 뜨는 문제 → 화면 자체는 안 움직이고 가운데만 스크롤 */
+@media (max-width:620px){
+  html{height:100%;overflow:hidden;background:#fff}
+  body{height:100%;overflow:hidden;display:flex;flex-direction:column}
+  header.top{flex:0 0 auto;position:relative}
+  main#app{flex:1 1 auto;min-height:0;width:100%;box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-bottom:28px !important}
+  .tabbar{position:relative !important;flex:0 0 auto;left:auto;right:auto;bottom:auto}
+}
 </style>
 </head>
 <body spellcheck="false">
@@ -1405,7 +1412,7 @@ async function copyText(v, msg) { try { await navigator.clipboard.writeText(v); 
    화면 이동
    ========================================================= */
 let view = { name: CLOUD ? 'menu' : 'home' };
-function go(name, arg) { if (name !== 'courses') exportSel = null; view = { name, arg }; render(); window.scrollTo(0, 0); }
+function go(name, arg) { if (name !== 'courses') exportSel = null; view = { name, arg }; render(); window.scrollTo(0, 0); const a = document.getElementById('app'); if (a) a.scrollTop = 0; }
 const NAV = [['groups'], ['home'], ['friends'], ['rank']];
 const NAV_MAP = { menu: 'menu', groups: 'groups', group: 'groups', event: 'groups', eventNew: 'groups', evScore: 'groups',
   home: 'home', round: 'home', newRound: 'home', records: 'home', courses: 'home', course: 'home', courseEdit: 'home', backup: 'home',
@@ -2487,7 +2494,7 @@ function vGroup(gid) {
         ${mgr ? `<div class="item tap" onclick="renameGroup()"><span class="grow">${tt('renameGroup')}</span><span class="hint" style="margin:0">${esc(g.name)}</span><span class="chev">›</span></div>
           <div class="item tap" onclick="setMaxMembers()"><span class="grow">${tt('maxLabel')}</span><span class="hint num" style="margin:0">${groupLimit(g)}${lang === 'ko' ? '명' : ''}</span><span class="chev">›</span></div>
           <div class="item"><span class="grow">${tt('memberCanCreate')}</span>${segHTML([['1', 'O'], ['0', 'X']], g.member_can_create === false ? '0' : '1', 'setMemberCreate')}</div>` : ''}
-        ${myRole === 'owner' && gState.members.length > 1 ? `<div class="item tap" onclick="gState.tab='members';gState.transfer=true;render();scrollTo(0,0)"><span class="grow">${tt('makeOwner')}</span><span class="chev">›</span></div>` : ''}
+        ${myRole === 'owner' && gState.members.length > 1 ? `<div class="item tap" onclick="gState.tab='members';gState.transfer=true;render();scrollTo(0,0);document.getElementById('app').scrollTop=0"><span class="grow">${tt('makeOwner')}</span><span class="chev">›</span></div>` : ''}
         ${myRole === 'owner' ? `<div class="item tap danger-row" onclick="deleteGroup()"><span class="grow">${tt('deleteGroup')}</span></div>`
           : `<div class="item tap danger-row" onclick="leaveGroup()"><span class="grow">${tt('leaveGroup')}</span></div>`}
       </div>`;
@@ -2937,7 +2944,19 @@ async function saveProfile(e) {
   me = { ...me, ...upd, handle_changed_at: upd.handle ? new Date().toISOString() : me.handle_changed_at };
   wState.rows = null; toast(tt('profileSaved')); render();
 }
-async function signOut() { if (dirty || saving) await flushSave(); flushAllEv(); await sb.auth.signOut(); }
+let signingOut = false;
+async function signOut() {
+  if (signingOut) return; signingOut = true;
+  const tmo = (pr, ms) => Promise.race([pr, new Promise(r => setTimeout(r, ms))]);
+  try { if (dirty || saving) await tmo(flushSave(), 3000); } catch (e) { console.error(e); }
+  try { flushAllEv(); } catch (e) { console.error(e); }
+  let ok = false;
+  try { const r = await tmo(sb.auth.signOut(), 4000); ok = !!r && !r.error; } catch (e) { console.error(e); }
+  if (!ok) { try { await sb.auth.signOut({ scope: 'local' }); } catch (e) { console.error(e); } }
+  try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  me = null; resetCaches(); dirty = false; signingOut = false;
+  go('menu');
+}
 async function deleteAccount() {
   if (!confirm(tt('deleteAccountQ')) || !confirm(tt('deleteAccountQ2'))) return;
   try {
