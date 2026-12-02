@@ -707,6 +707,9 @@ table.rank td.stk.s2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sm-small{font-size:12px;padding:6px 0 0}
 .sm-load{font-size:13px;color:#9aa29e}
 @media (min-width:621px){.sgrid{grid-template-columns:1fr 1fr;max-width:760px;margin:0 auto}.sm-hello{max-width:760px;margin:16px auto 12px}}
+/* v0.2.0 잠긴 모임 */
+.badge.lockb{background:#FDECEC;color:#C0392B;font-weight:800}
+.lockstrip{margin:10px 0 0;font-size:13px;line-height:1.5}
 </style>
 </head>
 <body spellcheck="false">
@@ -998,6 +1001,22 @@ Object.assign(I18N.en, {   // v0.0.2
   courseSearch:'Search courses', courseSearchPh:'Search by name', noCoursesYet:'No courses to pick yet. Add one in Rounds › Courses.',
   emptyGroupsT:'No groups yet', emptyEvT:'No tee times yet'
 });
+Object.assign(I18N.ko, {   // v0.2.0 요금제 개편
+  acc_free:'Free · 모임 참가와 기록은 무료예요. 모임 만들기는 Basic부터', acc_trial:'Basic 무료 체험 중 · {0}까지 (4명 모임)', acc_paid:'{0}명까지 모임을 만들 수 있어요', acc_until:'{0}까지', acc_grace:'요금제 기간이 끝났어요 · {0}까지 유예 중',
+  err_need_plan:'모임을 만들려면 Basic 이상 요금제가 필요해요.', err_group_full:'모임 인원이 가득 찼어요. 모임장의 요금제 인원을 넘을 수 없어요.',
+  needPlanT:'모임 만들기는 Basic부터예요', needPlanD:'참가와 기록은 무료예요. 내가 모임을 만들려면 Basic(4명) · Plus(10명) · Pro(30명) · Max(200명) 요금제가 필요해요.',
+  lockedB:'잠김', lockedOwner:'요금제 인원({1}명)보다 모임 인원({0}명)이 많아서 잠겼어요. 요금제를 올리거나, 인원을 줄이거나, 모임장을 넘기면 다시 열려요. 기록은 그대로 남아 있어요.',
+  lockedMember:'모임장의 요금제 인원({1}명)보다 인원({0}명)이 많아 잠겼어요. 지난 기록은 볼 수 있고, 새 약속과 초대만 잠시 막혀요.',
+  cancel:'취소', makeOwner:'모임장 넘기기', makeOwnerBtn:'넘기기', makeOwnerPick:'모임장을 넘길 사람의 [넘기기]를 눌러 주세요.', makeOwnerQ:'{0}님에게 모임장을 넘길까요? 나는 관리자가 되고, 모임 인원 한도는 {0}님의 요금제를 따라요.',
+});
+Object.assign(I18N.en, {   // v0.2.0
+  acc_free:'Free · joining and logging are free. Creating a crew starts at Basic', acc_trial:'Basic free trial until {0} (4 members)', acc_paid:'You can create crews of up to {0}', acc_until:'until {0}', acc_grace:'Your plan ended · grace period until {0}',
+  err_need_plan:'Creating a crew requires Basic or higher.', err_group_full:'This crew is full for the organizer\'s plan.',
+  needPlanT:'Creating crews starts at Basic', needPlanD:'Joining and logging are free. To create your own crew you need Basic (4) · Plus (10) · Pro (30) · Max (200).',
+  lockedB:'Locked', lockedOwner:'Members ({0}) exceed your plan ({1}), so the crew is locked. Upgrade, remove members, or hand over ownership to unlock. Records stay.',
+  lockedMember:'Members ({0}) exceed the organizer\'s plan ({1}). Past records are visible; new tee times and invites are paused.',
+  cancel:'Cancel', makeOwner:'Hand over crew', makeOwnerBtn:'Hand over', makeOwnerPick:'Tap [Hand over] next to the new organizer.', makeOwnerQ:'Hand over the crew to {0}? You become an admin and the member limit follows {0}\'s plan.',
+});
 Object.assign(I18N.ko, {   // v0.1.1
   sm_hello:'{0}님, 반가워요', sm_next:'다음 약속', sm_noGroups:'아직 모임이 없어요', sm_groupsN:'내 모임', sm_rounds:'라운드', sm_avg5:'최근 5회 평균', sm_last:'최근 {0}', sm_noRounds:'아직 기록한 라운드가 없어요', sm_friends:'친구', sm_pending:'받은 요청', sm_myRank:'내 순위', sm_players:'참여 골퍼', sm_rankOff:'세계 랭킹에 참여하지 않고 있어요', sm_rankNone:'라운드를 기록하면 순위가 생겨요',
 });
@@ -1135,7 +1154,7 @@ async function syncSummaries() {
 
 /* ---- 서버 읽기 도우미 ---- */
 async function q(p) { const r = await p; if (r.error) throw r.error; return r.data; }
-const ERR_KEYS = ['handle_cooldown', 'no_access', 'group_full', 'event_full', 'owner_cannot_leave', 'not_allowed', 'not_attending'];
+const ERR_KEYS = ['handle_cooldown', 'need_plan', 'no_access', 'group_full', 'event_full', 'owner_cannot_leave', 'not_allowed', 'not_attending'];
 function errMsg(e) { const m = String(e?.message || e || ''); const k = ERR_KEYS.find(x => m.includes(x)); return k ? tt('err_' + k) : tt('offline'); }
 function fail(e) { console.error(e); const m = errMsg(e); alert(m === tt('offline') ? m + '\n\n[' + (e?.code || '') + '] ' + (e?.message || e) : m); }
 
@@ -2093,34 +2112,55 @@ const metricSelect = (cur, fn) => `<label>${tt('metric')}<select onchange="${fn}
 /* =========================================================
    내 모임
    ========================================================= */
-const PLAN_LIMIT = { small: 4, group: 10, club: 30, big: 200 };
-const PLAN_NAME = { small: 'Basic', group: 'Plus', club: 'Pro', big: 'Max' };
+const PLAN_LIMIT = { free: 0, basic: 4, plus: 10, pro: 30, max: 200 };
+const PLAN_NAME = { free: 'Free', basic: 'Basic', plus: 'Plus', pro: 'Pro', max: 'Max' };
+const PLAN_PRICE = { basic: '1,900', plus: '4,900', pro: '9,900', max: '14,900' };
 const planBadge = name => `<span class="plan pl-${name.toLowerCase()}">${name}</span>`;
-const groupLimit = g => Math.min(PLAN_LIMIT[g.plan] || 4, g.max_members || 200);
-let groupsCache = null;
-function accessState() {
-  if (!me) return 'none';
-  if (me.plan === 'member') return 'member';
-  if (me.trial_until && new Date(me.trial_until) > new Date()) return 'trial';
-  return 'none';
+const GRACE_MS = 14 * 864e5;
+// 지금 쓸 수 있는 요금제 (서버 eff_plan과 같은 규칙): 결제 끝나고 14일 유예, 가입 무료 체험 중엔 최소 Basic
+function effPlan(p) {
+  if (!p) return 'free';
+  if (p.plan && p.plan !== 'free' && PLAN_LIMIT[p.plan] && (!p.plan_until || new Date(p.plan_until).getTime() + GRACE_MS > Date.now())) return p.plan;
+  if (p.trial_until && new Date(p.trial_until) > new Date()) return 'basic';
+  return 'free';
 }
-const myPlanName = () => accessState() === 'none' ? 'Free' : 'Basic';
-const accessText = () => { const st = accessState(); return st === 'member' ? tt('access_member') : st === 'trial' ? tt('access_trial', String(me.trial_until).slice(0, 10)) : tt('access_none'); };
+const myPlan = () => effPlan(me);
+const myPlanName = () => PLAN_NAME[myPlan()];
+const groupLimit = g => g.cap ?? Math.min(PLAN_LIMIT[g.ownerPlan] || 0, g.max_members || 200);
+// 모임장 요금제로 한도·잠금 계산
+async function ownerPlans(ownerIds) {
+  const u = [...new Set(ownerIds.filter(Boolean))]; if (!u.length) return {};
+  const ps = await q(sb.from('profiles').select('id,plan,plan_until,trial_until').in('id', u));
+  const o = {}; ps.forEach(p => o[p.id] = effPlan(p)); return o;
+}
+const withCap = (g, op, count) => { const ownerPlan = op[g.owner] || 'free'; const cap = Math.min(PLAN_LIMIT[ownerPlan] || 0, g.max_members || 200); return { ...g, ownerPlan, cap, locked: count > cap }; };
+let groupsCache = null;
+function accessText() {
+  const p = myPlan();
+  if (p === 'free') return tt('acc_free');
+  const paid = me.plan && me.plan !== 'free' && PLAN_LIMIT[me.plan];
+  if (!paid) return tt('acc_trial', String(me.trial_until).slice(0, 10));
+  if (me.plan_until && new Date(me.plan_until) < new Date()) return tt('acc_grace', new Date(new Date(me.plan_until).getTime() + GRACE_MS).toISOString().slice(0, 10));
+  return tt('acc_paid', PLAN_LIMIT[p]) + (me.plan_until ? ' · ' + tt('acc_until', String(me.plan_until).slice(0, 10)) : '');
+}
 async function loadGroups() {
   const gs = await q(sb.from('groups').select('*').order('created_at'));
   const mem = gs.length ? await q(sb.from('group_members').select('group_id,user_id,role').in('group_id', gs.map(g => g.id))) : [];
   const evs = gs.length ? await q(sb.from('events').select('id,group_id,kind,title,play_date,tee_time,cards').in('group_id', gs.map(g => g.id)).gte('play_date', today())) : [];
   const nextOf = gid => evs.filter(e => e.group_id === gid).sort((a, b) => a.play_date.localeCompare(b.play_date) || (a.tee_time || '').localeCompare(b.tee_time || ''))[0] || null;
-  groupsCache = gs.map(g => ({ ...g, next: nextOf(g.id), count: mem.filter(m => m.group_id === g.id).length, role: (mem.find(m => m.group_id === g.id && m.user_id === me.id) || {}).role || 'member' }));
+  const op = await ownerPlans(gs.map(g => g.owner));
+  groupsCache = gs.map(g => { const count = mem.filter(m => m.group_id === g.id).length; return { ...withCap(g, op, count), next: nextOf(g.id), count, role: (mem.find(m => m.group_id === g.id && m.user_id === me.id) || {}).role || 'member' }; });
 }
 // 약속 이름이 비어 있으면 골프장 이름만 (전반·후반 이름 없이)
 const evTitle = e => e.title || (e.kind === 'field' && e.cards ? [...new Set(e.cards.map(c => c.snap.club))].join(' / ') : tt('kind_' + e.kind));
 const evCourse = e => e.kind === 'field' && e.cards ? (e.cards[0].snap.club === e.cards[1].snap.club ? `${e.cards[0].snap.club} · ${e.cards[0].snap.nine} + ${e.cards[1].snap.nine}` : `${courseLabel(e.cards[0].snap)} + ${courseLabel(e.cards[1].snap)}`) : '';
 function vGroups() {
   if (groupsCache == null) { loadGroups().catch(fail).finally(() => { if (groupsCache == null) groupsCache = []; if (view.name === 'groups') render(); }); return `<div class="empty">${tt('loading')}</div>`; }
-  const form = gForm === 'create'
+  const form = gForm === 'create' && myPlan() === 'free'
+    ? `<div class="card gform"><b>${tt('needPlanT')}</b><p class="hint" style="margin:6px 0 0">${tt('needPlanD')}</p></div>`
+    : gForm === 'create'
     ? `<form class="card gform" onsubmit="createGroup(event)"><input type="text" id="g-name" maxlength="40" placeholder="${esc(tt('createGroupPh'))}">
-        <div class="row"><input type="number" id="g-max" min="2" max="200" inputmode="numeric" placeholder="${esc(tt('maxPh', PLAN_LIMIT.small))}" style="flex:1"><button class="btn">${tt('createGroup')}</button></div></form>`
+        <div class="row"><input type="number" id="g-max" min="2" max="${PLAN_LIMIT[myPlan()] || 4}" inputmode="numeric" placeholder="${esc(tt('maxPh', PLAN_LIMIT[myPlan()]))}" style="flex:1"><button class="btn">${tt('createGroup')}</button></div></form>`
     : gForm === 'join'
     ? `<form class="card gform row" onsubmit="joinGroup(event)"><input type="text" id="g-code" maxlength="6" autocomplete="off" placeholder="${esc(tt('joinPh'))}" style="flex:1;text-transform:uppercase"><button class="btn">${tt('join')}</button></form>` : '';
   if (gForm) setTimeout(() => document.querySelector('.gform input')?.focus(), 0);
@@ -2133,7 +2173,7 @@ function vGroups() {
   ${groupsCache.length ? `<div class="cgrid">${groupsCache.map(g => `
     <div class="card gcard tap" onclick="go('group','${esc(g.id)}')">
       <div class="gcard-h"><b>${esc(g.name)}</b>${g.role !== 'member' ? `<span class="badge plain">${tt(g.role)}</span>` : ''}<span class="spacer"></span>
-        ${planBadge(PLAN_NAME[g.plan])}<span class="gcount num">${g.count}/${groupLimit(g)}${lang === 'ko' ? '명' : ''}</span><span class="chev">›</span></div>
+        ${g.locked ? `<span class="badge lockb">${tt('lockedB')}</span>` : planBadge(PLAN_NAME[g.ownerPlan])}<span class="gcount num">${g.count}/${groupLimit(g)}${lang === 'ko' ? '명' : ''}</span><span class="chev">›</span></div>
       <div class="glabel">${tt('nextEv')}</div>${nextHTML(g.next)}
     </div>`).join('')}</div>`
     : `<div class="estate"><div class="eicon">${ICON.group}</div><b>${tt('emptyGroupsT')}</b></div>`}`;
@@ -2144,7 +2184,8 @@ async function createGroup(e) {
   e.preventDefault();
   const name = document.getElementById('g-name').value.trim(); if (!name) return;
   const mx = parseInt(document.getElementById('g-max').value, 10);
-  if (document.getElementById('g-max').value && !(mx >= 2 && mx <= PLAN_LIMIT.small)) return alert(tt('maxBad', PLAN_LIMIT.small, PLAN_NAME.small));
+  const lim = PLAN_LIMIT[myPlan()]; if (!lim) return alert(tt('needPlanD'));
+  if (document.getElementById('g-max').value && !(mx >= 2 && mx <= lim)) return alert(tt('maxBad', lim, myPlanName()));
   try { const g = await q(sb.rpc('create_group', { p_name: name, p_max: Number.isFinite(mx) ? mx : null })); gForm = null; await loadGroups(); go('group', g.id); } catch (err) { fail(err); }
 }
 async function joinByCode(code) {
@@ -2167,7 +2208,8 @@ async function loadGroup(gid) {
   const evs = await q(sb.from('events').select('*').eq('group_id', gid).order('play_date', { ascending: false }));
   const att = evs.length ? await q(sb.from('event_attendance').select('event_id,user_id,status').in('event_id', evs.map(e => e.id))) : [];
   const names = await loadNames(mem.map(m => m.user_id).concat(evs.map(e => e.host)));
-  gState = { ...gState, id: gid, group: g, members: mem, events: evs, att, names, sums: null };
+  const op = await ownerPlans([g.owner]);
+  gState = { ...gState, id: gid, group: withCap(g, op, mem.length), members: mem, events: evs, att, names, sums: null };
 }
 async function loadNames(ids) {
   const u = [...new Set(ids.filter(Boolean))]; if (!u.length) return {};
@@ -2177,8 +2219,8 @@ async function loadNames(ids) {
 const nameIn = (names, id) => names[id] || '—';
 const myRoleIn = () => (gState.members.find(m => m.user_id === me.id) || {}).role || 'member';
 const isManager = () => ['owner', 'admin'].includes(myRoleIn());
-const canCreateEvent = () => isManager() || gState.group?.member_can_create !== false;
-function setGTab(t) { gState.tab = t; render(); }
+const canCreateEvent = () => !gState.group?.locked && (isManager() || gState.group?.member_can_create !== false);
+function setGTab(t) { gState.tab = t; gState.transfer = false; render(); }
 function setGMetric(m) { gState.metric = m; render(); }
 async function copyInvite() {
   const g = gState.group, link = location.origin + location.pathname + '#join-' + g.code;
@@ -2231,9 +2273,10 @@ function vGroup(gid) {
   if (!g) return `<div class="empty">${tt('notFound')}</div>`;
   const head = `<div class="row back"><button class="btn ghost sm" onclick="go('groups')">← ${tt('groupsH')}</button></div>
   <div class="ghero"><div class="ghero-top">
-    <h2>${esc(g.name)}</h2><span class="pchip">${PLAN_NAME[g.plan]} · <span class="num">${gState.members.length}/${groupLimit(g)}</span></span>
+    <h2>${esc(g.name)}</h2><span class="pchip">${PLAN_NAME[g.ownerPlan]} · <span class="num">${gState.members.length}/${groupLimit(g)}</span></span>
     <button class="codechip" onclick="copyInvite()" title="${esc(tt('copyCode'))}"><small>${tt('inviteCode')}</small> <b class="num">${esc(g.code)}</b> ⧉</button>
   </div></div>
+  ${g.locked ? `<div class="strip warn lockstrip">${tt(myRoleIn() === 'owner' ? 'lockedOwner' : 'lockedMember', gState.members.length, groupLimit(g))}</div>` : ''}
   <div class="seg full gtabs">${[['events', tt('gt_events')], ['rank', tt('gt_rank')], ['members', tt('gt_members')]].map(([v, l]) => `<button class="${gState.tab === v ? 'on' : ''}" onclick="setGTab('${v}')">${l}</button>`).join('')}</div>`;
   if (gState.tab === 'rank') {
     if (gState.sums == null) {
@@ -2248,17 +2291,19 @@ function vGroup(gid) {
   if (gState.tab === 'members') {
     const order = { owner: 0, admin: 1, member: 2 }, mgr = isManager(), myRole = myRoleIn();
     const ms = [...gState.members].sort((a, b) => order[a.role] - order[b.role] || nameIn(gState.names, a.user_id).localeCompare(nameIn(gState.names, b.user_id)));
-    const canRole = m => mgr && m.role !== 'owner' && m.user_id !== me.id;
+    const canRole = m => !gState.transfer && mgr && m.role !== 'owner' && m.user_id !== me.id;
     const canKick = m => mgr && m.role !== 'owner' && m.user_id !== me.id && !(myRole === 'admin' && m.role === 'admin');
     return head + `<div class="card list">${ms.map(m => `<div class="item ${canRole(m) ? 'tap' : ''}" ${canRole(m) ? `onclick="toggleRole('${esc(m.user_id)}')"` : ''}>${avatar(nameIn(gState.names, m.user_id))}<span class="grow"><b>${esc(nameIn(gState.names, m.user_id))}</b>${m.user_id === me.id ? ` <span class="hint">(${tt('you')})</span>` : ''}</span>
         <span class="badge role-${m.role}">${tt(m.role)}</span>
-        ${canKick(m) ? `<button class="btn ghost sm" onclick="event.stopPropagation();removeMember('${esc(m.user_id)}')">${tt('removeMember')}</button>` : ''}</div>`).join('')}</div>
-      ${mgr ? `<p class="hint">${tt('adminHint')}</p>` : ''}
+        ${gState.transfer && myRole === 'owner' && m.user_id !== me.id ? `<button class="btn accent sm" onclick="event.stopPropagation();transferOwner('${esc(m.user_id)}')">${tt('makeOwnerBtn')}</button>` : ''}
+        ${!gState.transfer && canKick(m) ? `<button class="btn ghost sm" onclick="event.stopPropagation();removeMember('${esc(m.user_id)}')">${tt('removeMember')}</button>` : ''}</div>`).join('')}</div>
+      ${gState.transfer ? `<p class="hint">${tt('makeOwnerPick')} <a href="#" onclick="gState.transfer=false;render();return false">${tt('cancel')}</a></p>` : mgr ? `<p class="hint">${tt('adminHint')}</p>` : ''}
       <div class="sec-h">${tt('settingsH')}</div>
       <div class="card list">
         ${mgr ? `<div class="item tap" onclick="renameGroup()"><span class="grow">${tt('renameGroup')}</span><span class="hint" style="margin:0">${esc(g.name)}</span><span class="chev">›</span></div>
           <div class="item tap" onclick="setMaxMembers()"><span class="grow">${tt('maxLabel')}</span><span class="hint num" style="margin:0">${groupLimit(g)}${lang === 'ko' ? '명' : ''}</span><span class="chev">›</span></div>
           <div class="item"><span class="grow">${tt('memberCanCreate')}</span>${segHTML([['1', 'O'], ['0', 'X']], g.member_can_create === false ? '0' : '1', 'setMemberCreate')}</div>` : ''}
+        ${myRole === 'owner' && gState.members.length > 1 ? `<div class="item tap" onclick="gState.transfer=true;render();scrollTo(0,0)"><span class="grow">${tt('makeOwner')}</span><span class="chev">›</span></div>` : ''}
         ${myRole === 'owner' ? `<div class="item tap danger-row" onclick="deleteGroup()"><span class="grow">${tt('deleteGroup')}</span></div>`
           : `<div class="item tap danger-row" onclick="leaveGroup()"><span class="grow">${tt('leaveGroup')}</span></div>`}
       </div>`;
@@ -2277,8 +2322,12 @@ async function toggleRole(uidv) {
   if (!confirm(tt(to === 'admin' ? 'roleToAdminQ' : 'roleToMemberQ', nameIn(gState.names, uidv)))) return;
   try { await q(sb.rpc('set_member_role', { p_group: gState.id, p_user: uidv, p_role: to })); gState.group = undefined; render(); } catch (e) { fail(e); }
 }
+async function transferOwner(uidv) {
+  if (!confirm(tt('makeOwnerQ', nameIn(gState.names, uidv)))) return;
+  try { await q(sb.rpc('transfer_group', { p_group: gState.id, p_user: uidv })); gState.transfer = false; gState.group = undefined; groupsCache = null; render(); } catch (e) { fail(e); }
+}
 async function setMaxMembers() {
-  const lim = PLAN_LIMIT[gState.group.plan] || 4, pn = PLAN_NAME[gState.group.plan];
+  const lim = PLAN_LIMIT[gState.group.ownerPlan] || 0, pn = PLAN_NAME[gState.group.ownerPlan]; if (!lim) return alert(tt('lockedOwner', gState.members.length, 0));
   const v = prompt(tt('maxQ', lim, pn), gState.group.max_members || ''); if (v == null) return;
   const n = v.trim() === '' ? null : parseInt(v, 10);
   if (n != null && !(n >= 2 && n <= lim)) return alert(tt('maxBad', lim, pn));
@@ -2641,7 +2690,7 @@ function vAccount() {
       <label class="f">${tt('visLabel')}</label>
       <select id="p-vis">${['all', 'summary', 'private'].map(v => `<option value="${v}" ${me.visibility === v ? 'selected' : ''}>${tt('vis_' + v + '_d')}</option>`).join('')}</select>
       <label class="f">${tt('planLabel')}${info('accessInfo')}</label>
-      <div class="row" style="gap:8px">${planBadge(myPlanName())}<div class="strip ${accessState() === 'none' ? 'warn' : ''}" style="margin:0;flex:1">${accessText()}</div></div>
+      <div class="row" style="gap:8px">${planBadge(myPlanName())}<div class="strip ${myPlan() === 'free' ? '' : ''}" style="margin:0;flex:1">${accessText()}</div></div>
       <p class="err" id="p-err"></p>
       <div class="row" style="justify-content:flex-end"><button class="btn">${tt('saveProfile')}</button></div>
     </form>
