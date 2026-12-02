@@ -12,8 +12,8 @@
 <meta property="og:site_name" content="Golf.MOIM">
 <meta property="og:title" content="Golf.MOIM · 골프 모임">
 <meta property="og:description" content="우리 골프 모임의 약속·스코어·랭킹을 한 곳에서">
-<meta property="og:url" content="https://trlee0616.github.io/Golf.Paper/">
-<meta property="og:image" content="https://trlee0616.github.io/Golf.Paper/og.png">
+<meta property="og:url" content="https://golfmoim.app/">
+<meta property="og:image" content="https://golfmoim.app/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
@@ -858,6 +858,9 @@ body[data-theme=account] .tabbar button.on{color:#111}
   body{max-width:430px;margin:0 auto;box-shadow:0 0 40px rgba(0,0,0,.10)}
 }
 .capbox{margin:12px 0 2px;min-height:65px}
+.authforgot{text-align:right;margin:8px 2px 0;font-size:13px}
+.authforgot a{color:var(--muted);text-decoration:none;font-weight:600}
+.authnote{color:var(--ink2,#5B6B64);font-size:14px;margin:-4px 0 10px;line-height:1.5}
 </style>
 </head>
 <body spellcheck="false">
@@ -1187,7 +1190,7 @@ Object.assign(I18N.en, {   // v0.1.0
   parSaved:'Saved the hole pars for {0} for everyone.', grpOfficial:'Official (KGA)'
 });
 Object.assign(I18N.ko, {   // v0.2.1
-  sm_login:'로그인 해주세요', sm_lastL:'최근', capNeed:'로봇이 아닌지 확인해 주세요', ae_cred:'이메일이나 비밀번호가 맞지 않아요', ae_exists:'이미 가입된 이메일이에요', ae_rate:'요청이 너무 많아요. 잠시 뒤 다시 해 주세요', ae_confirm:'메일함에서 인증 메일을 먼저 눌러 주세요', pwShort:'비밀번호는 8자 이상으로 해 주세요', md_simple:'간략', md_full:'상세',
+  sm_login:'로그인 해주세요', sm_lastL:'최근', capNeed:'로봇이 아닌지 확인해 주세요', forgotPw:'비밀번호를 잊으셨나요?', resetH:'비밀번호 찾기', resetNote:'가입한 이메일을 적으면 비밀번호를 바꿀 수 있는 링크를 보내 드려요.', resetSend:'재설정 메일 보내기', backToLogin:'로그인으로 돌아가기', resetSent:'메일을 보냈어요. 메일함(스팸함도)을 확인해 주세요', linkExpired:'링크가 만료됐어요. 메일을 다시 받아 주세요', linkBad:'링크가 올바르지 않아요. 메일을 다시 받아 주세요', resetAgain:'메일 다시 받기', newPwH:'새 비밀번호 정하기', newPw:'새 비밀번호 (8자 이상)', newPw2:'새 비밀번호 확인', newPwSave:'비밀번호 바꾸기', pwMismatch:'두 비밀번호가 달라요', pwSame:'예전 비밀번호와 다르게 해 주세요', pwChanged:'비밀번호를 바꿨어요', ae_cred:'이메일이나 비밀번호가 맞지 않아요', ae_exists:'이미 가입된 이메일이에요', ae_rate:'요청이 너무 많아요. 잠시 뒤 다시 해 주세요', ae_confirm:'메일함에서 인증 메일을 먼저 눌러 주세요', pwShort:'비밀번호는 8자 이상으로 해 주세요', md_simple:'간략', md_full:'상세',
   handle:'닉네임', handleTaken:'이미 쓰는 닉네임이에요.', handleRule:'닉네임은 2주에 한 번 바꿀 수 있어요.', err_handle_cooldown:'닉네임은 2주에 한 번만 바꿀 수 있어요.',
   addFriendPh:'친구 코드/닉네임', fr_not_found:'해당 친구 코드나 닉네임이 없어요.', err_bad_handle:"닉네임에 'Admin'은 쓸 수 없어요.",
   adminHint:'모임에 참가한 사람의 프로필을 누르면 관리자/모임원을 전환할 수 있어요. 관리자는 모임 삭제 외에 모든 권한이 있어요.',
@@ -1200,7 +1203,7 @@ Object.assign(I18N.ko, {   // v0.2.1
   accessInfo:'요금제<br>· <b>Free</b> — 모임 참가, 기록, 랭킹, 친구 모두 무료<br>· <b>Basic</b> 월 1,900원 — 4명까지 모임 만들기 (가입 후 3개월 무료)<br>· <b>Plus</b> 월 4,900원 — 10명까지<br>· <b>Pro</b> 월 9,900원 — 30명까지<br>· <b>Max</b> 월 14,900원 — 200명까지<br>요금제는 모임을 만든 사람(모임장)만 필요해요.',
 });
 Object.assign(I18N.en, {   // v0.2.1
-  sm_login:'Please sign in', sm_lastL:'Last', capNeed:'Please complete the robot check', ae_cred:'Wrong email or password', ae_exists:'This email is already registered', ae_rate:'Too many requests. Please try again shortly', ae_confirm:'Please confirm your email first', pwShort:'Use at least 8 characters for your password', md_simple:'Simple', md_full:'Detail',
+  sm_login:'Please sign in', sm_lastL:'Last', capNeed:'Please complete the robot check', forgotPw:'Forgot your password?', resetH:'Reset password', resetNote:'Enter your email and we will send you a link to set a new password.', resetSend:'Send reset email', backToLogin:'Back to sign in', resetSent:'Email sent. Check your inbox (and spam)', linkExpired:'This link has expired. Please request a new email', linkBad:'This link is invalid. Please request a new email', resetAgain:'Send again', newPwH:'Set a new password', newPw:'New password (8+ characters)', newPw2:'Confirm new password', newPwSave:'Change password', pwMismatch:'Passwords do not match', pwSame:'Use a different password from your old one', pwChanged:'Password changed', ae_cred:'Wrong email or password', ae_exists:'This email is already registered', ae_rate:'Too many requests. Please try again shortly', ae_confirm:'Please confirm your email first', pwShort:'Use at least 8 characters for your password', md_simple:'Simple', md_full:'Detail',
   handle:'Nickname', handleTaken:'That nickname is taken.', handleRule:'You can change your nickname once every 2 weeks.', err_handle_cooldown:'Nicknames can be changed once every 2 weeks.',
   addFriendPh:'Friend code / nickname', fr_not_found:'No such friend code or nickname.', err_bad_handle:"Nicknames can't contain 'Admin'.",
   adminHint:'Tap a member\'s profile to switch between admin and member. Admins can do everything except delete the crew.',
@@ -1222,6 +1225,9 @@ function setLang(l) { lang = l; try { localStorage.setItem('yb.lang', lang); } c
    ========================================================= */
 const KEY = 'yardagebook-v1';
 const CLOUD = !!(SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase);
+const URL_HASH = location.hash || '';
+let recovering = /type=recovery/.test(URL_HASH);                       // 비밀번호 재설정 메일의 링크로 들어옴
+const LINK_ERR = /error_code=/.test(URL_HASH) ? (/otp_expired/.test(URL_HASH) ? 'linkExpired' : 'linkBad') : '';
 const sb = CLOUD ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const emptyDb = () => ({ courses: [], rounds: [] });
@@ -1441,7 +1447,7 @@ function go(name, arg) { if (name !== 'courses') exportSel = null; view = { name
 const NAV = [['groups'], ['home'], ['friends'], ['rank']];
 const NAV_MAP = { menu: 'menu', groups: 'groups', group: 'groups', event: 'groups', eventNew: 'groups', evScore: 'groups',
   home: 'home', round: 'home', newRound: 'home', records: 'home', courses: 'home', course: 'home', courseEdit: 'home', backup: 'home',
-  friends: 'friends', friend: 'friends', rank: 'rank', account: 'account', promo: 'account' };
+  friends: 'friends', friend: 'friends', rank: 'rank', account: 'account', promo: 'account', newpw: 'account' };
 const REC_TABS = ['home', 'records', 'courses'];
 const TAB_ICONS = {
   groups: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.5 2 4.5 4.9"/></svg>',
@@ -1477,7 +1483,7 @@ function render() {
   if (CLOUD && evRoundsStale && NAV_MAP[view.name] === 'home') { app.innerHTML = `<div class="empty">${tt('loading')}</div>`; loadMyEventRounds().catch(fail).finally(() => { evRoundsStale = false; render(); }); return; }
   const V = { home: vHome, newRound: vNewRound, round: vRound, courses: vCourses, courseEdit: vCourseEdit, course: vCourseStats,
               backup: vBackup, records: vRecords, account: vAccount, promo: vPromo, rank: vRank,
-              groups: vGroups, group: vGroup, eventNew: vEventNew, event: vEvent, evScore: vEvScore, friends: vFriends, friend: vFriend }[view.name] || vHome;
+              groups: vGroups, group: vGroup, newpw: vNewPw, eventNew: vEventNew, event: vEvent, evScore: vEvScore, friends: vFriends, friend: vFriend }[view.name] || vHome;
   app.innerHTML = (REC_TABS.includes(view.name) ? recTabs(view.name) : '') + V(view.arg);
   if (ctx) bindCard(); else unbindCard();
   document.querySelector('.top nav button.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -2929,6 +2935,7 @@ function vAccount() {
 }
 const splitQ = s => { const i = s.indexOf('? '); return i < 0 ? `<u>${s}</u>` : `${s.slice(0, i + 1)} <u>${s.slice(i + 2)}</u>`; };
 function vAuthForm() {
+  if (authMode === 'reset') return vResetForm();
   const up = authMode === 'up';
   if (TURNSTILE_SITEKEY) setTimeout(mountCaptcha, 0);
   return `<div class="authwrap"><div class="authhero"><div class="ah-lang">${segHTML([['ko', '한국어'], ['en', 'EN']], lang, 'setLang')}</div><img src="${document.querySelector('.logo')?.src || ''}" alt="Golf.MOIM"><p>${tt('pitch')}</p></div>
@@ -2939,6 +2946,7 @@ function vAuthForm() {
     ${TURNSTILE_SITEKEY ? '<div id="a-cap" class="capbox"></div>' : ''}
     <p class="err" id="a-err"></p>
     <button class="btn block" id="a-btn">${up ? tt('signUp') : tt('signIn')}</button>
+    ${up ? '' : `<p class="authforgot"><a href="#" onclick="authMode='reset';render();return false">${tt('forgotPw')}</a></p>`}
     <p class="authswitch"><a href="#" onclick="authMode='${up ? 'in' : 'up'}';render();return false">${splitQ(up ? tt('toSignIn') : tt('toSignUp'))}</a></p>
   </form></div>`;
 }
@@ -2965,6 +2973,57 @@ function authErr(e) {
               over_email_send_rate_limit: 'ae_rate', over_request_rate_limit: 'ae_rate', email_not_confirmed: 'ae_confirm' };
   const k = K[c] || (/captcha/i.test(m) ? 'capNeed' : /invalid login/i.test(m) ? 'ae_cred' : /at least/i.test(m) && /password/i.test(m) ? 'pwShort' : /already registered/i.test(m) ? 'ae_exists' : /rate limit/i.test(m) ? 'ae_rate' : '');
   return k ? tt(k) : m;
+}
+function vResetForm() {
+  if (TURNSTILE_SITEKEY) setTimeout(mountCaptcha, 0);
+  return `<div class="authwrap"><form class="card auth" onsubmit="doReset(event)"><h2>${tt('resetH')}</h2>
+    <p class="authnote">${tt('resetNote')}</p>
+    <label class="f">${tt('email')}</label><input type="email" id="r-email" autocomplete="email" inputmode="email" autocapitalize="off" required>
+    ${TURNSTILE_SITEKEY ? '<div id="a-cap" class="capbox"></div>' : ''}
+    <p class="err" id="a-err"></p>
+    <button class="btn block" id="a-btn">${tt('resetSend')}</button>
+    <p class="authswitch"><a href="#" onclick="authMode='in';render();return false"><u>${tt('backToLogin')}</u></a></p>
+  </form></div>`;
+}
+async function doReset(e) {
+  e.preventDefault();
+  const btn = document.getElementById('a-btn'), err = document.getElementById('a-err'); err.textContent = '';
+  const email = document.getElementById('r-email').value.trim();
+  if (TURNSTILE_SITEKEY && !capToken) { err.textContent = tt('capNeed'); return; }
+  btn.disabled = true;
+  try {
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname, ...(TURNSTILE_SITEKEY ? { captchaToken: capToken } : {}) });
+    if (TURNSTILE_SITEKEY) resetCaptcha();
+    if (error) { err.textContent = authErr(error); return; }
+    authMode = 'in'; render(); toast(tt('resetSent'));
+    const ae = document.getElementById('a-email'); if (ae) ae.value = email;
+  } catch (x) { err.textContent = tt('offline'); }
+  finally { if (btn.isConnected) btn.disabled = false; }
+}
+function vNewPw() {
+  if (!me) return `<div class="card empty">${tt('linkExpired')}<div style="margin-top:14px"><button class="btn" onclick="recovering=false;authMode='reset';go('account')">${tt('resetAgain')}</button></div></div>`;
+  return `<div class="authwrap"><form class="card auth" onsubmit="doNewPw(event)"><h2>${tt('newPwH')}</h2>
+    <p class="authnote">${esc(me.handle || '')}</p>
+    <label class="f">${tt('newPw')}</label><input type="password" id="n-pass" minlength="8" autocomplete="new-password" required>
+    <label class="f">${tt('newPw2')}</label><input type="password" id="n-pass2" minlength="8" autocomplete="new-password" required>
+    <p class="err" id="a-err"></p>
+    <button class="btn block" id="a-btn">${tt('newPwSave')}</button>
+  </form></div>`;
+}
+async function doNewPw(e) {
+  e.preventDefault();
+  const btn = document.getElementById('a-btn'), err = document.getElementById('a-err'); err.textContent = '';
+  const a = document.getElementById('n-pass').value, b = document.getElementById('n-pass2').value;
+  if (a.length < 8) { err.textContent = tt('pwShort'); return; }
+  if (a !== b) { err.textContent = tt('pwMismatch'); return; }
+  btn.disabled = true;
+  try {
+    const { error } = await sb.auth.updateUser({ password: a });
+    if (error) { err.textContent = /different from the old|same_password/i.test((error.code || '') + error.message) ? tt('pwSame') : authErr(error); return; }
+    recovering = false; try { history.replaceState(null, '', location.pathname); } catch (x) {}
+    toast(tt('pwChanged')); go('menu');
+  } catch (x) { err.textContent = tt('offline'); }
+  finally { if (btn.isConnected) btn.disabled = false; }
 }
 async function doAuth(e) {
   e.preventDefault();
@@ -3038,9 +3097,13 @@ if (CLOUD) {
   (async () => {
     await loadOfficial();
     try { await loadAccount(); } catch (e) { console.error(e); alert(tt('offline') + '\n\n[' + (e?.code || '') + '] ' + (e?.message || e)); }
-    authReady = true; render(); afterLogin();
+    authReady = true;
+    if (LINK_ERR) { try { history.replaceState(null, '', location.pathname); } catch (e) {} authMode = 'reset'; go('account'); toast(tt(LINK_ERR), true); }
+    else if (recovering) go('newpw'); else render();
+    afterLogin();
   })();
   sb.auth.onAuthStateChange(evt => {
+    if (evt === 'PASSWORD_RECOVERY') { recovering = true; evt = 'SIGNED_IN'; }
     if (evt !== 'SIGNED_IN' && evt !== 'SIGNED_OUT') return;
     setTimeout(async () => {
       if (evt === 'SIGNED_OUT') { me = null; resetCaches(); }
@@ -3048,7 +3111,7 @@ if (CLOUD) {
       try { await loadAccount(); } catch (e) { console.error(e); alert(tt('offline') + '\n\n[' + (e?.code || '') + '] ' + (e?.message || e)); }
       if (me && me.id !== wasId) resetCaches();
       authReady = true;
-      if (evt === 'SIGNED_IN' && view.name === 'account') go('groups'); else render();
+      if (evt === 'SIGNED_IN' && recovering) go('newpw'); else if (evt === 'SIGNED_IN' && view.name === 'account') go('groups'); else render();
       afterLogin();
     }, 0);
   });
