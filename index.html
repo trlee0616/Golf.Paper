@@ -762,6 +762,36 @@ body[data-theme=account] .top nav button.on{background:#000}
 body[data-theme=account] .tabbar button.on{color:#111}
 .accform label.f{margin-top:18px}
 .accform .hrule{margin:6px 0 0;text-align:right;font-size:12px}
+/* ===== v0.2.2 ===== */
+.gtabbar.n2{grid-template-columns:1fr 1fr}.gtabbar.n3{grid-template-columns:repeat(3,1fr)}
+.gbtm{margin-top:14px}
+/* 달력: 약속 있는 날은 반투명 박스 */
+.cd.hasev{background:rgba(46,90,172,.16)}.cd.hasev.scr{background:rgba(247,128,43,.18)}
+.cd.hasev i{display:none}
+.cd.hasev .num{font-weight:800;color:var(--dk)}
+.cd.sel,.cd.hasev.sel{background:var(--dk)}
+/* 약속 줄: 참석 상태 위, 숫자 아래 */
+.attc{display:flex;flex-direction:column;align-items:center;gap:3px}
+/* 라운드 목록: 타수 아래 핸디캡 */
+.score.sc2{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.score.sc2>b{font-size:inherit;font-weight:inherit}
+.hc2{font-size:11.5px;font-weight:700;color:#C2410C;background:#FDEDE2;border-radius:8px;padding:2px 7px;margin-top:4px;white-space:nowrap}
+.hc2 b{font-weight:800}
+.list-item .hc{display:none}
+/* 통계: 글씨 크게, 수치는 눈에 띄게 */
+.rec .metric-name{font-size:16px;font-weight:800}
+.rec .stat b{font-size:26px;color:#D9534F;font-weight:800}
+.rec-head .hint{font-size:13px}
+.rec svg text{font-weight:700}
+/* 직접 추가: 파 버튼 */
+.parbtns{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:4px}
+.parbtns .pb{display:flex;flex-direction:column;gap:3px;align-items:stretch}
+.parbtns .pb small{text-align:center;font-size:11px;color:#7a837f;font-weight:700}
+.parbtns .pb button{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:7px 0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;color:#5d6662}
+.parbtns .pb button.on{background:var(--dk);border-color:var(--dk);color:#fff}
+.rtop{flex-wrap:nowrap;gap:6px}.rtop input[type=date]{width:auto;min-width:0;flex:0 1 128px;padding:6px 8px;font-size:14px}
+.rtop .btn{flex:none;padding-left:10px;padding-right:10px}
+.sm-hello.tap{cursor:pointer}
 </style>
 </head>
 <body spellcheck="false">
@@ -1090,6 +1120,7 @@ Object.assign(I18N.en, {   // v0.1.0
   parSaved:'Saved the hole pars for {0} for everyone.', grpOfficial:'Official (KGA)'
 });
 Object.assign(I18N.ko, {   // v0.2.1
+  sm_login:'로그인 해주세요', sm_lastL:'최근',
   handle:'닉네임', handleTaken:'이미 쓰는 닉네임이에요.', handleRule:'닉네임은 2주에 한 번 바꿀 수 있어요.', err_handle_cooldown:'닉네임은 2주에 한 번만 바꿀 수 있어요.',
   addFriendPh:'친구 코드/닉네임', fr_not_found:'해당 친구 코드나 닉네임이 없어요.', err_bad_handle:"닉네임에 'Admin'은 쓸 수 없어요.",
   adminHint:'모임에 참가한 사람의 프로필을 누르면 관리자/모임원을 전환할 수 있어요. 관리자는 모임 삭제 외에 모든 권한이 있어요.',
@@ -1102,6 +1133,7 @@ Object.assign(I18N.ko, {   // v0.2.1
   accessInfo:'요금제<br>· <b>Free</b> — 모임 참가, 기록, 랭킹, 친구 모두 무료<br>· <b>Basic</b> 월 1,900원 — 4명까지 모임 만들기 (가입 후 3개월 무료)<br>· <b>Plus</b> 월 4,900원 — 10명까지<br>· <b>Pro</b> 월 9,900원 — 30명까지<br>· <b>Max</b> 월 14,900원 — 200명까지<br>요금제는 모임을 만든 사람(모임장)만 필요해요.',
 });
 Object.assign(I18N.en, {   // v0.2.1
+  sm_login:'Please sign in', sm_lastL:'Last',
   handle:'Nickname', handleTaken:'That nickname is taken.', handleRule:'You can change your nickname once every 2 weeks.', err_handle_cooldown:'Nicknames can be changed once every 2 weeks.',
   addFriendPh:'Friend code / nickname', fr_not_found:'No such friend code or nickname.', err_bad_handle:"Nicknames can't contain 'Admin'.",
   adminHint:'Tap a member\'s profile to switch between admin and member. Admins can do everything except delete the crew.',
@@ -1323,9 +1355,12 @@ const ICON = {
   user: svgI('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/>'),
 };
 const avatar = n => `<span class="av">${esc(String(n || '?').trim().slice(0, 1).toUpperCase())}</span>`;
+const nn = d => d ? d.slice(5, 10).replace('-', '/') : '';   // 날짜는 항상 06/16 형식
+const ordinal = n => { const t = n % 100; return n + (t >= 11 && t <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); };
+const topBar = (items, cur, fn) => `<div class="gtabbar n${items.length}">${items.map(([v, l, ic]) => `<button class="${cur === v ? 'on' : ''}" onclick="${fn}('${v}')">${ic}<span>${l}</span></button>`).join('')}</div>`;
 function dateBlock(d) {
   const dt = new Date(d + 'T00:00:00');
-  return `<div class="dblock"><b class="num">${dt.getMonth() + 1}/${dt.getDate()}</b><small>${lang === 'ko' ? dow(d) + '요일' : dow(d)}</small></div>`;
+  return `<div class="dblock"><b class="num">${nn(d)}</b><small>${lang === 'ko' ? dow(d) + '요일' : dow(d)}</small></div>`;
 }
 const scMark = v => v == null ? '' : v <= -2 ? 'eg' : v === -1 ? 'bd' : v === 1 ? 'bg' : v >= 2 ? 'db' : '';
 async function copyText(v, msg) { try { await navigator.clipboard.writeText(v); alert(msg || tt('copied')); } catch (e) { prompt('', v); } }
@@ -1349,7 +1384,7 @@ const TAB_ICONS = {
 };
 const PRIVATE = ['groups', 'group', 'event', 'eventNew', 'evScore', 'friends', 'friend', 'rank', 'home', 'round', 'newRound', 'records', 'courses', 'course', 'courseEdit', 'backup'];
 const SOCIAL = ['groups', 'group', 'event', 'eventNew', 'evScore', 'friends', 'friend', 'rank'];
-const recTabs = cur => `<div class="row" style="margin:2px 0 14px">${segHTML([['home', tt('rt_rounds')], ['records', tt('rt_stats')], ['courses', tt('rt_courses')]], cur, 'go')}</div>`;
+const recTabs = cur => topBar([['home', tt('rt_rounds'), TAB_ICONS.home], ['records', tt('rt_stats'), '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'], ['courses', tt('rt_courses'), '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>']], cur, 'go');
 
 let ctx = null;   // 지금 화면에서 고칠 수 있는 스코어카드 { getRound, editable, undo, changed }
 function render() {
@@ -1383,7 +1418,17 @@ const vNeedServer = () => `<h2>${tt('nav_' + NAV_MAP[view.name])}${info('localNo
 function vPromo() { return `<div class="row back"><button class="btn ghost sm" onclick="go('account')">← ${tt('accountH')}</button></div><h2>${tt('eventsH')}</h2><div class="card empty">${tt('noEvents2')}</div>`; }
 // 첫 화면: 모임 · 기록 · 친구 · 랭킹 (2×2)
 function vMenu() {
-  if (!CLOUD || !me) return `<div class="menu-grid">${NAV.map(([n]) => `<button class="mtile t-${n}" onclick="go('${n}')"><span class="mt-ico">${TAB_ICONS[n]}</span><b>${tt('tab_' + n)}</b></button>`).join('')}</div>`;
+  if (CLOUD && !me) {   // 로그인 전: 같은 모양, 값은 전부 -
+    const st = (v, l) => `<div class="sm-st"><b class="num">${v}</b><span>${l}</span></div>`;
+    const ko = lang === 'ko';
+    const card = (n, body) => `<button class="scard s-${n}" onclick="goAuth('in')"><div class="sc-h"><span class="sc-ico">${TAB_ICONS[n]}</span><b>${tt('tab_' + n)}</b><span class="spacer"></span><span class="chev">›</span></div><div class="sc-b">${body}</div></button>`;
+    return `<div class="sm-hello tap" onclick="goAuth('in')"><b>${tt('sm_login')}</b></div>
+    <div class="sgrid">${card('groups', `<div class="sm-row">${st('-', tt('sm_groupsN'))}</div>`)}
+      ${card('home', `<div class="sm-row">${st('-', tt('sm_rounds'))}${st('-', tt('sm_avg5'))}${st('-', tt('sm_lastL'))}</div>`)}
+      ${card('friends', `<div class="sm-row">${st(ko ? '-명' : '-', tt('sm_friends'))}${st(ko ? '-개' : '-', tt('sm_pending'))}</div>`)}
+      ${card('rank', `<div class="sm-row sm-six">${Object.keys(RANK).map(k => st('-', tt('ms_' + k))).join('')}</div>`)}</div>`;
+  }
+  if (!CLOUD) return `<div class="menu-grid">${NAV.map(([n]) => `<button class="mtile t-${n}" onclick="go('${n}')"><span class="mt-ico">${TAB_ICONS[n]}</span><b>${tt('tab_' + n)}</b></button>`).join('')}</div>`;
   menuLoad();
   const L = `<span class="sm-load">${tt('loading')}</span>`;
   const card = (n, body, tag = 'button') => `<${tag} class="scard s-${n}" ${tag === 'button' ? `onclick="go('${n}')"` : ''}><div class="sc-h" ${tag === 'div' ? `onclick="go('${n}')"` : ''}><span class="sc-ico">${TAB_ICONS[n]}</span><b>${tt('tab_' + n)}</b><span class="spacer"></span><span class="chev">›</span></div><div class="sc-b">${body}</div></${tag}>`;
@@ -1397,14 +1442,14 @@ function vMenu() {
   if (!evRoundsStale) {
     const done = allMyRounds().filter(r => r.date && r.cards.length && r.cards.every(cardDone)).sort((a, b) => a.date.localeCompare(b.date));
     const last = done[done.length - 1], r5 = done.slice(-5).map(r => roundTotals(r).strokes);
-    hB = done.length ? `<div class="sm-row">${stat(done.length, tt('sm_rounds'))}${stat((r5.reduce((a, b) => a + b, 0) / r5.length).toFixed(1), tt('sm_avg5'))}${stat(roundTotals(last).strokes, tt('sm_last', last.date.slice(5).replace('-', '/')))}</div>`
+    hB = done.length ? `<div class="sm-row">${stat(done.length, tt('sm_rounds'))}${stat((r5.reduce((a, b) => a + b, 0) / r5.length).toFixed(1), tt('sm_avg5'))}${stat(roundTotals(last).strokes, nn(last.date))}</div>`
       : `<div class="sm-none">${tt('sm_noRounds')}</div>`;
   }
   // 친구
   let fB = L;
   if (fState.rows != null) {
     const pend = fState.rows.filter(r => r.status !== 'accepted' && r.addressee === me.id).length;
-    fB = `<div class="sm-row">${stat(friendIds().length, tt('sm_friends'))}${stat(pend, tt('sm_pending'))}</div>`;
+    fB = `<div class="sm-row">${stat(friendIds().length + (lang === 'ko' ? '명' : ''), tt('sm_friends'))}${stat(pend + (lang === 'ko' ? '개' : ''), tt('sm_pending'))}</div>`;
   }
   // 랭킹: 6개 항목 내 순위 (100등 이상은 100+)
   let rB = L;
@@ -1412,7 +1457,7 @@ function vMenu() {
     if (me.world_rank === false) rB = `<div class="sm-none">${tt('sm_rankOff')}</div>`;
     else {
       const ps = groupSummaries(wState.rows);
-      rB = `<div class="sm-row sm-six">${Object.keys(RANK).map(k => { const r = rankOf(ps, k, me.id); return stat(r == null ? '-' : r >= 100 ? '100+' : r, tt('ms_' + k)); }).join('')}</div>`;
+      rB = `<div class="sm-row sm-six">${Object.keys(RANK).map(k => { const r = rankOf(ps, k, me.id); return stat(r == null ? '-' : r >= 100 ? '100+' : ordinal(r), tt('ms_' + k)); }).join('')}</div>`;
     }
   }
   return `<div class="sm-hello"><b>${esc(tt('sm_hello', me.handle || ''))}</b>${planBadge(myPlanName())}</div>
@@ -1683,10 +1728,9 @@ function vHome() {
       const full = r.cards.length === 2 && t.scored >= 18;
       return `<div class="card list-item ${r.source === 'event' ? 'rgroup' : ''} ${full ? '' : 'rwip'}" onclick="openRound('${esc(r.id)}')">
         <div class="date">${esc(r.date)}</div>
-        <div class="ri"><div>${esc(roundName(r))} ${isOfficialRound(r) ? `<span class="badge">${tt('tabOfficial')}</span>` : ''}${r.source === 'event' ? ` <span class="badge grp">${esc(r.groupName || tt('fromGroup'))}</span>` : ''}</div>
+        <div class="ri"><div>${esc(roundName(r))} ${r.source === 'event' ? ` <span class="badge grp">${esc(r.groupName || tt('fromGroup'))}</span>` : ''}</div>
           </div>
-        <div class="score">${t.scored ? t.strokes : '-'}</div>
-        <div class="hc"><small>${tt('hcp')}</small><b>${t.hcp == null ? '-' : fmt1(t.hcp)}</b></div>
+        <div class="score sc2"><b>${t.scored ? t.strokes : '-'}</b><span class="hc2">${tt('hcp')} <b>${t.hcp == null ? '-' : fmt1(t.hcp)}</b></span></div>
       </div>`; }).join('')
     : `<div class="empty">${tt('noRounds')}</div>`}`;
 }
@@ -1724,20 +1768,20 @@ function vRound(id) {
   if (!r) return `<div class="empty">${tt('roundNotFound')}</div>`;
   ctx = { getRound: curRound, editable: true, undo: true, parEditable: true, changed: () => { save(); updateSummary(); } };
   return `
-  <div class="row">
+  <div class="row rtop">
     <button class="btn ghost sm" onclick="go('home')">${tt('toList')}</button>
     <input type="date" value="${esc(r.date)}" style="width:auto" onchange="pushUndo();curRound().date=this.value;save();updateSummary()">
     <button class="btn ghost sm" id="undo-btn" onclick="undo()" ${undoStack.length ? '' : 'disabled'}>${tt('undo')}</button>
-    ${CLOUD ? `<button class="btn sm" onclick="manualSave()">${tt('save')}</button>` : ''}
     <span class="spacer"></span>
+    ${CLOUD ? `<button class="btn sm" onclick="manualSave()">${tt('save')}</button>` : ''}
     <button class="btn danger sm" onclick="delRound()">${tt('del')}</button>
   </div>
   <div>
-    <div class="rsum" id="rsum">${summaryHTML(r)}</div>
     ${r.cards.map((c, ci) => `<div id="card-${ci}">${cardHTML(c, ci)}</div>`).join('')}
     ${r.cards.length < 2 ? `<div class="row" style="margin-top:10px"><span class="hint" style="margin:0">${tt('nineOnlyHint')}</span>
       <select id="add-c" style="flex:1;max-width:360px">${courseOptions()}</select>
       <button class="btn ghost sm" onclick="addCard()">${tt('addBack')}</button></div>` : ''}
+    <div class="rsum" id="rsum" style="margin-top:14px">${summaryHTML(r)}</div>
   </div>`;
 }
 function addCard() { pushUndo(); const r = curRound(); r.cards.push(makeCard(document.getElementById('add-c').value)); save(); render(); }
@@ -1883,7 +1927,7 @@ function vRecords() {
         <span class="hint" style="margin:0">${tt('recentN', pts.length)}</span>
       </div>
       ${pts.length ? `<div class="legend"><span><i class="lg-avg"></i>${tt('avg')}</span><span><i class="lg-hcp"></i>${tt('hcp')}</span><span><i class="lg-best"></i>${tt('best')}</span></div>
-      ${trendChart(pts, { fmt: fmt0, best: true, hcp: { y: hcpY, v: hcp }, W: isMobile() ? 420 : 840, H: isMobile() ? 230 : 250 })}
+      ${trendChart(pts, { fmt: fmt0, best: true, hcp: { y: hcpY, v: hcp }, W: isMobile() ? 340 : 840, H: isMobile() ? 230 : 250 })}
       <div class="vals">${[...pts].reverse().map(p => `<span class="${p.v === bestV ? 'best' : ''}">${esc(p.label)} <b>${p.v}</b></span>`).join('')}</div>`
       : `<div class="note">${tt('need18')}</div>`}
     </div>`;
@@ -1896,7 +1940,7 @@ function vRecords() {
     const f = pct ? (v => (v * 100).toFixed(1) + '%') : (v => v.toFixed(1));
     return `<div class="rec">
       <div class="rec-head"><div class="name metric-name">${name}</div><div class="stat"><b>${total}</b></div></div>
-      ${trendChart(mp, { pct, fmt: f, W: 420, H: 170 })}
+      ${trendChart(mp, { pct, fmt: f, W: isMobile() ? 330 : 420, H: isMobile() ? 170 : 170 })}
     </div>`;
   };
   return `<div class="row" style="margin-top:4px">
@@ -2250,15 +2294,15 @@ function vGroups() {
   const nextHTML = e => e ? `<div class="gnext"><span class="kb ${e.kind}">${tt('kind_' + e.kind)}</span><b class="num">${esc(e.play_date.slice(5).replace('-', '/'))}</b> (${dow(e.play_date)})${e.tee_time ? ' <span class="num">' + esc(e.tee_time) + '</span>' : ''} · ${esc(evTitle(e))}</div>`
     : `<div class="gnext none">${tt('noNextEv')}</div>`;
   return `<div class="row phead"><h2>${tt('groupsH')}</h2>${planBadge(myPlanName())}</div>
-  <div class="row gbtns">${btns}</div>
   ${form}
   ${groupsCache.length ? `<div class="cgrid">${groupsCache.map(g => `
     <div class="card gcard tap" onclick="go('group','${esc(g.id)}')">
       <div class="gcard-h"><b>${esc(g.name)}</b>${g.role !== 'member' ? `<span class="badge plain">${tt(g.role)}</span>` : ''}<span class="spacer"></span>
         ${g.locked ? `<span class="badge lockb">${tt('lockedB')}</span>` : planBadge(PLAN_NAME[g.ownerPlan])}<span class="gcount num">${g.count}/${groupLimit(g)}${lang === 'ko' ? '명' : ''}</span><span class="chev">›</span></div>
-      <div class="glabel">${tt('nextEv')}</div>${g.nexts.length ? `<div class="gnl">${g.nexts.map(e => `<div class="gne tap" onclick="event.stopPropagation();go('event','${esc(e.id)}')"><span class="kb ${e.kind}">${tt('kind_' + e.kind)}</span><b class="num">${esc(e.play_date.slice(5).replace('-', '/'))}</b><span class="gd">(${dow(e.play_date)})</span>${e.tee_time ? `<span class="num">${esc(e.tee_time)}</span>` : ''}<span class="gt">${esc(evTitle(e))}</span><span class="gmy ${e.my || 'none'}">${e.my ? tt('my_' + e.my) : ''}</span></div>`).join('')}</div>` : `<div class="gnext none">${tt('noNextEv')}</div>`}
+      ${g.nexts.length ? `<div class="gnl">${g.nexts.map(e => `<div class="gne tap" onclick="event.stopPropagation();go('event','${esc(e.id)}')"><span class="kb ${e.kind}">${tt('kind_' + e.kind)}</span><b class="num">${nn(e.play_date)}</b><span class="gd">(${dow(e.play_date)})</span>${e.tee_time ? `<span class="num">${esc(e.tee_time)}</span>` : ''}<span class="gt">${esc(evTitle(e))}</span><span class="gmy ${e.my || 'none'}">${e.my ? tt('my_' + e.my) : ''}</span></div>`).join('')}</div>` : `<div class="gnext none">${tt('noNextEv')}</div>`}
     </div>`).join('')}</div>`
-    : `<div class="estate"><div class="eicon">${ICON.group}</div><b>${tt('emptyGroupsT')}</b></div>`}`;
+    : `<div class="estate"><div class="eicon">${ICON.group}</div><b>${tt('emptyGroupsT')}</b></div>`}
+  <div class="row gbtns gbtm">${btns}</div>`;
 }
 let gForm = null;
 function setGForm(k) { gForm = gForm === k ? null : k; render(); }
@@ -2326,7 +2370,7 @@ function calendarHTML() {
   for (let d = 1; d <= days; d++) {
     const ds = `${gState.month}-${String(d).padStart(2, '0')}`, evs = evByDay[ds] || [];
     const wd = (first + d - 1) % 7;
-    cells += `<button class="cd ${ds === t0 ? 'today' : ''} ${ds === gState.day ? 'sel' : ''} ${wd === 0 ? 'sun' : wd === 6 ? 'sat' : ''}" onclick="pickDay('${ds}')">
+    cells += `<button class="cd ${evs.length ? 'hasev' + (evs.every(e => e.kind === 'screen') ? ' scr' : '') : ''} ${ds === t0 ? 'today' : ''} ${ds === gState.day ? 'sel' : ''} ${wd === 0 ? 'sun' : wd === 6 ? 'sat' : ''}" onclick="pickDay('${ds}')">
       <span class="num">${d}</span><i>${evs.slice(0, 3).map(e => `<em class="${e.kind}"></em>`).join('')}</i></button>`;
   }
   const title = lang === 'ko' ? `${y}년 ${m}월` : new Date(y, m - 1, 1).toLocaleString('en', { month: 'long', year: 'numeric' });
@@ -2341,8 +2385,8 @@ function eventRowHTML(e) {
   return `<div class="card evrow tap" onclick="go('event','${esc(e.id)}')">
     ${dateBlock(e.play_date)}
     <div class="ri"><div class="evt"><span class="kb ${e.kind}">${tt('kind_' + e.kind)}</span> <b>${esc(evTitle(e))}</b></div>
-      <div class="sub">${e.tee_time ? `<span class="num">${esc(e.tee_time)}</span> · ` : ''}${e.place ? esc(e.place) + ' · ' : ''}${tt('host')} ${esc(nameIn(gState.names, e.host))}</div></div>
-    <div class="attc"><span class="num">${e.kind === 'field' ? yes + '/4' : yes}</span><span class="mys ${mine || 'none'}">${tt('my_' + (mine || 'none'))}</span></div>
+      <div class="sub">${[e.tee_time ? `<span class="num">${esc(e.tee_time)}</span>` : '', e.place ? esc(e.place) : ''].filter(Boolean).join(' · ')}</div></div>
+    <div class="attc"><span class="mys ${mine || 'none'}">${tt('my_' + (mine || 'none'))}</span><span class="num">${e.kind === 'field' ? yes + '/4' : yes}</span></div>
     ${isManager() ? `<button class="evdel" onclick="event.stopPropagation();calDeleteEvent('${esc(e.id)}')">${tt('delEvSmall')}</button>` : '<span class="chev">›</span>'}
   </div>`;
 }
@@ -2363,7 +2407,7 @@ function vGroup(gid) {
     <button class="codechip" onclick="copyInvite()" title="${esc(tt('copyCode'))}"><small>${tt('inviteCode')}</small> <b class="num">${esc(g.code)}</b> ⧉</button>
   </div></div>
   ${g.locked ? `<div class="strip warn lockstrip">${tt(myRoleIn() === 'owner' ? 'lockedOwner' : 'lockedMember', gState.members.length, groupLimit(g))}</div>` : ''}
-  <div class="gtabbar">${[['events', tt('gt_events')], ['rank', tt('gt_rank')], ['members', tt('gt_members')], ['settings', tt('gt_settings')]].map(([v, l]) => `<button class="${gState.tab === v ? 'on' : ''}" onclick="setGTab('${v}')">${GT_ICON[v]}<span>${l}</span></button>`).join('')}</div>`;
+  ${topBar([['events', tt('gt_events'), GT_ICON.events], ['rank', tt('gt_rank'), GT_ICON.rank], ['members', tt('gt_members'), GT_ICON.members], ['settings', tt('gt_settings'), GT_ICON.settings]], gState.tab, 'setGTab')}`;
   if (gState.tab === 'rank') {
     if (gState.sums == null) {
       q(sb.from('round_summaries').select('*').eq('group_id', gid)).then(async rows => {
@@ -2400,8 +2444,8 @@ function vGroup(gid) {
   const list = gState.events.filter(e => gState.day ? e.play_date === gState.day : ym(e.play_date) === gState.month)
     .sort((a, b) => a.play_date.localeCompare(b.play_date) || (a.tee_time || '').localeCompare(b.tee_time || ''));
   const newBtn = canCreateEvent() ? `<button class="btn accent" onclick="newEvDate='${gState.day || ''}';go('eventNew','${esc(gid)}')">${tt('newEventBtn')}</button>` : '';
-  const label = gState.day ? `${+gState.day.slice(5, 7)}/${+gState.day.slice(8)} (${dow(gState.day)})` : (lang === 'ko' ? `${+gState.month.slice(5)}월 약속` : tt('gt_events'));
-  return head + calendarHTML() + `<div class="sec-h">${label}<span class="cnt">${list.length}</span><span class="spacer"></span>${newBtn}</div>
+  const label = gState.day ? `${nn(gState.day)} (${dow(gState.day)})` : (lang === 'ko' ? `${+gState.month.slice(5)}월 약속` : tt('gt_events'));
+  return head + calendarHTML() + `<div class="sec-h">${label}<span class="spacer"></span>${newBtn}</div>
     ${list.length ? list.map(eventRowHTML).join('') : `<div class="empty" style="padding:14px 0">${tt(gState.day ? 'calNoEvDay' : 'calNoEvMonth')}</div>`}`;
 }
 async function toggleRole(uidv) {
@@ -2702,6 +2746,7 @@ async function loadFriends() {
   fState = { ...fState, rows, profiles, sums };
 }
 const friendIds = () => (fState.rows || []).filter(r => r.status === 'accepted').map(r => r.requester === me.id ? r.addressee : r.requester);
+function setFTab(t) { fState.tab = t; render(); }
 function setFMetric(m) { fState.metric = m; render(); }
 function showMyCode() { fState.showCode = true; render(); }
 function vFriends() {
@@ -2711,7 +2756,11 @@ function vFriends() {
   const outgoing = fState.rows.filter(r => r.status === 'pending' && r.requester === me.id);
   const fr = friendIds();
   const players = groupSummaries((fState.sums || []).filter(s => s.user_id === me.id || fr.includes(s.user_id)));
-  return `<div class="card fcode"><span class="hint" style="margin:0">${tt('myCode')}</span><b class="code num">${fState.showCode ? esc(me.friend_code) : '******'}</b><span class="spacer"></span>
+  const ftab = fState.tab || 'list';
+  const bar = topBar([['list', tt('friendList'), TAB_ICONS.friends], ['rank', tt('friendRank'), TAB_ICONS.rank]], ftab, 'setFTab');
+  if (ftab === 'rank') return bar + `<div class="filters">${metricSelect(fState.metric, 'setFMetric')}</div>
+  <div class="rank-wrap">${rankTableHTML(players, fState.metric, nm, p => p.user_id !== me.id && P[p.user_id]?.visibility === 'summary')}</div>`;
+  return bar + `<div class="card fcode"><span class="hint" style="margin:0">${tt('myCode')}</span><b class="code num">${fState.showCode ? esc(me.friend_code) : '******'}</b><span class="spacer"></span>
       ${fState.showCode ? `<button class="btn ghost sm" onclick="copyText('${esc(me.friend_code)}')">${tt('copy')}</button>` : `<button class="btn ghost sm" onclick="showMyCode()">${tt('show')}</button>`}</div>
   <form class="card row fadd" onsubmit="sendFriend(event)"><input type="text" id="f-key" maxlength="20" autocomplete="off" placeholder="${esc(tt('addFriendPh'))}" style="flex:1"><button class="btn">${tt('addFriend')}</button></form>
   ${incoming.length ? `<div class="sec-h">${tt('incoming')}</div><div class="card list">${incoming.map(r => `<div class="item"><span class="grow"><b>${esc(nm(r.requester))}</b></span>
@@ -2721,10 +2770,7 @@ function vFriends() {
   <div class="sec-h">${tt('friendList')}<span class="cnt">${fr.length}</span></div>
   <div class="card list">${fr.length ? fr.map(id => `<div class="item">${avatar(nm(id))}<span class="grow"><b>${esc(nm(id))}</b> <span class="badge plain">${tt('vis_' + (P[id]?.visibility || 'all'))}</span></span>
     <button class="btn ghost sm" onclick="go('friend','${esc(id)}')">${tt('view')}</button><button class="btn ghost sm" onclick="removeFriend('${esc(id)}')">${tt('removeFriend')}</button></div>`).join('')
-    : `<div class="hint" style="padding:14px 0">${tt('noFriends')}</div>`}</div>
-  <div class="sec-h">${tt('friendRank')}${info('friendInfo', fState.metric === 'hcp' && 'hcpNote')}</div>
-  <div class="filters">${metricSelect(fState.metric, 'setFMetric')}</div>
-  <div class="rank-wrap">${rankTableHTML(players, fState.metric, nm, p => p.user_id !== me.id && P[p.user_id]?.visibility === 'summary')}</div>`;
+    : `<div class="hint" style="padding:14px 0">${tt('noFriends')}</div>`}</div>`;
 }
 async function sendFriend(e) {
   e.preventDefault();
@@ -2899,7 +2945,7 @@ function vCourseEdit(id) {
     <label class="f">${tt('nineName')}</label>
     <input type="text" id="ce-nine" maxlength="40" value="${esc(c.nine)}" placeholder="${esc(tt('ninePh'))}">
     <label class="f">${tt('parRow')}</label>
-    <input type="text" id="ce-pars" class="parrow num" inputmode="numeric" maxlength="9" autocomplete="off" value="${c.holes.map(h => h.par).join('')}" placeholder="${esc(tt('parRowPh'))}" oninput="this.value=this.value.replace(/[^3-6]/g,'').slice(0,9)">
+    <div class="parbtns" id="ce-pars">${c.holes.map((h, i) => `<div class="pb"><small>${i + 1}</small>${[3, 4, 5].map(v => `<button type="button" class="${+h.par === v ? 'on' : ''}" onclick="setCePar(${i},${v})">${v}</button>`).join('')}</div>`).join('')}</div>
     <div class="row" style="margin-top:12px">
       <button class="btn" onclick="saveCourse('${esc(id || '')}')">${tt('save')}</button>
       <button class="btn ghost" onclick="go('courses')">${tt('cancel')}</button>
@@ -2910,14 +2956,41 @@ function vCourseEdit(id) {
 }
 function saveCourse(id) {
   const club = document.getElementById('ce-club').value.trim(), nine = document.getElementById('ce-nine').value.trim();
-  const pars = document.getElementById('ce-pars').value.trim();
+  const pars = [...document.querySelectorAll('#ce-pars .pb')].map(pb => pb.querySelector('button.on')?.textContent || '4').join('');
   if (!club || !nine) return alert(tt('needNames'));
-  if (!/^[3-6]{9}$/.test(pars)) return alert(tt('parRowBad'));
   if (allCourses().some(x => x.id !== id && sameCourse(x, { club, nine }))) return alert(tt('dupCourse'));
   const holes = [...pars].map(p => ({ dist: 0, par: +p }));
   if (id) Object.assign(db.courses.find(x => x.id === id), { club, nine, unit: 'm', rating: 36, holes });
   else db.courses.push({ id: uid(), club, nine, unit: 'm', rating: 36, holes });
   save(); courseTab = 'mine'; go('courses');
+}
+
+function setCePar(i, v) { document.querySelectorAll('#ce-pars .pb')[i].querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.textContent === v)); }
+
+/* v0.2.2 골프장 목록: 전장 대신 파 · CR · 슬로프, 공식은 파가 확인된 코스만 */
+function courseListBody() {
+  const base = courseTab === 'official' ? OFFICIAL_COURSES.filter(c => !('verified' in (NINES[c.id] || {})) || NINES[c.id].verified) : db.courses;
+  if (!base.length) return `<div class="empty">${tt(courseTab === 'official' ? 'noOfficial' : 'noMine')}</div>`;
+  const list = filterCourses(base);
+  return list.length ? courseListHTML(list, courseTab !== 'official') : `<div class="empty">${tt('noSearch')}</div>`;
+}
+function courseListHTML(list, editable) {
+  const clubs = {};
+  list.forEach(c => (clubs[c.club] = clubs[c.club] || []).push(c));
+  return Object.entries(clubs).map(([club, cs]) => `
+    <div class="club-h">${esc(club)} <small>${tt('ninesN', cs.length)}</small></div>
+    <div class="cgrid">${cs.map(c => {
+      const par = parOf(c), off = isOfficialId(c.id), t = off ? (NINES[c.id]?.tees?.W || {}) : {}, cr = off ? (t.cr ?? ratingOf(c)) : 36, sel = exportSel && exportSel.has(c.id);
+      const click = exportSel ? `toggleExport('${esc(c.id)}')` : `go('course','${esc(c.id)}')`;
+      return `<div class="ccard ${sel ? 'sel' : ''}" onclick="${click}">
+        <div class="ccard-h">${exportSel ? `<input type="checkbox" ${sel ? 'checked' : ''} tabindex="-1">` : ''}<b>${esc(c.nine)}</b>
+          ${editable && !exportSel ? `<button class="btn ghost sm" onclick="event.stopPropagation();go('courseEdit','${esc(c.id)}')">${tt('edit')}</button>` : ''}</div>
+        <div class="cstats">
+          <div><small>${tt('par')}</small><b>${par}</b></div>
+          <div><small>CR</small><b>${cr == null ? '-' : fmtCR(cr)}</b></div>
+          <div><small>${tt('slope')}</small><b>${off && t.sl ? t.sl : '-'}</b></div>
+        </div>
+      </div>`; }).join('')}</div>`).join('');
 }
 
 </script>
