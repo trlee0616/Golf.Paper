@@ -861,6 +861,7 @@ body[data-theme=account] .tabbar button.on{color:#111}
 .authforgot{text-align:right;margin:8px 2px 0;font-size:13px}
 .authforgot a{color:var(--muted);text-decoration:none;font-weight:600}
 .authnote{color:var(--ink2,#5B6B64);font-size:14px;margin:-4px 0 10px;line-height:1.5}
+.pk-rs{margin-left:auto}
 </style>
 </head>
 <body spellcheck="false">
@@ -1596,7 +1597,6 @@ function cardHTML(card, ci, editable = true) {
     <colgroup><col class="lab">${idx.map(() => '<col>').join('')}<col class="tot"></colgroup>
     <thead><tr><th class="lab">${tt('hole')}</th>${idx.map(i => `<th>${i + 1}</th>`).join('')}<th style="font-size:13px">${tt('total')}</th></tr></thead>
     <tbody>
-      <tr class="info"><td class="lab">${tt('distU', unitOf(card.snap))}</td>${idx.map(i => td(esc(P[i].dist))).join('')}<td class="tot">${t.dist.toLocaleString()}</td></tr>
       <tr class="info par"><td class="lab">${tt('par')}</td>${idx.map(i => parTd(card, ci, i, editable)).join('')}<td class="tot">${t.par}</td></tr>
       <tr class="big"><td class="lab">${tt('score')}</td>${idx.map(i => numIn('score', i)).join('')}
         <td class="tot" style="font-size:22px" data-tot="score">${T.score}</td></tr>
@@ -1668,7 +1668,7 @@ function markCur() {
 }
 function drawSheet() {
   const r = ctxRound(); if (!r || !sheet) return closeSheet();
-  const card = r.cards[sheet.ci], h = card.holes[sheet.hi], p = +card.snap.holes[sheet.hi].par, dist = card.snap.holes[sheet.hi].dist;
+  const card = r.cards[sheet.ci], h = card.holes[sheet.hi], p = +card.snap.holes[sheet.hi].par;
   const n = r.cards.length, isFirst = sheet.ci === 0 && sheet.hi === 0, isLast = sheet.ci === n - 1 && sheet.hi === 8;
   const holeNo = sheet.ci * 9 + sheet.hi + 1;
   const rels = []; for (let v = Math.max(1 - p, -3); v <= 5; v++) rels.push(v);
@@ -1679,7 +1679,7 @@ function drawSheet() {
   const who = ctx.who ? `<span class="sh-who">${esc(ctx.who())}</span>` : '';
   el.innerHTML = `<div class="sh-bg" onclick="closeSheet()"></div>
   <div class="sh ${first ? 'enter' : ''}" role="dialog">
-    <div class="sh-h"><div><b class="num">${holeNo}</b><span>${tt('holeN')}</span> · PAR <b class="num">${parQ(card, sheet.hi) ? p + '?' : p}</b>${dist !== '' && dist != null ? ` · <span class="num">${esc(dist)}</span>${unitOf(card.snap)}` : ''}${who}</div>
+    <div class="sh-h"><div><b class="num">${holeNo}</b><span>${tt('holeN')}</span> · PAR <b class="num">${parQ(card, sheet.hi) ? p + '?' : p}</b>${who}</div>
       <button class="sh-x" onclick="closeSheet()" aria-label="close">✕</button></div>
     ${card.snap.parUnknown && canPar() ? `<div class="sh-l">${tt('par')} <span class="hint" style="margin:0;font-weight:500">${tt('parSetHint')}</span></div>
       <div class="sh-par">${[3, 4, 5, 6].map(v => `<button class="${p === v && !parQ(card, sheet.hi) ? 'on' : ''}" onclick="setPar(${sheet.ci},${sheet.hi},${v})"><b class="num">${v}</b></button>`).join('')}</div>` : ''}
@@ -2222,7 +2222,7 @@ function vCourseStats(id) {
   ${plays.length ? `
   <div class="sc-wrap"><table class="stat">
     <tr><th>${tt('hole')}</th>${idx.map(i => `<th>${i + 1}</th>`).join('')}</tr>
-    <tr><td>${tt('parDist')}</td>${idx.map(i => `<td>${esc(c.holes[i].par)}<br><small>${esc(c.holes[i].dist)}${unitOf(c)}</small></td>`).join('')}</tr>
+    <tr><td>${tt('par')}</td>${idx.map(i => `<td>${esc(c.holes[i].par)}</td>`).join('')}</tr>
     <tr><td>${tt('avgScore')}</td>${per.map(p => `<td class="${scCls(p.sc)}">${p.sc == null ? '-' : fmtRel(Math.round(p.sc * 10) / 10)}</td>`).join('')}</tr>
     <tr><td>${tt('fairway')}</td>${per.map((p, i) => `<td>${c.holes[i].par <= 3 ? '·' : pct(p.fw)}</td>`).join('')}</tr>
     <tr><td>GIR</td>${per.map(p => `<td>${pct(p.gir)}</td>`).join('')}</tr>
@@ -2612,7 +2612,7 @@ function pickResHTML() {
       <div class="row"><b class="grow">${esc(comboName(c, pick.swap))}</b><button type="button" class="btn ghost sm" onclick="pickSwap()" title="${esc(tt('swapNines'))}">⇄ ${tt('swapNines')}</button></div>
       <div class="hint" style="margin:2px 0 10px">${tt('front9')} ${esc(f?.name || '')} · ${tt('back9')} ${esc(b?.name || '')}</div>
       <div class="seg full teeseg">${['W', 'R'].map(k => `<button type="button" class="${pick.tee === k ? 'on' : ''} tee-${k}" ${c.tees[k] ? '' : 'disabled'} onclick="pickTee('${k}')">${k === 'W' ? 'White' : 'Red'}${c.tees[k] && !/^(white|red)$/i.test(c.tees[k].n) ? `<small>${esc(c.tees[k].n)}</small>` : ''}</button>`).join('')}</div>
-      <div class="pk-cr"><span class="pk-yd">${t.yd ? `<b class="num">${t.yd.toLocaleString()}</b> yd` : ''}</span><span class="pk-rs">CR ${t.cr ?? '-'} · ${tt('slope')} ${t.sl ?? '-'}</span></div>
+      <div class="pk-cr"><span class="pk-rs">CR ${t.cr ?? '-'} · ${tt('slope')} ${t.sl ?? '-'}</span></div>
       ${holesOk ? '' : `<p class="hint" style="margin:8px 0 0">${tt('parUnknownHint')}</p>`}
       <button type="button" class="btn ghost sm" style="margin-top:10px" onclick="pickClear()">${tt('pkChange')}</button>
     </div>`;
