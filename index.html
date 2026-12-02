@@ -6,8 +6,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Golf.MOIM</title>
-<meta name="description" content="우리 골프 모임의 약속·스코어·랭킹을 한 곳에서">
+<title>Golf.MOIM · 골프 모임 약속·스코어·랭킹</title>
+<meta name="description" content="골프 모임(동아리·친구) 약속 잡기, 18홀 스코어 기록, 핸디캡 계산, 모임 랭킹까지 한 곳에서. 무료 골프 모임 앱 Golf.MOIM">
+<meta name="keywords" content="골프모임,골프 모임 앱,골프 동아리,골프 스코어 기록,골프 핸디캡,골프 랭킹,Golf.MOIM">
+<link rel="canonical" href="https://golfmoim.app/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Golf.MOIM","alternateName":"골프모임","url":"https://golfmoim.app/","applicationCategory":"SportsApplication","operatingSystem":"Web, iOS, Android","inLanguage":"ko","description":"골프 모임 약속·스코어·핸디캡·랭킹 관리 앱","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Golf.MOIM">
 <meta property="og:title" content="Golf.MOIM · 골프 모임">
@@ -926,9 +929,11 @@ body[data-theme=friends]{--dk:#7A5A00;--dk2:#A67C00}
 .mdl-box p{margin:0 0 18px;font-size:15.5px;line-height:1.55;font-weight:600;color:var(--ink);white-space:pre-line;word-break:keep-all}
 .mdl-f{display:flex;gap:8px}.mdl-f .btn{flex:1;height:46px}
 .btn.danger-solid{background:var(--red);color:#fff;border:0}
+.shareimg{margin-top:12px;gap:8px;display:flex;align-items:center}
+.shareimg .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
-<body spellcheck="false">
+<body spellcheck="false"><noscript><h1>Golf.MOIM · 골프 모임 앱</h1><p>골프 모임(동아리·친구·직장 모임)의 라운드 약속을 잡고, 18홀 스코어를 기록하고, 핸디캡과 모임 랭킹을 확인하는 무료 골프 모임 앱입니다.</p><ul><li>모임 만들기와 초대 코드</li><li>필드·스크린 약속과 참석 관리</li><li>홀별 스코어카드와 기록 통계</li><li>대한골프협회 코스레이팅 기반 핸디캡</li><li>모임·친구·세계 랭킹</li></ul></noscript>
 <header class="top">
   <div class="topbar"><div class="wrap">
     <span class="sstat" id="sstat"></span>
@@ -1277,6 +1282,7 @@ Object.assign(I18N.en, {   // v0.2.1
   accessInfo:'Plans<br>· <b>Free</b> — joining, logging, rankings, friends are all free<br>· <b>Basic</b> ₩1,900/mo — create crews of up to 4 (first 3 months free)<br>· <b>Plus</b> ₩4,900/mo — up to 10<br>· <b>Pro</b> ₩9,900/mo — up to 30<br>· <b>Max</b> ₩14,900/mo — up to 200<br>Only the crew organizer needs a plan.',
 });
 Object.assign(I18N.ko, {   // v1.0.3
+  shareImg:'결과 이미지 저장 · 공유', shareNoDone:'아직 18홀을 끝낸 사람이 없어요', imgSaved:'이미지를 저장했어요',
   password:'비밀번호', passwordNew:'비밀번호 (8자 이상)', showPw:'비밀번호 보기', mdlOk:'확인', welcome:'가입했어요. 환영해요!',
   sm_login:'로그인해 주세요', guestSignUp:'처음이에요 · 회원가입', trialB:'체험', attN:'참석', wipB:'작성 중', delRoundRow:'라운드 삭제',
   invT:'친구를 모임에 불러 보세요', invBtn:'초대 코드 복사', createShort:'만들기',
@@ -1292,6 +1298,7 @@ Object.assign(I18N.ko, {   // v1.0.3
   acc_trial:'무료 체험 · {0}까지 (4명 모임)', acc_free:'모임 참가·기록은 무료, 모임 만들기는 Basic부터',
 });
 Object.assign(I18N.en, {   // v1.0.3
+  shareImg:'Save · share result image', shareNoDone:'Nobody has finished 18 holes yet', imgSaved:'Image saved',
   password:'Password', passwordNew:'Password (8+ characters)', showPw:'Show password', mdlOk:'OK', welcome:'Welcome aboard!',
   sm_login:'Please sign in', guestSignUp:'New here? Sign up', trialB:'trial', attN:'Going', wipB:'In progress', delRoundRow:'Delete round',
   invT:'Invite friends to your crew', invBtn:'Copy invite code', createShort:'Create',
@@ -2855,6 +2862,66 @@ function eventResultHTML() {
     ${wip.map(x => `<tr><td>-</td><td class="pl">${esc(nameIn(evState.names, x.u))}</td><td colspan="5" class="hint">${tt('inProgress', x.t.scored)}</td></tr>`).join('')}
   </table></div>`;
 }
+// 약속 결과 → 인스타 스토리 크기 이미지 (1080×1920)
+const ICON_SHARE = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+function loadImg(src) { return new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; }); }
+async function makeResultCanvas() {
+  const ev = evState.ev, W = 1080, H = 1920;
+  const rows = Object.entries(evState.rounds).map(([u, r]) => ({ u, t: roundTotals(r), done: r.cards.every(cardDone) }));
+  const done = rows.filter(x => x.done).sort((a, b) => a.t.strokes - b.t.strokes);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+  try { await document.fonts.ready; } catch (e) {}
+  const F = (w, px) => `${w} ${px}px "SUIT Variable", SUIT, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif`;
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0B3F33'); g.addColorStop(1, '#155A48');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const nRows = Math.max(done.length, 1), blockH = 600 + 90 + nRows * 190 + 40 - 150, dy = Math.max(0, (H - 260 - blockH) / 2 - 150);
+  c.save(); c.translate(0, dy);
+  // 로고
+  try { const lg = await loadImg(document.querySelector('.logo').src); const lh = 96, lw = lg.width * lh / lg.height; c.drawImage(lg, (W - lw) / 2, 150, lw, lh); } catch (e) {}
+  c.textAlign = 'center'; c.fillStyle = 'rgba(255,255,255,.75)'; c.font = F(700, 40);
+  c.fillText(evState.group?.name || '', W / 2, 340);
+  c.fillStyle = '#fff'; c.font = F(800, 72);
+  const title = evTitle(ev); c.fillText(title.length > 16 ? title.slice(0, 15) + '…' : title, W / 2, 440);
+  c.fillStyle = 'rgba(255,255,255,.8)'; c.font = F(600, 40);
+  const sub = [`${fmtD(ev.play_date)} (${dow(ev.play_date)})`, ev.title ? evCourse(ev) : ''].filter(Boolean).join('  ·  ');
+  c.fillText(sub.length > 34 ? sub.slice(0, 33) + '…' : sub, W / 2, 510);
+  // 결과 카드
+  const x0 = 90, cw = W - 180, top = 600, rh = 190;
+  const n = Math.max(done.length, 1), ch = 90 + n * rh + 40;
+  c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x0, top, cw, ch, 48); c.fill();
+  c.textAlign = 'left'; c.fillStyle = '#5B6B64'; c.font = F(800, 34); c.fillText(tt('resultH'), x0 + 60, top + 80);
+  const medal = ['#F2B705', '#A9B4BE', '#C9844A'];
+  if (!done.length) { c.fillStyle = '#94A39C'; c.font = F(700, 40); c.fillText(tt('shareNoDone'), x0 + 60, top + 200); }
+  let rk = 0, prev;
+  done.forEach((x, i) => {
+    if (x.t.strokes !== prev) { rk = i + 1; prev = x.t.strokes; }
+    const y = top + 110 + i * rh;
+    if (i) { c.fillStyle = '#EEF1EF'; c.fillRect(x0 + 50, y, cw - 100, 3); }
+    const cy = y + rh / 2;
+    c.fillStyle = rk <= 3 ? medal[rk - 1] : '#E3E8E5'; c.beginPath(); c.arc(x0 + 110, cy, 44, 0, Math.PI * 2); c.fill();
+    c.fillStyle = rk <= 3 ? '#fff' : '#14201B'; c.font = F(900, 46); c.textAlign = 'center'; c.fillText(String(rk), x0 + 110, cy + 16);
+    c.textAlign = 'left'; c.fillStyle = '#14201B'; c.font = F(800, 56);
+    const nm = nameIn(evState.names, x.u); c.fillText(nm.length > 8 ? nm.slice(0, 7) + '…' : nm, x0 + 190, cy + 20);
+    c.textAlign = 'right'; c.font = F(900, 76); c.fillStyle = '#0B3F33'; c.fillText(String(x.t.strokes), x0 + cw - 190, cy + 26);
+    c.font = F(800, 42); c.fillStyle = x.t.rel < 0 ? '#1F7A4D' : '#C2410C'; c.fillText(fmtTot(x.t.rel), x0 + cw - 60, cy + 22);
+  });
+  c.restore();
+  c.textAlign = 'center'; c.fillStyle = 'rgba(255,255,255,.85)'; c.font = F(700, 38);
+  c.fillText('golfmoim.app', W / 2, H - 150);
+  return cv;
+}
+async function shareResultImage() {
+  try {
+    const cv = await makeResultCanvas();
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    const name = `golfmoim_${(evState.ev.play_date || '').replace(/-/g, '')}.png`;
+    const file = new File([blob], name, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast(tt('imgSaved'));
+  } catch (e) { console.error(e); toast(tt('offline'), true); }
+}
 function updateEventResult() { const el = document.getElementById('ev-result'); if (el && evState.ev) el.innerHTML = eventResultHTML(); }
 function needEvent(eid, viewName, argMatch) {
   if (evState.id !== eid) evState = { id: eid, ev: undefined, att: [], rounds: {}, names: {}, group: null, myRole: 'member' };
@@ -2895,7 +2962,8 @@ function vEvent(eid) {
       return `<div class="item tap" onclick="go('evScore','${esc(ev.id)}|${esc(u)}')">${avatar(nameIn(evState.names, u))}<span class="grow"><b>${esc(nameIn(evState.names, u))}</b>${u === me.id ? ` <span class="meb">${tt('you')}</span>` : ''}</span>
         <span class="num pscore">${t.scored ? `${t.strokes}<small>${done ? fmtTot(t.rel) : t.scored + '/18'}</small>` : '<small>0/18</small>'}</span>${canEditScore(u) ? '<span class="chev">›</span>' : '<span class="chev">›</span>'}</div>`; }).join('')}</div>
     <div class="sec-h">${tt('resultH')}</div>
-    <div id="ev-result">${eventResultHTML()}</div>${foot}`;
+    <div id="ev-result">${eventResultHTML()}</div>
+    <button class="btn block shareimg" onclick="shareResultImage()">${ICON_SHARE}${tt('shareImg')}</button>${foot}`;
   return body;
 }
 // 스코어 입력 화면 (한 사람씩)
