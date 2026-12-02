@@ -792,6 +792,42 @@ body[data-theme=account] .tabbar button.on{color:#111}
 .rtop{flex-wrap:nowrap;gap:6px}.rtop input[type=date]{width:auto;min-width:0;flex:0 1 128px;padding:6px 8px;font-size:14px}
 .rtop .btn{flex:none;padding-left:10px;padding-right:10px}
 .sm-hello.tap{cursor:pointer}
+/* ---- v0.3.0 ---- */
+.tabbar::after{content:'';position:absolute;left:0;right:0;top:100%;height:240px;background:#fff}
+.modeseg{display:flex;align-self:center;margin-left:auto;background:rgba(255,255,255,.16);border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}
+.top nav + .modeseg{margin-left:12px}
+.modeseg button{border:0;background:none;color:#e9f2ed;font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;line-height:1}
+.modeseg button.on{background:#fff;color:var(--dk)}
+.hs-title{display:flex;align-items:baseline;gap:8px;margin:14px 2px 6px}
+.hs-title b{font-size:16px}
+.hs-meta{font-size:12.5px;color:var(--muted);font-weight:600}
+.hs-tot b{font-size:22px;font-weight:800}
+.hs-tot .rel{font-size:14px;font-weight:700;color:var(--muted);margin-left:5px}
+.hs-wrap{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.05);overflow:hidden}
+.hsc{width:100%;border-collapse:collapse;table-layout:fixed}
+.hsc th,.hsc td{text-align:center;padding:0;border-left:1px solid #eef1ef}
+.hsc .lab{width:44px;font-size:11.5px;font-weight:700;color:var(--muted);border-left:0;background:#fafcfb}
+.hsc thead th{height:28px;font-size:12px;font-weight:700;color:#fff;background:var(--dk)}
+.hsc thead th.lab{color:#e3efe8;background:var(--dk)}
+.hsc thead th.cur{background:var(--or)}
+.hsc tr.par td{height:26px;font-size:13px;font-weight:600;color:#6b756f;border-top:1px solid #eef1ef}
+.hsc tr.par td.pq{color:#B0B8B4;font-style:italic}
+.hsc tr.srow td{height:50px;border-top:1px solid #eef1ef;position:relative}
+.hsc tr.srow .sv{position:relative;z-index:1;font-size:17px;font-weight:800}
+.hsc td.scc.bd .sv,.hsc td.scc.eg .sv{color:var(--under)}
+.hsc td.scc.bg .sv,.hsc td.scc.db .sv{color:var(--or-ink)}
+.hsc td.scc.bd .sv::before,.hsc td.scc.eg .sv::before{content:'';position:absolute;left:50%;top:50%;width:27px;height:27px;margin:-13.5px 0 0 -13.5px;box-sizing:border-box;border:1.6px solid var(--under);border-radius:50%;z-index:-1}
+.hsc td.scc.eg .sv::before{box-shadow:0 0 0 3px #fff,0 0 0 4.6px var(--under)}
+.hsc td.scc.bg .sv::before,.hsc td.scc.db .sv::before{content:'';position:absolute;left:50%;top:50%;width:25px;height:25px;margin:-12.5px 0 0 -12.5px;box-sizing:border-box;border:1.6px solid var(--or-ink);border-radius:4px;z-index:-1}
+.hsc td.scc.db .sv::before{box-shadow:0 0 0 3px #fff,0 0 0 4.6px var(--or-ink)}
+.hsc td.scc::after{display:none !important}
+.hsc tr.putt td,.hsc tr.fw td,.hsc tr.gir td{height:36px;font-size:15px;font-weight:700;border-top:1px solid #eef1ef}
+.hsc .fo{color:var(--dk)}.hsc .fx{color:var(--or-ink)}.hsc .na{color:#c9cfcc}
+.hsc td.tap{cursor:pointer}
+.hsc td.tap:active{background:#EAF2EE}
+.hsc td.cur{background:#FFF4E8 !important}
+.hs-sub{font-size:12.5px;color:var(--muted);margin:6px 4px 0;text-align:right}
+.hs-sub b{color:var(--ink,#222);font-size:14px}
 </style>
 </head>
 <body spellcheck="false">
@@ -1120,7 +1156,7 @@ Object.assign(I18N.en, {   // v0.1.0
   parSaved:'Saved the hole pars for {0} for everyone.', grpOfficial:'Official (KGA)'
 });
 Object.assign(I18N.ko, {   // v0.2.1
-  sm_login:'로그인 해주세요', sm_lastL:'최근',
+  sm_login:'로그인 해주세요', sm_lastL:'최근', md_simple:'간략', md_full:'상세',
   handle:'닉네임', handleTaken:'이미 쓰는 닉네임이에요.', handleRule:'닉네임은 2주에 한 번 바꿀 수 있어요.', err_handle_cooldown:'닉네임은 2주에 한 번만 바꿀 수 있어요.',
   addFriendPh:'친구 코드/닉네임', fr_not_found:'해당 친구 코드나 닉네임이 없어요.', err_bad_handle:"닉네임에 'Admin'은 쓸 수 없어요.",
   adminHint:'모임에 참가한 사람의 프로필을 누르면 관리자/모임원을 전환할 수 있어요. 관리자는 모임 삭제 외에 모든 권한이 있어요.',
@@ -1133,7 +1169,7 @@ Object.assign(I18N.ko, {   // v0.2.1
   accessInfo:'요금제<br>· <b>Free</b> — 모임 참가, 기록, 랭킹, 친구 모두 무료<br>· <b>Basic</b> 월 1,900원 — 4명까지 모임 만들기 (가입 후 3개월 무료)<br>· <b>Plus</b> 월 4,900원 — 10명까지<br>· <b>Pro</b> 월 9,900원 — 30명까지<br>· <b>Max</b> 월 14,900원 — 200명까지<br>요금제는 모임을 만든 사람(모임장)만 필요해요.',
 });
 Object.assign(I18N.en, {   // v0.2.1
-  sm_login:'Please sign in', sm_lastL:'Last',
+  sm_login:'Please sign in', sm_lastL:'Last', md_simple:'Simple', md_full:'Detail',
   handle:'Nickname', handleTaken:'That nickname is taken.', handleRule:'You can change your nickname once every 2 weeks.', err_handle_cooldown:'Nicknames can be changed once every 2 weeks.',
   addFriendPh:'Friend code / nickname', fr_not_found:'No such friend code or nickname.', err_bad_handle:"Nicknames can't contain 'Admin'.",
   adminHint:'Tap a member\'s profile to switch between admin and member. Admins can do everything except delete the crew.',
@@ -1399,6 +1435,7 @@ function render() {
     : `<a ${view.name === 'account' && authMode === 'in' ? 'class="on"' : ''} onclick="goAuth('in')">${tt('nav_login')}</a><a ${view.name === 'account' && authMode === 'up' ? 'class="on"' : ''} onclick="goAuth('up')">${tt('nav_signup')}</a><a ${on('promo')} onclick="go('promo')">${tt('nav_events')}</a>`;
   document.getElementById('nav').innerHTML = NAV.map(n => `<button class="${NAV_MAP[view.name] === n[0] ? 'on' : ''}" onclick="go('${n[0]}')">${tt('nav_' + n[0])}</button>`).join('');
   document.getElementById('tabbar').innerHTML = [...NAV, ['account']].map(n => `<button class="${NAV_MAP[view.name] === n[0] ? 'on' : ''}" onclick="go('${n[0]}')">${TAB_ICONS[n[0]]}<span>${tt('tab_' + n[0])}</span></button>`).join('');
+  drawModeSeg();
   const app = document.getElementById('app');
   ctx = null;
   if (!authReady) { app.innerHTML = `<div class="empty">${tt('loading')}</div>`; unbindCard(); return; }
@@ -1525,10 +1562,10 @@ function cardHTML(card, ci, editable = true) {
       <tr class="info par"><td class="lab">${tt('par')}</td>${idx.map(i => parTd(card, ci, i, editable)).join('')}<td class="tot">${t.par}</td></tr>
       <tr class="big"><td class="lab">${tt('score')}</td>${idx.map(i => numIn('score', i)).join('')}
         <td class="tot" style="font-size:22px" data-tot="score">${T.score}</td></tr>
-      <tr class="sec tg"><td class="lab">${tt('fwHit')}</td>${idx.map(i => tog('fw', i, P[i].par <= 3)).join('')}<td class="tot" data-tot="fw">${T.fw}</td></tr>
+      ${scMode === 'full' ? `<tr class="sec tg"><td class="lab">${tt('fwHit')}</td>${idx.map(i => tog('fw', i, P[i].par <= 3)).join('')}<td class="tot" data-tot="fw">${T.fw}</td></tr>
       <tr class="big sec"><td class="lab">${tt('putts')}</td>${idx.map(i => numIn('putts', i)).join('')}
         <td class="tot" style="font-size:20px" data-tot="putts">${T.putts}</td></tr>
-      <tr class="girrow"><td class="lab">${tt('girAuto')}</td>${idx.map(i => `<td data-gir="${ci}-${i}">${girMark(H[i], +P[i].par)}</td>`).join('')}<td class="tot" data-tot="gir">${T.gir}</td></tr>
+      <tr class="girrow"><td class="lab">${tt('girAuto')}</td>${idx.map(i => `<td data-gir="${ci}-${i}">${girMark(H[i], +P[i].par)}</td>`).join('')}<td class="tot" data-tot="gir">${T.gir}</td></tr>` : ''}
     </tbody>
   </table></div>`;
 }
@@ -1538,25 +1575,40 @@ function parTd(card, ci, i, editable) {
   const q = parQ(card, i), act = card.snap.parUnknown && editable && canPar();
   return `<td class="${q ? 'pq' : ''} ${act ? 'tap' : ''}" ${act ? `data-act="par" data-ci="${ci}" data-hi="${i}"` : ''}>${esc(card.snap.holes[i].par)}</td>`;
 }
+let scMode = (() => { try { return localStorage.getItem('gm_scmode') === 'full' ? 'full' : 'simple'; } catch (e) { return 'simple'; } })();
+function setScMode(m) {
+  scMode = m; try { localStorage.setItem('gm_scmode', m); } catch (e) {}
+  drawModeSeg();
+  const r = ctxRound(); if (r) r.cards.forEach((_, i) => rerenderCard(i));
+  if (sheet) { drawSheet(); markCur(); }
+}
+function drawModeSeg() {
+  let el = document.getElementById('modeseg');
+  if (!el) { el = document.createElement('div'); el.id = 'modeseg'; el.className = 'modeseg'; document.querySelector('.mainbar .wrap').appendChild(el); }
+  const show = view.name === 'round' || view.name === 'evScore';
+  el.style.display = show ? '' : 'none';
+  el.innerHTML = show ? ['simple', 'full'].map(m => `<button class="${scMode === m ? 'on' : ''}" onclick="setScMode('${m}')">${tt('md_' + m)}</button>`).join('') : '';
+}
 function cardHTMLMobile(card, ci, editable = true) {
-  const P = card.snap.holes, H = card.holes, t = cardTotals(card), T = totCells(t);
+  const P = card.snap.holes, H = card.holes, t = cardTotals(card), full = scMode === 'full';
+  const idx = [...Array(9).keys()];
   const cur = i => sheet && sheet.ci === ci && sheet.hi === i;
+  const cell = (i, inner, cls = '') => `<td class="hcl ${cls} ${editable ? 'tap' : ''} ${cur(i) ? 'cur' : ''}" ${editable ? `data-act="sheet" data-ci="${ci}" data-hi="${i}"` : ''}>${inner}</td>`;
+  const fwS = (h, p) => +p <= 3 ? '<span class="na">-</span>' : h.fw === 'O' ? '<span class="fo">○</span>' : h.fw === 'X' ? '<span class="fx">✕</span>' : '';
+  const tot = t.scored ? `<b class="num">${t.strokes}</b><span class="num rel">${t.rel === 0 ? 'E' : fmtRel(t.rel)}</span>` : '';
   return `
-  <div class="sc-title"><b>${esc(card.snap.club)} ${esc(card.snap.nine)}</b><span class="spacer"></span>
-    <span style="font-size:13px;color:var(--muted);font-weight:600">${ci === 0 ? tt('front') : tt('back')}</span></div>
-  <div class="hint" style="margin:-2px 2px 6px">PAR ${t.par} · CR ${fmtCR(cardRating(card))} · ${t.dist.toLocaleString()}${unitOf(card.snap)}${editable ? ' · ' + tt('tapHole') : ''}</div>
-  <div class="sc-wrap"><table class="sc msc">
-    <colgroup><col class="m-h"><col class="m-p"><col class="m-s"><col class="m-t"><col class="m-s"><col class="m-t"></colgroup>
-    <thead><tr><th>${tt('hole')}</th><th>${tt('par')}</th><th>${tt('score')}</th><th>FW</th><th>${tt('puttsShort')}</th><th>GIR</th></tr></thead>
+  <div class="hs-title"><b>${esc(card.snap.club)} ${esc(card.snap.nine)}</b><span class="hs-meta">${ci === 0 ? tt('front') : tt('back')} · PAR ${t.par}</span><span class="spacer"></span><span class="hs-tot" data-tot="hs">${tot}</span></div>
+  <div class="hs-wrap"><table class="hsc ${full ? 'full' : 'simple'}">
+    <thead><tr><th class="lab">${tt('hole')}</th>${idx.map(i => `<th class="${cur(i) ? 'cur' : ''}">${ci * 9 + i + 1}</th>`).join('')}</tr></thead>
     <tbody>
-      ${P.map((p, i) => `<tr class="hrow ${editable ? 'tap' : ''} ${cur(i) ? 'cur' : ''}" ${editable ? `data-act="sheet" data-ci="${ci}" data-hi="${i}"` : ''}>
-        <td class="mh"><b>${i + 1}</b><small>${esc(p.dist)}</small></td><td class="mp ${parQ(card, i) ? 'pq' : ''}">${esc(p.par)}</td>
-        <td class="inp score ${scMark(H[i].score)}"><span class="sv num">${H[i].score == null ? '' : (fmtRel(H[i].score) || '0')}</span></td>
-        ${p.par <= 3 ? '<td class="hatch"></td>' : `<td class="ro"><span class="${esc(H[i].fw)}">${esc(H[i].fw)}</span></td>`}
-        <td class="pv num">${H[i].putts ?? ''}</td><td class="girc" data-gir="${ci}-${i}">${girMark(H[i], +p.par)}</td></tr>`).join('')}
-      <tr class="mtot"><td>${tt('total')}</td><td>${t.par}</td><td data-tot="score" style="font-size:20px">${T.score}</td><td data-tot="fw" style="font-size:12px">${T.fw}</td><td data-tot="putts" style="font-size:18px">${T.putts}</td><td data-tot="gir" style="font-size:12px">${T.gir}</td></tr>
+      <tr class="par"><td class="lab">${tt('par')}</td>${idx.map(i => `<td class="${parQ(card, i) ? 'pq' : ''}">${esc(P[i].par)}</td>`).join('')}</tr>
+      <tr class="srow"><td class="lab">${tt('score')}</td>${idx.map(i => cell(i, `<span class="sv num">${H[i].score == null ? '' : (fmtRel(H[i].score) || '0')}</span>`, 'scc ' + scMark(H[i].score))).join('')}</tr>
+      ${full ? `<tr class="putt"><td class="lab">${tt('puttsShort')}</td>${idx.map(i => cell(i, `<span class="num">${H[i].putts ?? ''}</span>`)).join('')}</tr>
+      <tr class="fw"><td class="lab">FW</td>${idx.map(i => cell(i, fwS(H[i], P[i].par))).join('')}</tr>
+      <tr class="gir"><td class="lab">GIR</td>${idx.map(i => cell(i, girMark(H[i], +P[i].par))).join('')}</tr>` : ''}
     </tbody>
-  </table></div>`;
+  </table></div>
+  ${full ? `<div class="hs-sub">${tt('puttsShort')} <b class="num">${t.puttN ? t.putts : '-'}</b> · FW <b class="num">${t.fwN ? t.fw + '/' + t.fwN : '-'}</b> · GIR <b class="num">${t.girN ? t.gir + '/' + t.girN : '-'}</b></div>` : ''}`;
 }
 
 /* ---- 홀 입력창 (휴대폰) ---- */
@@ -1571,10 +1623,10 @@ function closeSheet() {
   sheet = null; document.getElementById('sheet')?.remove(); document.body.classList.remove('sheet-open'); markCur();
 }
 function markCur() {
-  document.querySelectorAll('tr.hrow.cur').forEach(el => el.classList.remove('cur'));
+  document.querySelectorAll('.hsc .cur').forEach(el => el.classList.remove('cur'));
   if (!sheet) return;
-  const el = document.querySelector(`tr.hrow[data-ci="${sheet.ci}"][data-hi="${sheet.hi}"]`);
-  if (el) el.classList.add('cur');
+  document.querySelectorAll(`.hsc [data-ci="${sheet.ci}"][data-hi="${sheet.hi}"]`).forEach(el => el.classList.add('cur'));
+  const th = document.querySelectorAll(`#card-${sheet.ci} .hsc thead th`)[sheet.hi + 1]; if (th) th.classList.add('cur');
 }
 function drawSheet() {
   const r = ctxRound(); if (!r || !sheet) return closeSheet();
@@ -1595,12 +1647,12 @@ function drawSheet() {
       <div class="sh-par">${[3, 4, 5, 6].map(v => `<button class="${p === v && !parQ(card, sheet.hi) ? 'on' : ''}" onclick="setPar(${sheet.ci},${sheet.hi},${v})"><b class="num">${v}</b></button>`).join('')}</div>` : ''}
     <div class="sh-l">${tt('score')}</div>
     <div class="sh-sc" style="grid-template-columns:repeat(${rels.length},minmax(0,1fr))">${rels.map(v => `<button class="${h.score === v ? 'on' : ''} ${scMark(v)}" onclick="sheetSet('score',${v})" title="${esc(nm(v))}"><b class="num">${v === 0 ? '0' : fmtRel(v)}</b></button>`).join('')}</div>
-    <div class="sh-row">
+    ${scMode === 'full' ? `<div class="sh-row">
       <div class="sh-col"><div class="sh-l">${tt('putts')}</div>
         <div class="sh-pt">${[0, 1, 2, 3, 4].map(v => `<button class="${h.putts === v ? 'on' : ''}" onclick="sheetSet('putts',${v})"><b class="num">${v}</b></button>`).join('')}</div></div>
       ${p > 3 ? `<div class="sh-col fw"><div class="sh-l">${tt('fwHit')}</div>
         <div class="sh-fw"><button class="${h.fw === 'O' ? 'on' : ''}" onclick="sheetSet('fw','O')">O</button><button class="${h.fw === 'X' ? 'on x' : ''}" onclick="sheetSet('fw','X')">X</button></div></div>` : ''}
-    </div>
+    </div>` : ''}
     <div class="sh-f">
       <button class="btn ghost" ${isFirst ? 'disabled' : ''} onclick="sheetMove(-1)">← ${tt('prevHole')}</button>
       <button class="btn ghost sm sh-clear" onclick="sheetClear()">${tt('clearHole')}</button>
@@ -1655,7 +1707,7 @@ const ctxRound = () => ctx && ctx.getRound();
 function updateTotals(ci) {
   const r = ctxRound(); if (!r) return;
   const card = r.cards[ci], T = totCells(cardTotals(card));
-  document.querySelectorAll(`#card-${ci} [data-tot]`).forEach(el => el.innerHTML = T[el.dataset.tot]);
+  document.querySelectorAll(`#card-${ci} [data-tot]`).forEach(el => { if (T[el.dataset.tot] !== undefined) el.innerHTML = T[el.dataset.tot]; });
   card.holes.forEach((h, i) => { const el = document.querySelector(`[data-gir="${ci}-${i}"]`); if (el) el.innerHTML = girMark(h, +card.snap.holes[i].par); });
 }
 function parseNum(f, v) {
