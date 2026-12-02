@@ -827,13 +827,12 @@ body[data-theme=account] .tabbar button.on{color:#111}
 .hsc td.cur{background:#FFF4E8 !important}
 .hs-sub{font-size:12.5px;color:var(--muted);margin:6px 4px 0;text-align:right}
 .hs-sub b{color:var(--ink,#222);font-size:14px}
-/* iOS 26 사파리: 고정 하단바가 뜨는 문제 → 화면 자체는 안 움직이고 가운데만 스크롤 */
+/* iOS 26 사파리: 짧은 화면에서 하단바 아래 빈칸이 회색으로 보이는 문제 → 바깥 배경을 하단바와 같은 흰색으로 */
 @media (max-width:620px){
-  html{height:100%;overflow:hidden;background:#fff}
-  body{height:100%;overflow:hidden;display:flex;flex-direction:column}
-  header.top{flex:0 0 auto;position:relative}
-  main#app{flex:1 1 auto;min-height:0;width:100%;box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-bottom:28px !important}
-  .tabbar{position:relative !important;flex:0 0 auto;left:auto;right:auto;bottom:auto}
+  html{background:#fff}
+  body{background:#fff;min-height:100svh;display:flex;flex-direction:column}
+  header.top{flex:0 0 auto}
+  main#app{flex:1 0 auto;width:100%;box-sizing:border-box;background:var(--bg)}
 }
 </style>
 </head>
