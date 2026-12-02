@@ -662,6 +662,24 @@ table.rank td.stk.s2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .filters label{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;font-size:13px;font-weight:700;color:var(--ink2)}
 .filters label select{width:auto;min-width:160px;flex:0 1 240px}
 .evmeta>span{flex-wrap:wrap}
+/* ===== v0.1.0 공식 골프장 ===== */
+.pkseg{margin-bottom:2px}
+.pk-list{max-height:320px;overflow-y:auto;padding:2px 14px;margin-top:8px}
+.pk-list .item{min-height:50px}
+.pk-sel{margin-top:10px;padding:14px;background:var(--lt2)}
+.pk-sel .grow{font-size:16px}
+.teeseg button{display:flex;flex-direction:column;line-height:1.1;height:46px}
+.teeseg button small{font-size:10.5px;font-weight:600;opacity:.75}
+.teeseg button.tee-W.on{background:#fff;color:#14201B;box-shadow:0 0 0 2px #14201B inset}
+.teeseg button.tee-R.on{background:#D9483B;color:#fff}
+.teeseg button:disabled{opacity:.35}
+.pk-cr{margin-top:10px;font-size:14px;color:var(--ink2)}
+.pk-cr b{color:var(--dk);font-size:16px}
+.sc td.pq,.msc td.mp.pq{color:#B0B8B4;font-style:italic}
+.sc tr.par td.tap{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.sh-par{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sh-par button{height:44px;border:1px dashed var(--line2);background:#fff;border-radius:10px;font-size:17px;font-weight:800;color:var(--ink)}
+.sh-par button.on{background:var(--dk);color:#fff;border-style:solid}
 </style>
 </head>
 <body spellcheck="false">
@@ -953,6 +971,20 @@ Object.assign(I18N.en, {   // v0.0.2
   courseSearch:'Search courses', courseSearchPh:'Search by name', noCoursesYet:'No courses to pick yet. Add one in Rounds › Courses.',
   emptyGroupsT:'No groups yet', emptyEvT:'No tee times yet'
 });
+Object.assign(I18N.ko, {   // v0.1.0
+  pkOfficial:'공식 골프장', pkMine:'내 골프장', noMineYet:'직접 추가한 골프장이 없어요. 기록 › 골프장에서 추가할 수 있어요.', swapNines:'전반/후반 바꾸기', slope:'슬로프',
+  parUnknownHint:'이 코스는 아직 홀별 파 정보가 없어요. 처음 치시는 분이 홀마다 파를 눌러 주면 모두에게 저장돼요.', pkChange:'다른 골프장 고르기',
+  pkSearchHint:'골프장 이름으로 검색하세요. (대한골프협회 코스레이팅 {0}개 조합)', pkNone:'찾는 골프장이 없어요. 내 골프장으로 직접 추가할 수 있어요.',
+  courseSearchPh:'골프장 이름 (예: 가평베네스트)', parSetHint:'홀별 파 정보가 없는 코스예요. 맞는 파를 눌러 주세요.',
+  parSaved:'{0} 홀별 파를 저장했어요. 다음부터 모두에게 그대로 나와요.', grpOfficial:'공식 골프장 (대한골프협회)'
+});
+Object.assign(I18N.en, {   // v0.1.0
+  pkOfficial:'Official courses', pkMine:'My courses', noMineYet:'No custom courses yet. Add one in Rounds › Courses.', swapNines:'Swap nines', slope:'Slope',
+  parUnknownHint:'Hole pars for this course are not in the database yet. The first player to enter them saves them for everyone.', pkChange:'Pick another course',
+  pkSearchHint:'Search by course name ({0} KGA-rated combinations).', pkNone:'No match. You can add it under My courses.',
+  courseSearchPh:'Course name', parSetHint:'Hole pars are unknown here. Tap the right par.',
+  parSaved:'Saved the hole pars for {0} for everyone.', grpOfficial:'Official (KGA)'
+});
 let lang = (() => { try { return localStorage.getItem('yb.lang'); } catch (e) { return null; } })()
   || ((navigator.language || '').toLowerCase().startsWith('en') ? 'en' : 'ko');
 const tt = (k, ...a) => { let s = I18N[lang][k] ?? I18N.ko[k] ?? k; a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); }); return s; };
@@ -1053,11 +1085,12 @@ const per18 = (a, n) => n ? (a / n * 18).toFixed(1) : '-';
 let synced = {};
 function summarize(r) {
   const a = roundAgg(r);
-  return { round_id: r.id, played_on: r.date, course: roundName(r).slice(0, 80), course_ids: r.cards.map(c => c.courseId),
+  return { round_id: r.id, played_on: r.date, course: roundName(r).slice(0, 80), course_ids: r.cards.map(c => c.courseId), tee: r.cards[0]?.snap?.tee || null,
            par: a.par, rating: a.rating, strokes: a.strokes, putts: a.putts, putt_n: a.putt_n, gir: a.gir, gir_n: a.gir_n, fw: a.fw, fw_n: a.fw_n };
 }
-const isFull = r => r.date && r.cards.length === 2 && r.cards.every(cardDone);
-const sumKey = s => JSON.stringify([s.played_on, s.course, s.course_ids, s.par, +s.rating, s.strokes, s.putts, s.putt_n, s.gir, s.gir_n, s.fw, s.fw_n]);
+const parsOk = c => !c.snap.parUnknown || ((c.snap.parSet || []).length === 9 && c.snap.parSet.every(Boolean));
+const isFull = r => r.date && r.cards.length === 2 && r.cards.every(cardDone) && r.cards.every(parsOk);
+const sumKey = s => JSON.stringify([s.played_on, s.course, s.course_ids, s.tee || null, s.par, +s.rating, s.strokes, s.putts, s.putt_n, s.gir, s.gir_n, s.fw, s.fw_n]);
 async function syncSummaries() {
   const cur = {}; db.rounds.filter(isFull).forEach(r => cur[r.id] = summarize(r));
   const up = Object.values(cur).filter(s => !synced[s.round_id] || sumKey(synced[s.round_id]) !== sumKey(s));
@@ -1073,11 +1106,20 @@ const ERR_KEYS = ['handle_cooldown', 'no_access', 'group_full', 'event_full', 'o
 function errMsg(e) { const m = String(e?.message || e || ''); const k = ERR_KEYS.find(x => m.includes(x)); return k ? tt('err_' + k) : tt('offline'); }
 function fail(e) { console.error(e); const m = errMsg(e); alert(m === tt('offline') ? m + '\n\n[' + (e?.code || '') + '] ' + (e?.message || e) : m); }
 
+let NINES = {}, COMBOS = [];
+const DEF_HOLES = () => Array.from({ length: 9 }, () => ({ dist: '', par: 4 }));
+const nineAsCourse = n => ({ id: n.id, club: n.club, nine: n.name, unit: n.unit || 'yd', rating: n.tees?.W?.cr ?? null,
+  holes: n.holes || DEF_HOLES(), parUnknown: !n.holes, region: n.region, official: true });
 async function loadOfficial() {
   try {
-    OFFICIAL_COURSES = (await q(sb.from('official_courses').select('*').order('sort').order('club')))
-      .map(c => ({ id: c.id, club: c.club, nine: c.nine, unit: c.unit || 'm', rating: c.rating, holes: c.holes }));
+    const [ns, cs] = await Promise.all([q(sb.from('golf_nines').select('*').range(0, 2999)), q(sb.from('golf_combos').select('*').range(0, 2999))]);
+    NINES = {}; ns.forEach(n => NINES[n.id] = n);
+    // v0.1.1: 파가 확인된(verified) 9홀 코스로만 된 조합만 고를 수 있게. verified 컬럼이 아직 없으면 전부 보여줌
+    const hasV = ns.some(n => 'verified' in n), okN = id => NINES[id] && (!hasV || NINES[id].verified);
+    COMBOS = cs.filter(c => okN(c.front) && okN(c.back)).sort((a, b) => a.club.localeCompare(b.club, 'ko') || a.sort - b.sort || a.id.localeCompare(b.id));
+    OFFICIAL_COURSES = ns.map(nineAsCourse).sort((a, b) => courseLabel(a).localeCompare(courseLabel(b), 'ko'));
     OFFICIAL_IDS = new Set(OFFICIAL_COURSES.map(c => c.id));
+    if (OFFICIAL_COURSES.length) courseTab = 'official';
     if (OFFICIAL_COURSES.length) courseTab = 'official';
   } catch (e) { console.error(e); }
 }
@@ -1123,7 +1165,7 @@ const fmtCR = v => (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, '');
 const courseLabel = c => `${c.club} ${c.nine}`;
 const parOf = c => c.holes.reduce((a, h) => a + (+h.par || 0), 0);
 const ratingOf = c => c && c.rating != null && c.rating !== '' && Number.isFinite(+c.rating) ? +c.rating : null;
-const cardRating = card => ratingOf(findCourse(card.courseId)) ?? ratingOf(card.snap) ?? parOf(card.snap);
+const cardRating = card => card.snap.tee ? (ratingOf(card.snap) ?? parOf(card.snap)) : (ratingOf(findCourse(card.courseId)) ?? ratingOf(card.snap) ?? parOf(card.snap));
 const roundRating = r => Math.round(r.cards.reduce((a, c) => a + cardRating(c), 0) * 10) / 10;
 const unitOf = c => c?.unit || 'm';
 const emptyHole = () => ({ score: null, fw: '', putts: null });
@@ -1262,7 +1304,7 @@ function cardHTML(card, ci, editable = true) {
     <thead><tr><th class="lab">${tt('hole')}</th>${idx.map(i => `<th>${i + 1}</th>`).join('')}<th style="font-size:13px">${tt('total')}</th></tr></thead>
     <tbody>
       <tr class="info"><td class="lab">${tt('distU', unitOf(card.snap))}</td>${idx.map(i => td(esc(P[i].dist))).join('')}<td class="tot">${t.dist.toLocaleString()}</td></tr>
-      <tr class="info par"><td class="lab">${tt('par')}</td>${idx.map(i => td(esc(P[i].par))).join('')}<td class="tot">${t.par}</td></tr>
+      <tr class="info par"><td class="lab">${tt('par')}</td>${idx.map(i => parTd(card, ci, i, editable)).join('')}<td class="tot">${t.par}</td></tr>
       <tr class="big"><td class="lab">${tt('score')}</td>${idx.map(i => numIn('score', i)).join('')}
         <td class="tot" style="font-size:22px" data-tot="score">${T.score}</td></tr>
       <tr class="sec tg"><td class="lab">${tt('fwHit')}</td>${idx.map(i => tog('fw', i, P[i].par <= 3)).join('')}<td class="tot" data-tot="fw">${T.fw}</td></tr>
@@ -1271,6 +1313,12 @@ function cardHTML(card, ci, editable = true) {
       <tr class="girrow"><td class="lab">${tt('girAuto')}</td>${idx.map(i => `<td data-gir="${ci}-${i}">${girMark(H[i], +P[i].par)}</td>`).join('')}<td class="tot" data-tot="gir">${T.gir}</td></tr>
     </tbody>
   </table></div>`;
+}
+const parQ = (card, i) => card.snap.parUnknown && !(card.snap.parSet || [])[i];
+const canPar = () => !!(ctx && ctx.editable && ctx.parEditable);
+function parTd(card, ci, i, editable) {
+  const q = parQ(card, i), act = card.snap.parUnknown && editable && canPar();
+  return `<td class="${q ? 'pq' : ''} ${act ? 'tap' : ''}" ${act ? `data-act="par" data-ci="${ci}" data-hi="${i}"` : ''}>${esc(card.snap.holes[i].par)}</td>`;
 }
 function cardHTMLMobile(card, ci, editable = true) {
   const P = card.snap.holes, H = card.holes, t = cardTotals(card), T = totCells(t);
@@ -1284,7 +1332,7 @@ function cardHTMLMobile(card, ci, editable = true) {
     <thead><tr><th>${tt('hole')}</th><th>${tt('par')}</th><th>${tt('score')}</th><th>FW</th><th>${tt('puttsShort')}</th><th>GIR</th></tr></thead>
     <tbody>
       ${P.map((p, i) => `<tr class="hrow ${editable ? 'tap' : ''} ${cur(i) ? 'cur' : ''}" ${editable ? `data-act="sheet" data-ci="${ci}" data-hi="${i}"` : ''}>
-        <td class="mh"><b>${i + 1}</b><small>${esc(p.dist)}</small></td><td class="mp">${esc(p.par)}</td>
+        <td class="mh"><b>${i + 1}</b><small>${esc(p.dist)}</small></td><td class="mp ${parQ(card, i) ? 'pq' : ''}">${esc(p.par)}</td>
         <td class="inp score ${scMark(H[i].score)}"><span class="sv num">${H[i].score == null ? '' : (fmtRel(H[i].score) || '0')}</span></td>
         ${p.par <= 3 ? '<td class="hatch"></td>' : `<td class="ro"><span class="${esc(H[i].fw)}">${esc(H[i].fw)}</span></td>`}
         <td class="pv num">${H[i].putts ?? ''}</td><td class="girc" data-gir="${ci}-${i}">${girMark(H[i], +p.par)}</td></tr>`).join('')}
@@ -1323,8 +1371,10 @@ function drawSheet() {
   const who = ctx.who ? `<span class="sh-who">${esc(ctx.who())}</span>` : '';
   el.innerHTML = `<div class="sh-bg" onclick="closeSheet()"></div>
   <div class="sh ${first ? 'enter' : ''}" role="dialog">
-    <div class="sh-h"><div><b class="num">${holeNo}</b><span>${tt('holeN')}</span> · PAR <b class="num">${p}</b> · <span class="num">${esc(dist)}</span>${unitOf(card.snap)}${who}</div>
+    <div class="sh-h"><div><b class="num">${holeNo}</b><span>${tt('holeN')}</span> · PAR <b class="num">${parQ(card, sheet.hi) ? p + '?' : p}</b>${dist !== '' && dist != null ? ` · <span class="num">${esc(dist)}</span>${unitOf(card.snap)}` : ''}${who}</div>
       <button class="sh-x" onclick="closeSheet()" aria-label="close">✕</button></div>
+    ${card.snap.parUnknown && canPar() ? `<div class="sh-l">${tt('par')} <span class="hint" style="margin:0;font-weight:500">${tt('parSetHint')}</span></div>
+      <div class="sh-par">${[3, 4, 5, 6].map(v => `<button class="${p === v && !parQ(card, sheet.hi) ? 'on' : ''}" onclick="setPar(${sheet.ci},${sheet.hi},${v})"><b class="num">${v}</b></button>`).join('')}</div>` : ''}
     <div class="sh-l">${tt('score')}</div>
     <div class="sh-sc" style="grid-template-columns:repeat(${rels.length},minmax(0,1fr))">${rels.map(v => `<button class="${h.score === v ? 'on' : ''} ${scMark(v)}" onclick="sheetSet('score',${v})" title="${esc(nm(v))}"><b class="num">${v === 0 ? '0' : fmtRel(v)}</b></button>`).join('')}</div>
     <div class="sh-row">
@@ -1339,6 +1389,27 @@ function drawSheet() {
       ${isLast ? `<button class="btn" onclick="closeSheet()">${tt('done')}</button>` : `<button class="btn" onclick="sheetMove(1)">${tt('nextHole')} →</button>`}
     </div>
   </div>`;
+}
+function setPar(ci, hi, v) {
+  const r = ctxRound(); if (!r || !canPar()) return;
+  const card = r.cards[ci]; if (!card.snap.parUnknown) return;
+  if (ctx.undo) pushUndo();
+  card.snap.holes[hi].par = v;
+  card.snap.parSet = card.snap.parSet || Array(9).fill(false); card.snap.parSet[hi] = true;
+  rerenderCard(ci); ctx.changed(ci); ctx.parChanged?.(ci);
+  if (sheet) { drawSheet(); markCur(); }
+  contributePars(card);
+}
+async function contributePars(card) {
+  if (!CLOUD || !me || !OFFICIAL_IDS.has(card.courseId) || !(card.snap.parSet || []).every(Boolean) || card.snap.parSet.length < 9) return;
+  const holes = card.snap.holes.map(h => ({ par: +h.par, dist: h.dist === '' || h.dist == null ? null : +h.dist }));
+  try {
+    const res = await q(sb.rpc('suggest_nine_holes', { p_nine: card.courseId, p_holes: holes }));
+    if (res === 'saved') {
+      const n = NINES[card.courseId]; if (n) { n.holes = holes; const c = OFFICIAL_COURSES.find(x => x.id === n.id); if (c) { c.holes = holes; c.parUnknown = false; } }
+      toast(tt('parSaved', card.snap.nine));
+    }
+  } catch (e) { console.error(e); }
 }
 function sheetHole() { const r = ctxRound(); return r && sheet ? r.cards[sheet.ci].holes[sheet.hi] : null; }
 function sheetApply(fn) {
@@ -1388,6 +1459,8 @@ document.getElementById('app').addEventListener('focusin', e => {
 function bindCard() {
   const app = document.getElementById('app');
   app.onclick = e => {
+    const pc = e.target.closest('[data-act="par"]');
+    if (pc && ctx?.editable) { const ci = +pc.dataset.ci, hi = +pc.dataset.hi, cur = +ctxRound().cards[ci].snap.holes[hi].par; setPar(ci, hi, cur >= 5 ? 3 : cur + 1); return; }
     const row = e.target.closest('[data-act="sheet"]');
     if (row && ctx?.editable) { openSheet(+row.dataset.ci, +row.dataset.hi); return; }
     const el = e.target.closest('[data-act="tog"]'); if (!el || !ctx?.editable) return;
@@ -1448,12 +1521,13 @@ function vNewRound() {
   return `<h2>${tt('newRoundH')}${info('nineHint')}</h2>
   <div class="card">
     <label class="f">${tt('date')}</label><input type="date" id="nr-date" value="${today()}">
-    ${coursePickHTML()}
+    <div id="pk-wrap">${coursePickHTML()}</div>
     <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" onclick="go('home')">${tt('cancel')}</button>
       <button class="btn" onclick="createRound()">${tt('start')}</button></div>
   </div>`;
 }
 function syncBack() {
+  if (!document.getElementById('nr-c2')) return;
   const c1 = findCourse(document.getElementById('nr-c1')?.value); if (!c1) return;
   const sel2 = document.getElementById('nr-c2'), ok = id => [...sel2.options].some(o => o.value === id);
   const other = allCourses().find(c => c.club === c1.club && c.id !== c1.id && ok(c.id));
@@ -1465,9 +1539,8 @@ function makeCard(courseId) {
            holes: c.holes.map(emptyHole) };
 }
 function createRound() {
-  const c1 = document.getElementById('nr-c1').value, c2 = document.getElementById('nr-c2').value;
-  if (!c1 || !c2) return alert(tt('needCourse'));
-  const r = { id: uid(), date: document.getElementById('nr-date').value, cards: [makeCard(c1), makeCard(c2)] };
+  const pc = pickedCards(); if (!pc) return alert(tt('needCourse'));
+  const r = { id: uid(), date: document.getElementById('nr-date').value, cards: pc.map(x => ({ courseId: x.courseId, snap: x.snap, holes: x.snap.holes.map(emptyHole) })) };
   db.rounds.push(r); save(); go('round', r.id);
 }
 const curRound = () => db.rounds.find(r => r.id === view.arg);
@@ -1475,7 +1548,7 @@ function vRound(id) {
   const r = curRound();
   if (undoRound !== id) { undoStack = []; undoRound = id; pendingSnap = null; }
   if (!r) return `<div class="empty">${tt('roundNotFound')}</div>`;
-  ctx = { getRound: curRound, editable: true, undo: true, changed: () => { save(); updateSummary(); } };
+  ctx = { getRound: curRound, editable: true, undo: true, parEditable: true, changed: () => { save(); updateSummary(); } };
   return `
   <div class="row">
     <button class="btn ghost sm" onclick="go('home')">${tt('toList')}</button>
@@ -2148,34 +2221,81 @@ async function renameGroup() {
   try { await q(sb.from('groups').update({ name: n.trim().slice(0, 40) }).eq('id', gState.id)); gState.group = undefined; groupsCache = null; render(); } catch (e) { fail(e); }
 }
 
-/* ---- 골프장 고르기 (검색 + 가나다순) ---- */
-let courseQ = '';
-function courseOptions(filter = '') {
+/* ---- 골프장 고르기: 공식(협회 18홀 조합 + White/Red) / 내 골프장 ---- */
+let pick = { mode: 'official', combo: null, tee: 'W', swap: false, q: '' };
+function courseOptions(filter = '', withOfficial = true) {
   const f = filter.trim().toLowerCase();
   const byName = (a, b) => courseLabel(a).localeCompare(courseLabel(b), 'ko');
-  const pick = list => list.filter(c => !f || courseLabel(c).toLowerCase().includes(f)).sort(byName);
+  const sel = list => list.filter(c => !f || courseLabel(c).toLowerCase().includes(f)).sort(byName);
   const og = (label, list) => list.length ? `<optgroup label="${esc(label)}">${list.map(c => `<option value="${esc(c.id)}">${esc(courseLabel(c))}</option>`).join('')}</optgroup>` : '';
-  return og(tt('grpOfficial'), pick(OFFICIAL_COURSES)) + og(tt('grpMine'), pick(db.courses));
+  return (withOfficial ? og(tt('grpOfficial'), sel(OFFICIAL_COURSES)) : '') + og(tt('grpMine'), sel(db.courses));
+}
+const comboName = (c, swap) => { const f = NINES[swap ? c.back : c.front], b = NINES[swap ? c.front : c.back]; return `${c.club} - ${f?.name || '?'}/${b?.name || '?'}`; };
+const normQ = s => String(s).toLowerCase().replace(/\s+/g, '');
+function comboMatches(qs) {
+  const k = normQ(qs); if (!k) return [];
+  return COMBOS.filter(c => normQ(comboName(c) + c.region).includes(k)).slice(0, 40);
 }
 function coursePickHTML() {
-  courseQ = '';
-  const none = !OFFICIAL_COURSES.length && !db.courses.length;
-  return `<label class="f">${tt('courseSearch')}</label><input type="search" id="c-q" placeholder="${esc(tt('courseSearchPh'))}" oninput="filterCourses2(this.value)" autocomplete="off">
-    <label class="f">${tt('front9')}</label><select id="nr-c1" onchange="syncBack()">${courseOptions()}</select>
-    <label class="f">${tt('back9')}</label><select id="nr-c2">${courseOptions()}</select>
-    ${none ? `<p class="hint">${tt('noCoursesYet')}</p>` : ''}`;
+  if (!COMBOS.length) pick.mode = 'mine';
+  const tabs = COMBOS.length ? `<div class="seg full pkseg" style="margin-top:14px">${[['official', tt('pkOfficial')], ['mine', tt('pkMine')]].map(([v, l]) => `<button type="button" class="${pick.mode === v ? 'on' : ''}" onclick="setPickMode('${v}')">${l}</button>`).join('')}</div>` : '';
+  if (pick.mode === 'mine') {
+    setTimeout(syncBack, 0);
+    return tabs + (db.courses.length ? `<label class="f">${tt('front9')}</label><select id="nr-c1" onchange="syncBack()">${courseOptions('', false)}</select>
+      <label class="f">${tt('back9')}</label><select id="nr-c2">${courseOptions('', false)}</select>` : `<p class="hint">${tt('noMineYet')}</p>`);
+  }
+  return tabs + `<label class="f">${tt('courseSearch')}</label>
+    <input type="search" id="c-q" value="${esc(pick.q)}" placeholder="${esc(tt('courseSearchPh'))}" oninput="pickSearch(this.value)" autocomplete="off">
+    <div id="pk-res">${pickResHTML()}</div>`;
 }
-function filterCourses2(v) {
-  courseQ = v;
-  ['nr-c1', 'nr-c2'].forEach(id => { const el = document.getElementById(id); const cur = el.value; el.innerHTML = courseOptions(v); if ([...el.options].some(o => o.value === cur)) el.value = cur; });
-  syncBack();
+function pickResHTML() {
+  const c = pick.combo && COMBOS.find(x => x.id === pick.combo);
+  if (c && !pick.q) {
+    const t = c.tees[pick.tee] || c.tees.W || c.tees.R; if (!c.tees[pick.tee]) pick.tee = c.tees.W ? 'W' : 'R';
+    const f = NINES[pick.swap ? c.back : c.front], b = NINES[pick.swap ? c.front : c.back];
+    const holesOk = f?.holes && b?.holes;
+    return `<div class="card pk-sel">
+      <div class="row"><b class="grow">${esc(comboName(c, pick.swap))}</b><button type="button" class="btn ghost sm" onclick="pickSwap()" title="${esc(tt('swapNines'))}">⇄ ${tt('swapNines')}</button></div>
+      <div class="hint" style="margin:2px 0 10px">${esc(c.region)} · ${tt('front9')} ${esc(f?.name || '')} · ${tt('back9')} ${esc(b?.name || '')}</div>
+      <div class="seg full teeseg">${['W', 'R'].map(k => `<button type="button" class="${pick.tee === k ? 'on' : ''} tee-${k}" ${c.tees[k] ? '' : 'disabled'} onclick="pickTee('${k}')">${k === 'W' ? 'White' : 'Red'}${c.tees[k] && !/^(white|red)$/i.test(c.tees[k].n) ? `<small>${esc(c.tees[k].n)}</small>` : ''}</button>`).join('')}</div>
+      <div class="pk-cr">CR <b class="num">${t.cr ?? '-'}</b> · ${tt('slope')} <b class="num">${t.sl ?? '-'}</b>${t.yd ? ` · <span class="num">${t.yd.toLocaleString()}</span>yd` : ''}</div>
+      ${holesOk ? '' : `<p class="hint" style="margin:8px 0 0">${tt('parUnknownHint')}</p>`}
+      <button type="button" class="btn ghost sm" style="margin-top:10px" onclick="pickClear()">${tt('pkChange')}</button>
+    </div>`;
+  }
+  if (!pick.q) return `<p class="hint">${tt('pkSearchHint', COMBOS.length)}</p>`;
+  const list = comboMatches(pick.q);
+  if (!list.length) return `<p class="hint">${tt('pkNone')}</p>`;
+  return `<div class="card list pk-list">${list.map(c => `<div class="item tap" onclick="pickCombo('${esc(c.id)}')"><span class="grow"><b>${esc(c.club)}</b> <span class="hint" style="margin:0">${esc(NINES[c.front].name)}/${esc(NINES[c.back].name)}</span></span><span class="hint" style="margin:0">${esc(c.region)}</span><span class="chev">›</span></div>`).join('')}</div>`;
+}
+function setPickMode(m) { pick.mode = m; const el = document.getElementById('pk-wrap'); if (el) el.innerHTML = coursePickHTML(); }
+function pickSearch(v) { pick.q = v; document.getElementById('pk-res').innerHTML = pickResHTML(); }
+function pickCombo(id) { pick.combo = id; pick.q = ''; pick.swap = false; const c = COMBOS.find(x => x.id === id); pick.tee = pick.tee === 'R' && c.tees.R ? 'R' : (c.tees.W ? 'W' : 'R'); const i = document.getElementById('c-q'); if (i) i.value = ''; document.getElementById('pk-res').innerHTML = pickResHTML(); }
+function pickTee(k) { pick.tee = k; document.getElementById('pk-res').innerHTML = pickResHTML(); }
+function pickSwap() { pick.swap = !pick.swap; document.getElementById('pk-res').innerHTML = pickResHTML(); }
+function pickClear() { pick.combo = null; document.getElementById('pk-res').innerHTML = pickResHTML(); document.getElementById('c-q')?.focus(); }
+// 고른 골프장 → 카드 2장의 { courseId, tee, snap }
+function pickedCards() {
+  if (pick.mode === 'mine') {
+    const ids = [document.getElementById('nr-c1')?.value, document.getElementById('nr-c2')?.value];
+    if (!ids[0] || !ids[1]) return null;
+    return ids.map(id => { const c = findCourse(id); return { courseId: id, snap: JSON.parse(JSON.stringify({ club: c.club, nine: c.nine, unit: unitOf(c), rating: ratingOf(c), holes: c.holes })) }; });
+  }
+  const c = pick.combo && COMBOS.find(x => x.id === pick.combo); if (!c) return null;
+  const tee = c.tees[pick.tee] ? pick.tee : (c.tees.W ? 'W' : 'R'), t = c.tees[tee];
+  const ids = pick.swap ? [c.back, c.front] : [c.front, c.back];
+  return ids.map(id => {
+    const n = NINES[id], nt = n.tees?.[tee];
+    const rating = nt?.cr ?? (t?.cr != null ? Math.round(t.cr / 2 * 10) / 10 : null);
+    return { courseId: id, tee, snap: JSON.parse(JSON.stringify({ club: n.club, nine: n.name, unit: n.unit || 'yd', rating, tee, teeName: t?.n || tee,
+      holes: n.holes || DEF_HOLES(), parUnknown: !n.holes })) };
+  });
 }
 
 /* ---- 약속 만들기 ---- */
 let newEvKind = 'field', newEvDate = '';
 function setNewEvKind(k) { newEvKind = k; render(); }
 function vEventNew(gid) {
-  if (newEvKind === 'field') setTimeout(syncBack, 0);
   return `<div class="row back"><button class="btn ghost sm" onclick="go('group','${esc(gid)}')">${tt('toGroup')}</button></div>
   <h2>${tt('newEventH')}${info(newEvKind === 'field' ? 'fieldInfo' : 'screenInfo')}</h2>
   <div class="card">
@@ -2185,7 +2305,7 @@ function vEventNew(gid) {
       <div><label class="f">${tt('eventDate')}</label><input type="date" id="ev-date" value="${newEvDate || today()}"></div>
       <div><label class="f">${tt('eventTime')}</label><input type="text" id="ev-time" maxlength="20" placeholder="07:30"></div>
     </div>
-    ${newEvKind === 'field' ? coursePickHTML() : ''}
+    ${newEvKind === 'field' ? `<div id="pk-wrap">${coursePickHTML()}</div>` : ''}
     <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" onclick="go('group','${esc(gid)}')">${tt('cancel')}</button>
       <button class="btn" id="ev-create" onclick="makeEvent('${esc(gid)}')">${tt('createEvent')}</button></div>
   </div>`;
@@ -2196,9 +2316,9 @@ async function makeEvent(gid) {
     const row = { group_id: gid, kind: newEvKind, title: document.getElementById('ev-title').value.trim(), play_date: document.getElementById('ev-date').value || today(),
                   tee_time: document.getElementById('ev-time').value.trim(), host: me.id, cards: null };
     if (newEvKind === 'field') {
-      const ids = [document.getElementById('nr-c1').value, document.getElementById('nr-c2').value];
-      if (!ids[0] || !ids[1]) { btn.disabled = false; return alert(tt('needCourse')); }
-      row.cards = ids.map(id => { const c = findCourse(id); return { courseId: id, snap: { club: c.club, nine: c.nine, unit: unitOf(c), rating: ratingOf(c), holes: c.holes } }; });
+      const pc = pickedCards();
+      if (!pc) { btn.disabled = false; return alert(tt('needCourse')); }
+      row.cards = pc;
     }
     const ev = await q(sb.from('events').insert(row).select().single());
     await q(sb.rpc('set_attendance', { p_event: ev.id, p_status: 'yes' }));
@@ -2239,6 +2359,11 @@ async function flushEv(u) {
   const r = evState.rounds[u]; if (!r) return;
   try { await q(sb.rpc('save_event_score', { p_event: evState.id, p_user: u, p_holes: flatHoles(r) })); evStatus(evDirty.size ? 'savingEv' : 'savedEv'); if (u === me.id) evRoundsStale = true; }
   catch (e) { evDirty.add(u); evStatus(''); fail(e); }
+}
+let evCardsTimer = null;
+function saveEventCards() {
+  clearTimeout(evCardsTimer);
+  evCardsTimer = setTimeout(async () => { try { await q(sb.from('events').update({ cards: evState.ev.cards }).eq('id', evState.id)); } catch (e) { fail(e); } }, 900);
 }
 function flushAllEv() { [...evDirty].forEach(u => flushEv(u)); }
 function evStatus(k) { const el = document.getElementById('ev-status'); if (el) el.textContent = k ? tt(k) : ''; if (k === 'savedEv' && isMobile()) toast(tt(k)); }
@@ -2303,7 +2428,8 @@ function vEvScore(arg) {
   const ev = evState.ev, r = ev && evState.rounds[u];
   if (!ev || !r) return `<div class="row back"><button class="btn ghost sm" onclick="go('event','${esc(eid)}')">${tt('toEvent')}</button></div><div class="empty">${tt('notFound')}</div>`;
   const editable = canEditScore(u);
-  ctx = { getRound: () => evState.rounds[u], editable, undo: false, who: () => nameIn(evState.names, u), changed: () => { scheduleEvSave(u); updateSummary(); } };
+  ctx = { getRound: () => evState.rounds[u], editable, undo: false, who: () => nameIn(evState.names, u), changed: () => { scheduleEvSave(u); updateSummary(); },
+          parEditable: ev.host === me.id || evManager(), parChanged: () => saveEventCards() };
   return `<div class="row back"><button class="btn ghost sm" onclick="flushEv('${esc(u)}');go('event','${esc(eid)}')">${tt('toEvent')}</button><span class="spacer"></span><span class="hint" id="ev-status" style="margin:0"></span></div>
     <h2>${esc(tt('scoreOf', nameIn(evState.names, u)))}</h2>
     <div class="hint" style="margin:-8px 0 10px">${esc(evTitle(ev))} · ${esc(ev.play_date)}</div>
