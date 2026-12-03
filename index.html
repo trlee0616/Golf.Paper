@@ -939,6 +939,10 @@ main#app.pg-fwd{animation:pgFwd .22s ease-out}
 main#app.pg-back{animation:pgBack .22s ease-out}
 main#app.pg-fade{animation:pgFade .2s ease-out}
 @media (prefers-reduced-motion:reduce){main#app.pg-fwd,main#app.pg-back,main#app.pg-fade{animation:none}}
+/* ===== v1.2 모임 랭킹 탭 ===== */
+.rank-pick{width:100%;margin:0 0 10px;font-weight:700}
+.rank-one{margin:0 0 10px;font-size:15px}
+.sm-rg{font-size:12px;color:#7a857f;margin:-2px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ===== v1.1.3 베타 ===== */
 .beta-tag{align-self:center;flex:0 0 auto;margin:0 10px 0 -4px;padding:2px 6px;border-radius:6px;background:#F26B1D;color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;line-height:1.3;cursor:pointer}
 .beta-strip{background:#FFF1E6;color:#9A4A10;border:1px solid #FBD3B5;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.5;margin:0 0 12px}
@@ -1361,6 +1365,9 @@ Object.assign(I18N.en, {   // v1.0.3
   err_handle_cooldown:'You can change your nickname once every 2 weeks.', sm_players:'Players',
   err_not_allowed:'You can only enter your own score.', err_owner_cannot_leave:'The organizer can’t leave. Hand over ownership first.', acc_free:'Joining and logging are free; creating a group starts at Basic',
 });
+Object.assign(I18N.ko, {   // v1.2
+  rankH:'모임 랭킹', rankNoGroups:'모임에 들어가면 모임 랭킹을 볼 수 있어요.', rankToGroups:'모임으로 가기',
+});
 Object.assign(I18N.ko, {   // v1.1.3
   betaStrip:'🎉 지금은 <b>베타 테스트 기간</b>이라 <b>Basic 요금제가 무료</b>예요. 모든 계정에 Basic(10명 모임 3개)을 드리고 있어요.',
   betaInfo:'<b>지금은 베타 기간이라 Basic이 무료예요.</b>',
@@ -1382,6 +1389,9 @@ Object.assign(I18N.ko, {   // v1.1.0
   adm_search:'이메일 또는 닉네임', adm_find:'검색', adm_none:'찾는 회원이 없어요', adm_planSet:'요금제', adm_until:'기한 (비우면 기한 없음)',
   adm_apply:'적용', adm_owned:'만든 모임 {0}', adm_rounds:'라운드 {0}', adm_noLimit:'기한 없음', adm_recent:'최근 가입 50명',
   st_users:'전체 회원', st_new7:'최근 7일 가입', st_groups:'모임', st_events:'이번 달 약속', st_roundsM:'이번 달 라운드', st_notices:'공지', st_plans:'요금제별 회원',
+});
+Object.assign(I18N.en, {   // v1.2
+  rankH:'Group rankings', rankNoGroups:'Join a group to see its rankings.', rankToGroups:'Go to groups',
 });
 Object.assign(I18N.en, {   // v1.1.3
   betaStrip:'🎉 We\'re in <b>beta</b>, so the <b>Basic plan is free</b>. Every account gets Basic (3 groups of 10).',
@@ -1757,11 +1767,12 @@ function vMenu() {
   }
   // 랭킹: 6개 항목 내 순위 (100등 이상은 100+)
   let rB = L;
-  if (wState.rows != null) {
-    if (me.world_rank === false) rB = `<div class="sm-none">${tt('sm_rankOff')}</div>`;
-    else {
-      const ps = groupSummaries(wState.rows);
-      rB = `<div class="sm-row sm-six">${Object.keys(RANK).map(k => { const r = rankOf(ps, k, me.id); return stat(r == null ? '-' : r >= 100 ? '100+' : ordinal(r), tt('ms_' + k)); }).join('')}</div>`;
+  if (groupsCache != null) {
+    const gid = rankGid();
+    if (!gid) rB = `<div class="sm-none">${tt('rankNoGroups')}</div>`;
+    else if (rState.sums[gid]) {
+      const ps = groupSummaries(rState.sums[gid]), gname = (groupsCache.find(g => g.id === gid) || {}).name || '';
+      rB = `<div class="sm-rg">${esc(gname)}</div><div class="sm-row sm-six">${Object.keys(RANK).map(k => { const r = rankOf(ps, k, me.id); return stat(r == null ? '-' : r >= 100 ? '100+' : ordinal(r), tt('ms_' + k)); }).join('')}</div>`;
     }
   }
   return `${noticeBox()}<div class="sm-hello"><b>${esc(tt('sm_hello', me.handle || ''))}</b>${myPlanBadge()}</div>
@@ -1771,10 +1782,10 @@ let menuLoading = false;
 function menuLoad() {
   if (menuLoading) return;
   const jobs = [];
-  if (groupsCache == null) jobs.push(loadGroups().catch(e => { console.error(e); groupsCache = []; }));
+  if (groupsCache == null) jobs.push(loadGroups().catch(e => { console.error(e); groupsCache = []; }).then(() => loadRankSums(rankGid())));
   if (evRoundsStale) jobs.push(loadMyEventRounds().catch(e => console.error(e)).finally(() => { evRoundsStale = false; }));
   if (fState.rows == null) jobs.push(loadFriends().catch(e => { console.error(e); fState.rows = []; }));
-  if (wState.rows == null) jobs.push(q(sb.rpc('world_ranking')).then(r => { wState.rows = r || []; }).catch(e => { console.error(e); wState.rows = []; }));
+  if (groupsCache != null) { const gid = rankGid(); if (gid && !rState.sums[gid]) jobs.push(loadRankSums(gid)); }
   if (!jobs.length) return;
   menuLoading = true;
   jobs.forEach(j => j.finally(() => { if (view.name === 'menu') render(); }));
@@ -2977,16 +2988,36 @@ async function deleteEvent() {
 /* =========================================================
    랭킹 (세계 랭킹: 참여한 골퍼의 공식 골프장 라운드)
    ========================================================= */
-let wState = { rows: null, metric: 'avg' };
-function setWMetric(m) { wState.metric = m; render(); }
+let wState = { rows: null, metric: 'avg' };   // (v1.2: 세계 랭킹 없앰, 캐시 비우기용으로만 남김)
+// v1.2 랭킹 탭 = 모임 랭킹. 모임이 여럿이면 위에서 고르기
+let rState = { gid: null, metric: 'avg', sums: {}, names: {}, loading: {} };
+const RANK_GID_KEY = 'gm_rank_gid';
+function rankGid() {
+  const gs = groupsCache || []; if (!gs.length) return null;
+  if (!rState.gid) { try { rState.gid = localStorage.getItem(RANK_GID_KEY); } catch (e) {} }
+  if (!gs.some(g => g.id === rState.gid)) rState.gid = gs[0].id;
+  return rState.gid;
+}
+function pickRankGroup(id) { rState.gid = id; try { localStorage.setItem(RANK_GID_KEY, id); } catch (e) {} render(); }
+function setRMetric(m) { rState.metric = m; render(); }
+function loadRankSums(gid) {
+  if (!gid || rState.sums[gid] || rState.loading[gid]) return Promise.resolve();
+  rState.loading[gid] = true;
+  return q(sb.from('round_summaries').select('*').eq('group_id', gid)).then(async rows => {
+    rState.sums[gid] = rows || []; Object.assign(rState.names, await loadNames((rows || []).map(r => r.user_id)));
+  }).catch(e => { console.error(e); rState.sums[gid] = []; }).finally(() => { rState.loading[gid] = false; if (['rank', 'menu'].includes(view.name)) render(); });
+}
 function vRank() {
-  if (wState.rows == null) { q(sb.rpc('world_ranking')).then(r => { wState.rows = r || []; }).catch(fail).finally(() => { if (wState.rows == null) wState.rows = []; if (view.name === 'rank') render(); }); return `<div class="empty">${tt('loading')}</div>`; }
-  const names = {}; wState.rows.forEach(r => names[r.user_id] = r.handle);
-  const rows = wState.rows.map(r => ({ ...r, official: true }));
-  return `<div class="row phead"><h2>${tt('worldH')}</h2>${info('worldInfo', wState.metric === 'hcp' && 'hcpNote')}</div>
-    ${me.world_rank === false ? `<div class="strip warn">${tt('worldOffNote')}</div>` : ''}
-    <div class="filters">${metricSelect(wState.metric, 'setWMetric')}</div>
-    <div class="rank-wrap">${rankTableHTML(groupSummaries(rows), wState.metric, id => names[id] || '—')}</div>`;
+  if (groupsCache == null) { loadGroups().catch(fail).finally(() => { if (groupsCache == null) groupsCache = []; if (view.name === 'rank') render(); }); return `<div class="empty">${tt('loading')}</div>`; }
+  const gid = rankGid();
+  const head = `<div class="row phead"><h2>${tt('rankH')}</h2>${info('groupRankInfo', rState.metric === 'hcp' && 'hcpNote')}</div>`;
+  if (!gid) return head + `<div class="card empty">${tt('rankNoGroups')}<div style="margin-top:12px"><button class="btn" onclick="go('groups')">${tt('rankToGroups')}</button></div></div>`;
+  const pick = groupsCache.length > 1
+    ? `<select class="rank-pick" onchange="pickRankGroup(this.value)">${groupsCache.map(g => `<option value="${esc(g.id)}" ${g.id === gid ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select>`
+    : `<div class="rank-one"><b>${esc(groupsCache[0].name)}</b></div>`;
+  if (!rState.sums[gid]) { loadRankSums(gid); return head + pick + `<div class="empty">${tt('loading')}</div>`; }
+  return head + pick + `<div class="filters">${metricSelect(rState.metric, 'setRMetric')}</div>
+    <div class="rank-wrap">${rankTableHTML(groupSummaries(rState.sums[gid]), rState.metric, id => nameIn(rState.names, id))}</div>`;
 }
 
 /* =========================================================
@@ -3086,8 +3117,6 @@ function vAccount() {
       <div class="hint" style="margin:0 0 6px">${tt('signedInAs', esc(me.email || ''))}</div>
       <label class="f">${tt('handle')}</label><input type="text" id="p-handle" minlength="2" maxlength="20" required value="${esc(me.handle)}" ${locked ? 'readonly' : ''}>
       ${locked ? `<div class="hint hrule">${tt('handleNext', fmtD(next.toISOString()))}</div>` : ''}
-      <label class="f">${tt('worldLabel')}${info('worldInfo')}</label>
-      <span class="seg" id="p-world"><button type="button" data-v="1" class="${accWorld ? 'on' : ''}" onclick="pickWorld('1')">${tt('worldOn')}</button><button type="button" data-v="0" class="${accWorld ? '' : 'on'}" onclick="pickWorld('0')">${tt('worldOffOpt')}</button></span>
       <label class="f">${tt('visLabel')}</label>
       <select id="p-vis">${['all', 'summary', 'private'].map(v => `<option value="${v}" ${me.visibility === v ? 'selected' : ''}>${tt('vis_' + v + '_d')}</option>`).join('')}</select>
       <p class="err" id="p-err"></p>
@@ -3220,9 +3249,9 @@ async function doAuth(e) {
 }
 async function saveProfile(e) {
   e.preventDefault();
-  const handle = document.getElementById('p-handle').value.trim(), visibility = document.getElementById('p-vis').value, world_rank = !!accWorld;
+  const handle = document.getElementById('p-handle').value.trim(), visibility = document.getElementById('p-vis').value;
   if (handle !== me.handle && /admin/i.test(handle)) { document.getElementById('p-err').textContent = tt('err_bad_handle'); return; }
-  const upd = { visibility, world_rank }; if (handle !== me.handle) upd.handle = handle;
+  const upd = { visibility }; if (handle !== me.handle) upd.handle = handle;
   const r = await sb.from('profiles').update(upd).eq('id', me.id);
   if (r.error) {
     const m = String(r.error.message || '');
@@ -3230,7 +3259,7 @@ async function saveProfile(e) {
     return;
   }
   me = { ...me, ...upd, handle_changed_at: upd.handle ? new Date().toISOString() : me.handle_changed_at };
-  wState.rows = null; toast(tt('profileSaved')); render();
+  rState.sums = {}; toast(tt('profileSaved')); render();
 }
 let signingOut = false;
 async function signOut() {
@@ -3260,8 +3289,8 @@ async function deleteAccount() {
    ========================================================= */
 let pendingJoin = (location.hash.match(/^#join-([A-Za-z0-9]{6})$/) || [])[1] || null;
 // v1.1.2 기록이 바뀌면 랭킹을 다시 불러오게
-function rankStale() { wState.rows = null; fState.sums = null; fState.rows = null; if (gState) gState.sums = null; }
-function resetCaches() { wState.rows = null; groupsCache = null; gState = { ...gState, id: null, group: undefined, sums: null }; evState = { ...evState, id: null, ev: undefined }; fState = { ...fState, rows: null, sums: null }; evRoundsStale = true; }
+function rankStale() { wState.rows = null; rState.sums = {}; fState.sums = null; fState.rows = null; if (gState) gState.sums = null; }
+function resetCaches() { wState.rows = null; rState = { ...rState, gid: null, sums: {}, names: {}, loading: {} }; groupsCache = null; gState = { ...gState, id: null, group: undefined, sums: null }; evState = { ...evState, id: null, ev: undefined }; fState = { ...fState, rows: null, sums: null }; evRoundsStale = true; }
 async function afterLogin() {
   if (!pendingJoin || !me) return;
   const code = pendingJoin.toUpperCase(); pendingJoin = null;
