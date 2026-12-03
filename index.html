@@ -931,6 +931,14 @@ body[data-theme=friends]{--dk:#7A5A00;--dk2:#A67C00}
 .mdl-f{display:flex;gap:8px}.mdl-f .btn{flex:1;height:46px}
 .btn.danger-solid{background:var(--red);color:#fff;border:0}
 
+/* ===== v1.1.1 화면 전환 애니메이션 ===== */
+@keyframes pgFwd{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes pgBack{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes pgFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+main#app.pg-fwd{animation:pgFwd .22s ease-out}
+main#app.pg-back{animation:pgBack .22s ease-out}
+main#app.pg-fade{animation:pgFade .2s ease-out}
+@media (prefers-reduced-motion:reduce){main#app.pg-fwd,main#app.pg-back,main#app.pg-fade{animation:none}}
 /* ===== v1.1.0 공지 · 운영자 ===== */
 .ntc{background:var(--or);border-radius:16px;padding:10px 10px 10px;margin:2px 0 14px;box-shadow:0 4px 14px rgba(247,103,7,.22);color:#fff}
 .ntc.tap{cursor:pointer}
@@ -1638,7 +1646,18 @@ async function copyText(v, msg) { try { await navigator.clipboard.writeText(v); 
    ========================================================= */
 let view = { name: CLOUD ? 'menu' : 'home' };
 function go(name, arg) { if (name !== 'courses') exportSel = null;
-  if (name === 'menu' && CLOUD && me && groupsCache != null && !menuLoading) loadGroups().then(() => { if (view.name === 'menu') render(); }).catch(e => console.error(e)); view = { name, arg }; render(); window.scrollTo(0, 0); const a = document.getElementById('app'); if (a) a.scrollTop = 0; }
+  const prev = view;
+  if (name === 'menu' && CLOUD && me && groupsCache != null && !menuLoading) loadGroups().then(() => { if (view.name === 'menu') render(); }).catch(e => console.error(e)); view = { name, arg }; render(); window.scrollTo(0, 0); const a = document.getElementById('app'); if (a) a.scrollTop = 0;
+  if (a && (prev.name !== name || prev.arg !== arg)) pageAnim(a, prev.name, name); }
+// v1.1.1 화면 전환: 깊이가 깊어지면 오른쪽에서, 얕아지면 왼쪽에서, 같은 깊이(탭 이동)는 살짝 페이드
+function pageDepth(n) { return n === 'menu' ? 0 : ['groups', 'home', 'records', 'courses', 'friends', 'rank', 'account'].includes(n) ? 1 : 2; }
+function pageAnim(a, from, to) {
+  const d = pageDepth(to) - pageDepth(from), cls = d > 0 ? 'pg-fwd' : d < 0 ? 'pg-back' : 'pg-fade';
+  a.classList.remove('pg-fwd', 'pg-back', 'pg-fade'); void a.offsetWidth; a.classList.add(cls);
+  a.addEventListener('animationend', () => a.classList.remove(cls), { once: true });
+}
+// v1.1.1 하단 탭: 지금 있는 탭을 한 번 더 누르면 첫 화면(홈)으로
+function tabGo(n) { go(CLOUD && NAV_MAP[view.name] === n ? 'menu' : n); }
 const NAV = [['groups'], ['home'], ['friends'], ['rank']];
 const NAV_MAP = { menu: 'menu', groups: 'groups', group: 'groups', event: 'groups', eventNew: 'groups', evScore: 'groups',
   home: 'home', round: 'home', newRound: 'home', records: 'home', courses: 'home', course: 'home', courseEdit: 'home', backup: 'home',
@@ -1666,8 +1685,8 @@ function render() {
   document.getElementById('toplinks').innerHTML = CLOUD && me
     ? `<a ${on('account')} onclick="go('account')">${esc(me.handle || tt('nav_account'))}</a><a onclick="signOut()">${tt('nav_logout')}</a><a ${on('promo')} onclick="go('promo')">${tt('nav_events')}</a>`
     : `<a ${view.name === 'account' && authMode === 'in' ? 'class="on"' : ''} onclick="goAuth('in')">${tt('nav_login')}</a><a ${view.name === 'account' && authMode === 'up' ? 'class="on"' : ''} onclick="goAuth('up')">${tt('nav_signup')}</a><a ${on('promo')} onclick="go('promo')">${tt('nav_events')}</a>`;
-  document.getElementById('nav').innerHTML = NAV.map(n => `<button class="${NAV_MAP[view.name] === n[0] ? 'on' : ''}" onclick="go('${n[0]}')">${tt('nav_' + n[0])}</button>`).join('');
-  document.getElementById('tabbar').innerHTML = [...NAV, ['account']].map(n => `<button class="${NAV_MAP[view.name] === n[0] ? 'on' : ''}" onclick="go('${n[0]}')">${TAB_ICONS[n[0]]}<span>${tt('tab_' + n[0])}</span></button>`).join('');
+  document.getElementById('nav').innerHTML = NAV.map(n => `<button class="${NAV_MAP[view.name] === n[0] ? 'on' : ''}" onclick="tabGo('${n[0]}')">${tt('nav_' + n[0])}</button>`).join('');
+  document.getElementById('tabbar').innerHTML = [...NAV, ['account']].map(n => `<button class="${NAV_MAP[view.name] === n[0] ? 'on' : ''}" onclick="tabGo('${n[0]}')">${TAB_ICONS[n[0]]}<span>${tt('tab_' + n[0])}</span></button>`).join('');
   drawModeSeg();
   const app = document.getElementById('app');
   ctx = null;
