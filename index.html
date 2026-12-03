@@ -1274,7 +1274,7 @@ Object.assign(I18N.en, {   // v0.0.2
 Object.assign(I18N.ko, {   // v0.2.0 요금제 개편
   acc_free:'Free · 모임 참가와 기록은 무료예요. 모임 만들기는 Basic부터', acc_paid:'{0}명까지 모임을 만들 수 있어요', acc_until:'{0}까지', acc_grace:'요금제 기간이 끝났어요 · {0}까지 유예 중',
   err_need_plan:'모임을 만들려면 Basic 이상 요금제가 필요해요.', err_group_full:'모임 인원이 가득 찼어요. 모임장의 요금제 인원을 넘을 수 없어요.',
-  needPlanT:'모임 만들기는 Basic부터예요', needPlanD:'참가와 기록은 무료예요. 내가 모임을 만들려면 Basic(4명, 3개) · Plus(10명, 3개) · Pro(30명, 3개) · Max(200명, 5개) 요금제가 필요해요.',
+  needPlanT:'모임 만들기는 Basic부터예요', needPlanD:'참가와 기록은 무료예요. 내가 모임을 만들려면 Basic(10명, 3개) · Plus(30명, 3개) · Pro(100명, 3개) · Max(200명, 5개) 요금제가 필요해요.',
   lockedB:'잠김', lockedOwner:'요금제 인원({1}명)보다 모임 인원({0}명)이 많아서 잠겼어요. 요금제를 올리거나, 인원을 줄이거나, 모임장을 넘기면 다시 열려요. 기록은 그대로 남아 있어요.',
   lockedMember:'모임장의 요금제 인원({1}명)보다 인원({0}명)이 많아 잠겼어요. 지난 기록은 볼 수 있고, 새 약속과 초대만 잠시 막혀요.',
   cancel:'취소', makeOwner:'모임장 넘기기', makeOwnerBtn:'넘기기', makeOwnerPick:'모임장을 넘길 사람의 [넘기기]를 눌러 주세요.', makeOwnerQ:'{0}님에게 모임장을 넘길까요? 나는 관리자가 되고, 모임 인원 한도는 {0}님의 요금제를 따라요.',
@@ -1282,7 +1282,7 @@ Object.assign(I18N.ko, {   // v0.2.0 요금제 개편
 Object.assign(I18N.en, {   // v0.2.0
   acc_free:'Free · joining and logging are free. Creating a group starts at Basic', acc_paid:'You can create groups of up to {0}', acc_until:'until {0}', acc_grace:'Your plan ended · grace period until {0}',
   err_need_plan:'Creating a group requires Basic or higher.', err_group_full:'This group is full for the organizer\'s plan.',
-  needPlanT:'Creating groups starts at Basic', needPlanD:'Joining and logging are free. To create your own group you need Basic (3 groups of 4) · Plus (3 of 10) · Pro (3 of 30) · Max (5 of 200).',
+  needPlanT:'Creating groups starts at Basic', needPlanD:'Joining and logging are free. To create your own group you need Basic (3 groups of 10) · Plus (3 of 30) · Pro (3 of 100) · Max (5 of 200).',
   lockedB:'Locked', lockedOwner:'Members ({0}) exceed your plan ({1}), so the group is locked. Upgrade, remove members, or hand over ownership to unlock. Records stay.',
   lockedMember:'Members ({0}) exceed the organizer\'s plan ({1}). Past records are visible; new tee times and invites are paused.',
   cancel:'Cancel', makeOwner:'Hand over group', makeOwnerBtn:'Hand over', makeOwnerPick:'Tap [Hand over] next to the new organizer.', makeOwnerQ:'Hand over the group to {0}? You become an admin and the member limit follows {0}\'s plan.',
@@ -1362,15 +1362,15 @@ Object.assign(I18N.en, {   // v1.0.3
   err_not_allowed:'You can only enter your own score.', err_owner_cannot_leave:'The organizer can’t leave. Hand over ownership first.', acc_free:'Joining and logging are free; creating a group starts at Basic',
 });
 Object.assign(I18N.ko, {   // v1.1.3
-  betaStrip:'🎉 지금은 <b>베타 테스트 기간</b>이라 <b>Pro 요금제가 무료</b>예요. 모든 계정에 Pro(30명 모임 3개)를 드리고 있어요.',
-  betaInfo:'<b>지금은 베타 기간이라 Pro가 무료예요.</b>',
-  betaGuest:'🎉 <b>베타 테스트 중</b> · 지금 가입하면 <b>Pro 요금제가 무료</b>예요.',
+  betaStrip:'🎉 지금은 <b>베타 테스트 기간</b>이라 <b>Basic 요금제가 무료</b>예요. 모든 계정에 Basic(10명 모임 3개)을 드리고 있어요.',
+  betaInfo:'<b>지금은 베타 기간이라 Basic이 무료예요.</b>',
+  betaGuest:'🎉 <b>베타 테스트 중</b> · 지금 가입하면 <b>Basic 요금제가 무료</b>예요.',
 });
 Object.assign(I18N.ko, {   // v1.1.2
   maxBelow:'지금 모임원({0}명)보다 적게는 정할 수 없어요.', err_bad_max:'최대 인원은 지금 모임원 수 이상, 모임장 요금제 한도 이하로 정해 주세요.',
 });
 Object.assign(I18N.ko, {   // v1.1.0
-  accessInfo:'요금제<br>· <b>Free</b> — 모임 참가·약속 기록·랭킹·친구(30명) 무료, 개인 라운드 3개 · 직접 추가 골프장 3개<br>· <b>Basic</b> 월 1,900원 — 4명 모임 3개까지 만들기, 개인 기록 무제한<br>· <b>Plus</b> 월 4,900원 — 10명 모임 3개<br>· <b>Pro</b> 월 9,900원 — 30명 모임 3개<br>· <b>Max</b> 월 14,900원 — 200명 모임 5개<br>요금제는 모임을 만든 사람(모임장)만 필요해요.',
+  accessInfo:'요금제<br>· <b>Free</b> — 모임 참가·약속 기록·랭킹·친구(30명) 무료, 개인 라운드 3개 · 직접 추가 골프장 3개<br>· <b>Basic</b> 월 1,900원 — 10명 모임 3개까지 만들기, 개인 기록 무제한<br>· <b>Plus</b> 월 4,900원 — 30명 모임 3개<br>· <b>Pro</b> 월 9,900원 — 100명 모임 3개<br>· <b>Max</b> 월 14,900원 — 200명 모임 5개<br>요금제는 모임을 만든 사람(모임장)만 필요해요.',
   acc_free:'Free · 모임 참가와 약속 기록은 무료예요. 개인 라운드는 3개까지', acc_paid2:'{0}명 모임을 {1}개까지 만들 수 있어요',
   quotaT:'더 만들 수 있는 모임이 없어요', quotaD:'{0} 요금제는 모임을 {1}개까지 만들 수 있어요. 안 쓰는 모임을 지우거나 모임장을 넘기면 다시 만들 수 있어요.',
   err_group_quota:'요금제로 만들 수 있는 모임 수를 넘었어요.', err_free_rounds:'Free 요금제는 개인 라운드를 3개까지 저장할 수 있어요. 약속 라운드는 제한 없이 기록돼요.',
@@ -1384,15 +1384,15 @@ Object.assign(I18N.ko, {   // v1.1.0
   st_users:'전체 회원', st_new7:'최근 7일 가입', st_groups:'모임', st_events:'이번 달 약속', st_roundsM:'이번 달 라운드', st_notices:'공지', st_plans:'요금제별 회원',
 });
 Object.assign(I18N.en, {   // v1.1.3
-  betaStrip:'🎉 We\'re in <b>beta</b>, so the <b>Pro plan is free</b>. Every account gets Pro (3 groups of 30).',
-  betaInfo:'<b>Pro is free during the beta.</b>',
-  betaGuest:'🎉 <b>Now in beta</b> · sign up now and get the <b>Pro plan free</b>.',
+  betaStrip:'🎉 We\'re in <b>beta</b>, so the <b>Basic plan is free</b>. Every account gets Basic (3 groups of 10).',
+  betaInfo:'<b>Basic is free during the beta.</b>',
+  betaGuest:'🎉 <b>Now in beta</b> · sign up now and get the <b>Basic plan free</b>.',
 });
 Object.assign(I18N.en, {   // v1.1.2
   maxBelow:'You can\'t set it below the current {0} members.', err_bad_max:'Max members must be at least the current member count and within the organizer\'s plan.',
 });
 Object.assign(I18N.en, {   // v1.1.0
-  accessInfo:'Plans<br>· <b>Free</b> — joining groups, tee-time scores, rankings, friends (30) are free; 3 personal rounds · 3 custom courses<br>· <b>Basic</b> ₩1,900/mo — create up to 3 groups of 4, unlimited rounds<br>· <b>Plus</b> ₩4,900/mo — 3 groups of 10<br>· <b>Pro</b> ₩9,900/mo — 3 groups of 30<br>· <b>Max</b> ₩14,900/mo — 5 groups of 200<br>Only the group organizer needs a plan.',
+  accessInfo:'Plans<br>· <b>Free</b> — joining groups, tee-time scores, rankings, friends (30) are free; 3 personal rounds · 3 custom courses<br>· <b>Basic</b> ₩1,900/mo — create up to 3 groups of 10, unlimited rounds<br>· <b>Plus</b> ₩4,900/mo — 3 groups of 30<br>· <b>Pro</b> ₩9,900/mo — 3 groups of 100<br>· <b>Max</b> ₩14,900/mo — 5 groups of 200<br>Only the group organizer needs a plan.',
   acc_free:'Free · joining and tee-time scores are free; up to 3 personal rounds', acc_paid2:'Create up to {1} groups of {0}',
   quotaT:'No more groups on this plan', quotaD:'The {0} plan lets you create up to {1} groups. Delete or hand over a group to create a new one.',
   err_group_quota:'You have reached the number of groups your plan allows.', err_free_rounds:'The Free plan saves up to 3 personal rounds. Tee-time rounds are unlimited.',
@@ -2488,7 +2488,7 @@ const metricSelect = (cur, fn) => `<label>${tt('metric')}<select onchange="${fn}
 /* =========================================================
    내 모임
    ========================================================= */
-const PLAN_LIMIT = { free: 0, basic: 4, plus: 10, pro: 30, max: 200 };
+const PLAN_LIMIT = { free: 0, basic: 10, plus: 30, pro: 100, max: 200 };
 const PLAN_QUOTA = { free: 0, basic: 3, plus: 3, pro: 3, max: 5 };
 const PLAN_NAME = { free: 'Free', basic: 'Basic', plus: 'Plus', pro: 'Pro', max: 'Max' };
 const PLAN_PRICE = { basic: '1,900', plus: '4,900', pro: '9,900', max: '14,900' };
