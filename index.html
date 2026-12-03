@@ -1016,6 +1016,102 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:10
 #nr-date{display:block;width:100%;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;text-align:left}
 #nr-date::-webkit-date-and-time-value{text-align:left}
 .parbtns .pb button{padding:6px 0}
+/* ===== v1.2.4 ===== */
+/* 1) 초대 링크·코드 버튼: 누르거나 올리면 색이 바뀜 */
+.codechip{transition:background .15s,border-color .15s,transform .08s}
+.codechip:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6)}
+.codechip:active{background:rgba(255,255,255,.28);transform:scale(.97)}
+.linkchip{background:rgba(255,255,255,.1)}
+.invcard .btn:active,.btn:active{filter:brightness(.92)}
+.invite-strip.tap{cursor:pointer}
+/* 2) 초대 가입 화면 */
+.jn-card{text-align:center;padding:26px 18px 20px;margin-top:14px}
+.jn-card .jn-ico{font-size:40px;line-height:1;margin-bottom:6px}
+.jn-card h2{margin:6px 0 4px;font-size:19px;line-height:1.4}
+.jn-card .hint{margin:0 0 16px}
+.jn-card .btn.block{margin-top:8px;height:50px}
+.jn-card .linkbtn{margin-top:12px}
+.jn-kakao{margin-top:16px;padding:12px;border-radius:12px;background:#FFF8D6;font-size:13px;color:#5b4a00;display:flex;flex-direction:column;gap:8px;align-items:center}
+/* 14) 하단 탭: 모임 · 기록 · 홈(가운데 돌출) · 친구 · 랭킹 */
+.tabbar{overflow:visible}
+.tabbar button.hb{position:relative;justify-content:flex-end;padding-bottom:6px}
+.tabbar button.hb .hbc{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:var(--dk);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.18);border:4px solid #fff;box-sizing:border-box;transition:transform .12s}
+.tabbar button.hb .hbc svg{width:24px;height:24px;stroke:#fff}
+.tabbar button.hb:active .hbc{transform:translateX(-50%) scale(.94)}
+.tabbar button.hb span{margin-top:auto}
+.tabbar button.hb.on{color:var(--dk)}
+/* 내 계정: 위 초록 바 오른쪽 */
+.acctbtn{margin-left:auto;align-self:center;display:flex;align-items:center;gap:6px;max-width:44%;height:34px;padding:0 12px 0 8px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
+.acctbtn svg{flex:0 0 auto;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.acctbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.acctbtn:active,.acctbtn.on{background:#fff;color:var(--dk)}
+/* 5) 모임원 ↔ 관리자 세그먼트 */
+.mrow{gap:10px}
+.seg.rseg{flex:0 0 auto;padding:3px;border-radius:10px}
+.seg.rseg button{height:30px;padding:0 10px;font-size:12.5px;border-radius:8px}
+.seg.rseg button.on{background:var(--dk);color:#fff;box-shadow:none}
+/* 6) 모임 카드: 윗줄과 일정 사이 간격 */
+.gcard .gcard-h{margin-bottom:14px}
+.gcard .gne{cursor:pointer}
+/* 7) 참석/불참: 누르기 전에는 흰 버튼 */
+.attseg{gap:8px;background:transparent;padding:0}
+.attseg button{background:#fff;border:1px solid var(--line2);color:var(--ink);font-weight:700;border-radius:12px}
+.attseg button.on.yes,.attseg button.on.no{border-color:transparent}
+/* 8) 달력: 오늘은 회색 네모 (약속 칸과 같은 크기) */
+.cd.today{background:#E3E7E5}
+.cd.today .num{background:none;padding:0;color:var(--ink);font-weight:800}
+.cd.today.hasev{box-shadow:inset 0 0 0 2px rgba(0,0,0,.28)}
+/* 10) 필드는 초록 (달력 글자·박스, 필드 표시) */
+.kb.field{background:#E1F2E7;color:#17633E}
+.cd.hasev.fld{background:rgba(31,122,77,.18)}
+.cd.hasev.fld .num{color:#17633E}
+.cd.hasev.scr .num{color:#B3530F}
+.cd em.field{background:#1F7A4D}
+.cd.sel,.cd.hasev.sel{background:var(--dk)}
+.cd.sel .num{color:#fff !important}
+/* 15) 친구 정보: 3 × 2 작은 칸, 가운데 정렬 */
+.tiles.ftiles{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px;margin:4px 0 14px}
+.ftiles .tile{padding:8px 4px;text-align:center;border-radius:10px}
+.ftiles .tile .k{font-size:11.5px}
+.ftiles .tile .v{font-size:18px}
+/* 16) 모임 기록 사본 표시 */
+.badge.cpy{background:#EEF1EF;color:var(--ink2)}
+/* 13) 모든 팀원 스코어 */
+.tsc-sum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tsc-sum span{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:600}
+.tsc-sum span.me{border-color:var(--dk)}
+.tsc-sum b{font-size:15px;color:var(--dk)}.tsc-sum small{font-size:11.5px;color:var(--ink2);font-weight:700}
+.tsc-sum i,.tsc .nm i,.as-nm i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;background:var(--dk);color:#fff;font-size:11px;font-weight:800;margin-right:5px;flex:0 0 auto}
+.tsc-card{padding:10px 8px 8px;margin-bottom:10px}
+.tsc-t{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 6px;font-size:14px}
+.tsc-wrap{overflow-x:auto}
+table.tsc{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.tsc th,.tsc td{height:38px;text-align:center;border-bottom:1px solid var(--line);font-size:14px;padding:0}
+.tsc th{background:var(--lt2);font-size:12px;color:var(--ink2);font-weight:800;height:30px}
+.tsc tr.tp td{font-size:12px;color:var(--ink2);height:26px;background:var(--lt2)}
+.tsc .nm{width:68px;text-align:left;padding-left:4px;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsc .tt{width:34px;font-weight:800;background:var(--total,#f6f8f7)}
+.tsc tr.me td.nm{color:var(--dk)}
+.tsc td.tap,.tsc th.tap{cursor:pointer}
+.tsc td.cur,.tsc th.cur{background:var(--lt)}
+.tsc .sv{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;font-weight:800}
+.tsc .sv.bd{border:1.5px solid var(--under,#2E5AAC);border-radius:50%;color:var(--under,#2E5AAC)}
+.tsc .sv.eg{border:3px double var(--under,#2E5AAC);border-radius:50%;color:var(--under,#2E5AAC)}
+.tsc .sv.bg{border:1.5px solid var(--or-ink,#B3530F);color:var(--or-ink,#B3530F)}
+.tsc .sv.db{border:3px double var(--or-ink,#B3530F);color:var(--or-ink,#B3530F)}
+#asheet{position:fixed;inset:0;z-index:50}
+.as-list{display:flex;flex-direction:column;gap:8px;margin:8px 0 4px}
+.as-row{display:grid;grid-template-columns:minmax(0,1fr) 52px 92px 52px;gap:6px;align-items:center}
+.as-row.me .as-nm{color:var(--dk)}
+.as-nm{display:flex;align-items:center;font-weight:700;font-size:14.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.as-b{height:52px;border:1px solid var(--line2);background:#fff;border-radius:12px;font-size:24px;font-weight:700;color:var(--ink)}
+.as-b:active{background:var(--lt)}
+.as-v{height:52px;border:1px solid var(--line2);background:#fff;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.1}
+.as-v b{font-size:22px;color:var(--ink)}.as-v small{font-size:11px;color:var(--ink2)}
+.as-v.none b{color:#b5bdb9}
+.as-v.bd b,.as-v.eg b{color:var(--under,#2E5AAC)}.as-v.bg b,.as-v.db b{color:var(--or-ink,#B3530F)}
+.as-b:disabled,.as-v:disabled{opacity:.45}
+.gne .kb.field+b,.gnext .kb.field+b{color:#17633E}
 </style>
 </head>
 <body spellcheck="false"><noscript><h1>Golf.MOIM · 골프 모임 앱</h1><p>골프 모임(동아리·친구·직장 모임)의 라운드 약속을 잡고, 18홀 스코어를 기록하고, 핸디캡과 모임 랭킹을 확인하는 골프 모임 앱입니다. 모임 참가와 기록은 무료예요.</p><ul><li>모임 만들기와 초대 코드</li><li>필드·스크린 약속과 참석 관리</li><li>홀별 스코어카드와 기록 통계</li><li>대한골프협회 코스레이팅 기반 핸디캡</li><li>모임 랭킹·친구 랭킹</li></ul></noscript>
@@ -1468,6 +1564,30 @@ Object.assign(I18N.en, {   // v1.2.2
   linkCopied:'Invite link copied. Paste it into your group chat.',
   inviteMsg:"[Golf.MOIM] Join '{0}'! Tap the link below to join right away.\n{1}\n(Invite code: {2})",
 });
+Object.assign(I18N.ko, {   // v1.2.4
+  tab_menu:'홈', tab_home:'기록', md_team:'모든 팀원',
+  jn_title:'모임 초대를 받았어요', jn_titleName:'{0} 모임에 초대받았어요', jn_needLogin:'로그인하거나 가입하면 바로 이 모임에 들어가요.',
+  jn_as:'<b>{0}</b> 계정으로 가입해요.', jn_join:'모임 가입하기', jn_later:'나중에 할게요', jn_other:'다른 계정으로 가입하기',
+  jn_already:'이미 \'{0}\' 모임에 들어와 있어요', jn_goGroup:'모임으로 가기',
+  jn_kakao:'카카오톡 안에서도 가입할 수 있어요. 로그인이 풀려 있다면 다른 브라우저(크롬·사파리)로 열어 보세요.', jn_external:'다른 브라우저로 열기',
+  roleSegHint:'모임원·관리자를 눌러 바로 바꿀 수 있어요.', roleChanged:'{0}님을 {1}(으)로 바꿨어요',
+  recNoDay:'이 날은 라운드가 없어요', recNoMonth:'이 달에는 라운드가 없어요', recLatest:'최근 라운드({0}) 보기',
+  copyOf:'{0} 기록', copyB:'모임 기록',
+  editEvent:'약속 수정', editEventH:'약속 수정', evCourseNow:'골프장', evCourseChange:'골프장 바꾸기', evCourseLocked:'스코어가 입력된 약속은 골프장을 바꿀 수 없어요.', evSaved:'약속을 수정했어요',
+  teamBtn:'모든 팀원 보기', teamH:'모든 팀원 스코어', teamTap:'홀을 누르면 4명을 한 번에 입력해요', tapPar:'누르면 파', sumShort:'합',
+});
+Object.assign(I18N.en, {   // v1.2.4
+  tab_menu:'Home', tab_home:'Records', md_team:'All players',
+  jn_title:'You\'re invited to a group', jn_titleName:'You\'re invited to {0}', jn_needLogin:'Sign in or sign up to join this group right away.',
+  jn_as:'You\'ll join as <b>{0}</b>.', jn_join:'Join group', jn_later:'Not now', jn_other:'Join with another account',
+  jn_already:'You\'re already in \'{0}\'', jn_goGroup:'Go to group',
+  jn_kakao:'You can join inside KakaoTalk too. If you\'re signed out here, open it in Chrome or Safari.', jn_external:'Open in browser',
+  roleSegHint:'Tap Member or Admin to change a role.', roleChanged:'{0} is now {1}',
+  recNoDay:'No rounds on this day', recNoMonth:'No rounds this month', recLatest:'See latest round ({0})',
+  copyOf:'From {0}', copyB:'Group round',
+  editEvent:'Edit tee time', editEventH:'Edit tee time', evCourseNow:'Course', evCourseChange:'Change course', evCourseLocked:'The course can\'t be changed once scores are entered.', evSaved:'Tee time updated',
+  teamBtn:'All players', teamH:'All players', teamTap:'Tap a hole to enter all 4 at once', tapPar:'tap = par', sumShort:'Tot',
+});
 let lang = (() => { try { return localStorage.getItem('yb.lang'); } catch (e) { return null; } })()
   || ((navigator.language || '').toLowerCase().startsWith('en') ? 'en' : 'ko');
 const tt = (k, ...a) => { let s = I18N[lang][k] ?? I18N.ko[k] ?? k; a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); }); return s; };
@@ -1553,7 +1673,7 @@ async function flushSave() {
   }
 }
 window.addEventListener('beforeunload', e => { if (CLOUD && (dirty || saving || evPending())) { flushSave(); flushAllEv(); e.preventDefault(); e.returnValue = tt('leaveQ'); } });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { if (dirty) flushSave(); flushAllEv(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (dirty) flushSave(); flushAllEv(); } else if (typeof refreshFor === 'function') { refreshFor(view.name, view.arg, true); } });
 
 /* ---- 계산 ---- */
 const isGirHole = (h, p) => h.putts != null && h.score != null && (p + h.score - h.putts) <= p - 2;
@@ -1631,18 +1751,47 @@ async function loadAccount() {
   }
   evRoundsStale = true;
 }
+// v1.2.4 모임 라운드: 모임에 있는 동안은 약속과 연결(누르면 약속으로), 모임이 없어지거나 나가면 서버 사본(round_copies)을 개인 기록으로 옮김
+const copyRoundId = eid => 'kr-' + eid;
+function copyToRound(c) {
+  const cards = Array.isArray(c.cards) ? c.cards.slice(0, 2) : [];
+  if (!cards.length || !cards.every(x => x && x.snap && Array.isArray(x.snap.holes))) return null;
+  const r = { id: copyRoundId(c.event_id), date: c.play_date, source: 'copy', groupName: c.group_name || '', title: c.title || '',
+    cards: cards.map((x, ci) => ({ courseId: x.courseId, snap: x.snap, holes: Array.from({ length: 9 }, (_, i) => normHole(c.holes?.[ci * 9 + i])) })) };
+  return r.cards.some(cd => cd.holes.some(h => h.score != null)) ? r : null;
+}
+let claiming = false;
 async function loadMyEventRounds() {
   if (!CLOUD || !me) { myEventRounds = []; return; }
+  let copies = null;
+  try { copies = await q(sb.from('round_copies').select('*').eq('user_id', me.id).eq('claimed', false)); } catch (e) { console.error(e); }   // 서버 SQL 전이면 null
   const sc = await q(sb.from('event_scores').select('event_id,holes').eq('user_id', me.id));
-  if (!sc.length) { myEventRounds = []; evRoundsStale = false; return; }
-  const evs = await q(sb.from('events').select('id,group_id,kind,title,play_date,cards').in('id', sc.map(x => x.event_id)));
-  const gids = [...new Set(evs.map(e => e.group_id))];
+  const evs = sc.length ? await q(sb.from('events').select('id,group_id,kind,title,play_date,cards').in('id', sc.map(x => x.event_id))) : [];
+  const mem = await q(sb.from('group_members').select('group_id').eq('user_id', me.id));
+  const inG = new Set(mem.map(m => m.group_id));
+  const gids = [...new Set(evs.map(e => e.group_id))].filter(g => inG.has(g));
   const gs = gids.length ? await q(sb.from('groups').select('id,name').in('id', gids)) : [];
-  myEventRounds = evs.filter(e => e.kind === 'field' && e.cards).map(e => {
+  const has = new Set(db.rounds.map(r => r.id));
+  myEventRounds = evs.filter(e => e.kind === 'field' && e.cards && (inG.has(e.group_id) || copies == null) && !has.has(copyRoundId(e.id))).map(e => {
     const r = evRoundFor(e, sc.find(x => x.event_id === e.id).holes);
     r.groupName = (gs.find(g => g.id === e.group_id) || {}).name || ''; return r;
   });
   evRoundsStale = false;
+  if (!copies || claiming) return;
+  const linked = new Set(myEventRounds.map(r => r.eventId));
+  const detach = copies.filter(c => !linked.has(c.event_id));
+  if (!detach.length) return;
+  claiming = true;
+  try {
+    const added = [];
+    detach.forEach(c => { if (has.has(copyRoundId(c.event_id))) return; const r = copyToRound(c); if (r) { db.rounds.push(r); added.push(r.id); } });
+    if (added.length) {
+      const { error } = await sb.from('books').upsert({ user_id: me.id, data: onlyRounds(db), updated_at: new Date().toISOString() });
+      if (error) { db.rounds = db.rounds.filter(r => !added.includes(r.id)); throw error; }
+      syncSummaries().catch(e => console.error(e));
+    }
+    await q(sb.rpc('claim_round_copies', { p_events: detach.map(c => c.event_id) }));
+  } catch (e) { console.error(e); } finally { claiming = false; }
 }
 const allMyRounds = () => db.rounds.concat(myEventRounds);
 
@@ -1721,10 +1870,23 @@ async function copyText(v, msg) { try { await navigator.clipboard.writeText(v); 
 /* =========================================================
    화면 이동
    ========================================================= */
-let view = { name: CLOUD ? 'menu' : 'home' };
+// v1.2.4 주소 뒤에 지금 화면을 적어 둬서 새로고침해도 그대로 (#/group/아이디)
+const ROUTE_OK = ['groups', 'group', 'event', 'evScore', 'evAll', 'eventEdit', 'friends', 'friend', 'rank', 'home', 'records', 'courses', 'course', 'round', 'account', 'notices', 'join'];
+const ROUTE0 = (() => { const m = (location.hash || '').match(/^#\/([A-Za-z]+)(?:\/(.+))?$/); if (!m || !ROUTE_OK.includes(m[1])) return null; let a; try { a = m[2] != null ? decodeURIComponent(m[2]) : undefined; } catch (e) { return null; } return { name: m[1], arg: a }; })();
+let view = ROUTE0 || { name: CLOUD ? (pendingJoinAtLoad() ? 'join' : 'menu') : 'home' };
+function pendingJoinAtLoad() { return /[?&#]join[-=][A-Za-z0-9]{6}/.test((location.search || '') + (location.hash || '')); }
+function saveRoute() {
+  if (!authReady) return;
+  try {
+    const h = ROUTE_OK.includes(view.name) && view.name !== 'join' ? '#/' + view.name + (view.arg != null && view.arg !== '' ? '/' + encodeURIComponent(view.arg) : '') : '';
+    if (location.hash === h && !location.search) return;
+    if (!h && !location.hash && !location.search) return;
+    history.replaceState(null, '', location.pathname + h);
+  } catch (e) {}
+}
 function go(name, arg) { if (name !== 'courses') exportSel = null;
   const prev = view;
-  if (name === 'menu' && CLOUD && me && groupsCache != null && !menuLoading) loadGroups().then(() => { if (view.name === 'menu') render(); }).catch(e => console.error(e)); view = { name, arg }; render();
+  if (name === 'menu' && CLOUD && me && groupsCache != null && !menuLoading) loadGroups().then(() => { if (view.name === 'menu') render(); }).catch(e => console.error(e)); view = { name, arg }; render(); saveRoute(); refreshFor(name, arg); rtWatch();
   if ((name === 'groups' || name === 'rank') && CLOUD && me && groupsCache != null) loadGroups().then(() => { if (view.name === name) render(); }).catch(e => console.error(e)); window.scrollTo(0, 0); const a = document.getElementById('app'); if (a) a.scrollTop = 0;
   if (a && (prev.name !== name || prev.arg !== arg)) pageAnim(a, prev.name, name); }
 // v1.1.1 화면 전환: 깊이가 깊어지면 오른쪽에서, 얕아지면 왼쪽에서, 같은 깊이(탭 이동)는 살짝 페이드
@@ -1737,7 +1899,7 @@ function pageAnim(a, from, to) {
 // v1.1.1 하단 탭: 지금 있는 탭을 한 번 더 누르면 첫 화면(홈)으로
 function tabGo(n) { go(CLOUD && NAV_MAP[view.name] === n ? 'menu' : n); }
 const NAV = [['groups'], ['home'], ['friends'], ['rank']];
-const NAV_MAP = { menu: 'menu', groups: 'groups', group: 'groups', event: 'groups', eventNew: 'groups', evScore: 'groups',
+const NAV_MAP = { join: 'menu', menu: 'menu', groups: 'groups', group: 'groups', event: 'groups', eventNew: 'groups', eventEdit: 'groups', evScore: 'groups', evAll: 'groups',
   home: 'home', round: 'home', newRound: 'home', records: 'home', courses: 'home', course: 'home', courseEdit: 'home', backup: 'home',
   friends: 'friends', friend: 'friends', rank: 'rank', account: 'account', promo: 'account', newpw: 'account', notices: 'menu', admin: 'account' };
 const REC_TABS = ['home', 'records', 'courses'];
@@ -1747,9 +1909,11 @@ const TAB_ICONS = {
   friends: '<svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6 1.6 0 3 .4 4.1 1.2"/><path d="M18 14v6M15 17h6"/></svg>',
   rank: '<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>',
   account: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/></svg>',
+  menu: '<svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>',
 };
-const PRIVATE = ['groups', 'group', 'event', 'eventNew', 'evScore', 'friends', 'friend', 'rank', 'home', 'round', 'newRound', 'records', 'courses', 'course', 'courseEdit', 'backup'];
-const SOCIAL = ['groups', 'group', 'event', 'eventNew', 'evScore', 'friends', 'friend', 'rank'];
+const TABS = [['groups'], ['home'], ['menu'], ['friends'], ['rank']];
+const PRIVATE = ['groups', 'group', 'event', 'eventNew', 'eventEdit', 'evScore', 'evAll', 'friends', 'friend', 'rank', 'home', 'round', 'newRound', 'records', 'courses', 'course', 'courseEdit', 'backup'];
+const SOCIAL = ['groups', 'group', 'event', 'eventNew', 'eventEdit', 'evScore', 'evAll', 'friends', 'friend', 'rank'];
 const recTabs = cur => topBar([['home', tt('rt_rounds'), TAB_ICONS.home], ['records', tt('rt_stats'), '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'], ['courses', tt('rt_courses'), '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>']], cur, 'go');
 
 let ctx = null;   // 지금 화면에서 고칠 수 있는 스코어카드 { getRound, editable, undo, changed }
@@ -1764,18 +1928,20 @@ function render() {
     ? `<a ${on('account')} onclick="go('account')">${esc(me.handle || tt('nav_account'))}</a><a onclick="signOut()">${tt('nav_logout')}</a><a ${on('promo')} onclick="go('promo')">${tt('nav_events')}</a>`
     : `<a ${view.name === 'account' && authMode === 'in' ? 'class="on"' : ''} onclick="goAuth('in')">${tt('nav_login')}</a><a ${view.name === 'account' && authMode === 'up' ? 'class="on"' : ''} onclick="goAuth('up')">${tt('nav_signup')}</a><a ${on('promo')} onclick="go('promo')">${tt('nav_events')}</a>`;
   document.getElementById('nav').innerHTML = NAV.map(n => `<button class="${NAV_MAP[view.name] === n[0] ? 'on' : ''}" onclick="tabGo('${n[0]}')">${tt('nav_' + n[0])}</button>`).join('');
-  document.getElementById('tabbar').innerHTML = [...NAV, ['account']].map(n => `<button class="${NAV_MAP[view.name] === n[0] ? 'on' : ''}" onclick="tabGo('${n[0]}')">${TAB_ICONS[n[0]]}<span>${tt('tab_' + n[0])}</span></button>`).join('');
+  document.getElementById('tabbar').innerHTML = (CLOUD ? TABS : [...NAV, ['account']]).map(n => n[0] === 'menu' ? `<button class="hb ${NAV_MAP[view.name] === 'menu' ? 'on' : ''}" onclick="go('menu')"><i class="hbc">${TAB_ICONS.menu}</i><span>${tt('tab_menu')}</span></button>`
+    : `<button class="${NAV_MAP[view.name] === n[0] ? 'on' : ''}" onclick="tabGo('${n[0]}')">${TAB_ICONS[n[0]]}<span>${tt('tab_' + n[0])}</span></button>`).join('');
   drawModeSeg();
   const app = document.getElementById('app');
   ctx = null;
   if (!authReady) { app.innerHTML = `<div class="empty">${tt('loading')}</div>`; unbindCard(); return; }
   if (view.name === 'menu') { app.innerHTML = vMenu(); unbindCard(); return; }
+  if (view.name === 'join') { app.innerHTML = vJoin(); unbindCard(); return; }
   if (CLOUD && !me && PRIVATE.includes(view.name)) { app.innerHTML = vNeedLogin(); unbindCard(); return; }
   if (!CLOUD && SOCIAL.includes(view.name)) { app.innerHTML = vNeedServer(); unbindCard(); return; }
   if (CLOUD && evRoundsStale && NAV_MAP[view.name] === 'home') { app.innerHTML = `<div class="empty">${tt('loading')}</div>`; loadMyEventRounds().catch(fail).finally(() => { evRoundsStale = false; render(); }); return; }
   const V = { home: vHome, newRound: vNewRound, round: vRound, courses: vCourses, courseEdit: vCourseEdit, course: vCourseStats,
               backup: vBackup, records: vRecords, account: vAccount, promo: vPromo, rank: vRank,
-              groups: vGroups, group: vGroup, newpw: vNewPw, eventNew: vEventNew, event: vEvent, evScore: vEvScore, friends: vFriends, friend: vFriend, notices: vNotices, admin: vAdmin }[view.name] || vHome;
+              groups: vGroups, group: vGroup, newpw: vNewPw, eventNew: vEventNew, event: vEvent, evScore: vEvScore, evAll: vEvAll, eventEdit: vEventEdit, join: vJoin, friends: vFriends, friend: vFriend, notices: vNotices, admin: vAdmin }[view.name] || vHome;
   app.innerHTML = (REC_TABS.includes(view.name) ? recTabs(view.name) : '') + V(view.arg);
   if (ctx) bindCard(); else unbindCard();
   document.querySelector('.top nav button.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -1919,9 +2085,16 @@ function setScMode(m) {
 function drawModeSeg() {
   let el = document.getElementById('modeseg');
   if (!el) { el = document.createElement('div'); el.id = 'modeseg'; el.className = 'modeseg'; document.querySelector('.mainbar .wrap').appendChild(el); }
-  const show = view.name === 'round' || view.name === 'evScore';
+  const show = view.name === 'round' || view.name === 'evScore' || view.name === 'evAll';
   el.style.display = show ? '' : 'none';
-  el.innerHTML = show ? ['simple', 'full'].map(m => `<button class="${scMode === m ? 'on' : ''}" onclick="setScMode('${m}')">${tt('md_' + m)}</button>`).join('') : '';
+  const team = view.name === 'evScore' || view.name === 'evAll';   // v1.2.4 약속 스코어: 간략 · 상세 · 모든 팀원
+  el.innerHTML = show ? ['simple', 'full'].concat(team ? ['team'] : []).map(m => `<button class="${(view.name === 'evAll' ? m === 'team' : scMode === m) ? 'on' : ''}" onclick="setScView('${m}')">${tt('md_' + m)}</button>`).join('') : '';
+  let ab = document.getElementById('acctbtn');
+  if (!ab) { ab = document.createElement('button'); ab.id = 'acctbtn'; ab.className = 'acctbtn'; document.querySelector('.mainbar .wrap').appendChild(ab); }
+  ab.style.display = show || !CLOUD ? 'none' : '';
+  ab.className = 'acctbtn' + (view.name === 'account' ? ' on' : '');
+  ab.onclick = () => me ? go('account') : goAuth('in');
+  ab.innerHTML = `${TAB_ICONS.account}<span>${me ? esc(me.handle || tt('tab_account')) : tt('nav_login')}</span>`;
 }
 function cardHTMLMobile(card, ci, editable = true) {
   const P = card.snap.holes, H = card.holes, t = cardTotals(card), full = scMode === 'full';
@@ -1954,6 +2127,7 @@ function openSheet(ci, hi) {
   sheet = { ci, hi }; drawSheet(); markCur();
 }
 function closeSheet() {
+  if (rtPending && sheet) { rtPending = false; setTimeout(() => { if (!sheet && !asheet) render(); }, 0); }
   sheet = null; document.getElementById('sheet')?.remove(); document.body.classList.remove('sheet-open'); markCur();
 }
 function markCur() {
@@ -2103,23 +2277,38 @@ function bindCard() {
 /* =========================================================
    내 기록 › 라운드 (개인 라운드 + 약속 라운드)
    ========================================================= */
-function openRound(id) { if (String(id).startsWith('ev-')) go('event', id.slice(3)); else go('round', id); }
+function openRound(id) { if (String(id).startsWith('ev-')) go('event', id.slice(3)); else go('round', id); }   // 모임에 있는 약속 기록은 약속으로, 사본(kr-)은 개인 기록으로
+let recCal = { month: null, day: null };
+function moveRecMonth(d) { recCal.month = addMonth(recCal.month, d); recCal.day = null; render(); }
+function pickRecDay(d) { recCal.day = recCal.day === d ? null : d; render(); }
+function jumpRecLatest(d) { recCal.month = ym(d); recCal.day = null; render(); }
 function vHome() {
-  const rs = allMyRounds().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const rs = allMyRounds().sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id < a.id ? -1 : 1));
+  if (!recCal.month) recCal.month = ym(today());
+  const marks = {};
+  rs.filter(r => r.date && ym(r.date) === recCal.month).forEach(r => (marks[r.date] = marks[r.date] || []).push('field'));
+  const list = rs.filter(r => recCal.day ? r.date === recCal.day : (r.date || '').slice(0, 7) === recCal.month);
+  const label = recCal.day ? `${nn(recCal.day)} (${dow(recCal.day)})` : (lang === 'ko' ? `${+recCal.month.slice(5)}월 라운드` : tt('roundsH'));
+  const latest = rs.find(r => r.date);
+  const empty = !rs.length ? `<div class="empty">${tt('noRounds')}</div>`
+    : `<div class="empty" style="padding:14px 0">${tt(recCal.day ? 'recNoDay' : 'recNoMonth')}${!recCal.day && latest && ym(latest.date) !== recCal.month ? `<br><button class="linkbtn" onclick="jumpRecLatest('${esc(latest.date)}')">${tt('recLatest', nn(latest.date))}</button>` : ''}</div>`;
   return `
   <div class="row phead rhead"><h2>${tt('roundsH')}${CLOUD ? '' : info('localNote')}</h2><span class="spacer"></span>
     <button class="btn accent" onclick="go('newRound')">${tt('newRoundBtn')}</button></div>
-  ${rs.length ? rs.map(r => {
+  ${calGrid(recCal.month, recCal.day, marks, 'moveRecMonth', 'pickRecDay')}
+  <div class="sec-h">${label}</div>
+  ${list.length ? list.map(r => {
       const t = roundTotals(r);
       const full = r.cards.length === 2 && t.scored >= 18;
+      const gb = r.source === 'event' ? ` <span class="badge grp">${esc(r.groupName || tt('fromGroup'))}</span>`
+        : r.source === 'copy' ? ` <span class="badge cpy">${esc(r.groupName ? tt('copyOf', r.groupName) : tt('copyB'))}</span>` : '';
       return `<div class="card list-item ${r.source === 'event' ? 'rgroup' : ''}" onclick="openRound('${esc(r.id)}')">
         <div class="date">${esc(fmtD(r.date))}</div>
-        <div class="ri"><div>${esc(roundName(r))} ${r.source === 'event' ? ` <span class="badge grp">${esc(r.groupName || tt('fromGroup'))}</span>` : ''}${full ? '' : ` <span class="badge wipb">${tt('wipB')}</span>`}</div>
+        <div class="ri"><div>${esc(roundName(r))}${gb}${full ? '' : ` <span class="badge wipb">${tt('wipB')}</span>`}</div>
           </div>
         ${full ? `<div class="score sc2"><b>${t.strokes}</b><span class="hc2">${tt('hcp')} <b>${t.hcp == null ? '-' : fmt1(t.hcp)}</b></span></div>`
           : `<div class="score sc2 wip"><b class="num">${t.scored}<small>/${r.cards.length * 9}</small></b></div>`}
-      </div>`; }).join('')
-    : `<div class="empty">${tt('noRounds')}</div>`}`;
+      </div>`; }).join('') : empty}`;
 }
 function vNewRound() {
   setTimeout(syncBack, 0);
@@ -2627,7 +2816,7 @@ function vGroups() {
     <div class="card gcard tap" onclick="go('group','${esc(g.id)}')">
       <div class="gcard-h"><b>${esc(g.name)}</b>${g.role !== 'member' ? `<span class="badge plain">${tt(g.role)}</span>` : ''}<span class="spacer"></span>
         ${g.locked ? `<span class="badge lockb">${tt('lockedB')}</span>` : planBadge(PLAN_NAME[g.ownerPlan])}<span class="gcount num">${capTxt(g.count, g)}${lang === 'ko' ? '명' : ''}</span><span class="chev">›</span></div>
-      ${g.nexts.length ? `<div class="gnl">${g.nexts.map(e => `<div class="gne tap" onclick="event.stopPropagation();go('event','${esc(e.id)}')"><span class="kb ${e.kind}">${tt('kind_' + e.kind)}</span><b class="num">${nn(e.play_date)}</b><span class="gd">(${dow(e.play_date)})</span>${e.tee_time ? `<span class="num">${esc(e.tee_time)}</span>` : ''}<span class="gt">${esc(evTitle(e))}</span><span class="gmy ${e.my || 'none'}">${e.my ? tt('my_' + e.my) : ''}</span></div>`).join('')}</div>` : `<div class="gnext none">${tt('noNextEv')}</div>`}
+      ${g.nexts.length ? `<div class="gnl">${g.nexts.map(e => `<div class="gne"><span class="kb ${e.kind}">${tt('kind_' + e.kind)}</span><b class="num">${nn(e.play_date)}</b><span class="gd">(${dow(e.play_date)})</span>${e.tee_time ? `<span class="num">${esc(e.tee_time)}</span>` : ''}<span class="gt">${esc(evTitle(e))}</span><span class="gmy ${e.my || 'none'}">${e.my ? tt('my_' + e.my) : ''}</span></div>`).join('')}</div>` : `<div class="gnext none">${tt('noNextEv')}</div>`}
     </div>`).join('')}</div>`
     : `<div class="estate"><div class="eicon">${ICON.group}</div><b>${tt('emptyGroupsT')}</b></div>`}
   ${gForm ? '' : `<div class="row gbtns gbtm">${btns}</div>`}`;
@@ -2681,7 +2870,7 @@ async function copyInvite() {
   try { await navigator.clipboard.writeText(code); toast(tt('codeCopied')); } catch (e) { prompt('', code); }
 }
 // v1.2.2 초대 링크 복사: 링크를 열면 로그인(또는 가입) 뒤 바로 이 모임 가입 화면이 떠요
-const inviteUrl = code => location.origin + location.pathname.replace(/index\.html$/, '') + '#join-' + code;
+const inviteUrl = code => location.origin + location.pathname.replace(/index\.html$/, '') + '?join=' + code;   // v1.2.4 #join- 대신 ?join= (카톡·리디렉트에서도 안 잘림)
 async function copyInviteLink() {
   const g = gState.group, url = inviteUrl(g.code), msg = tt('inviteMsg', g.name, url, g.code);
   try { await navigator.clipboard.writeText(msg); toast(tt('linkCopied')); } catch (e) { prompt('', url); }
@@ -2694,25 +2883,30 @@ function moveMonth(d) {
 }
 function pickDay(d) { gState.day = gState.day === d ? null : d; render(); }
 function calendarHTML() {
-  const [y, m] = gState.month.split('-').map(Number);
+  const marks = {};
+  gState.events.filter(e => ym(e.play_date) === gState.month).forEach(e => (marks[e.play_date] = marks[e.play_date] || []).push(e.kind));
+  return calGrid(gState.month, gState.day, marks, 'moveMonth', 'pickDay');
+}
+// v1.2.4 달력 공통: marks[날짜] = ['field'|'screen'...]. 오늘은 회색 네모, 필드는 초록, 스크린은 주황
+function calGrid(month, day, marks, moveFn, pickFn) {
+  const [y, m] = month.split('-').map(Number);
   const first = new Date(y, m - 1, 1).getDay(), days = new Date(y, m, 0).getDate(), t0 = today();
-  const evByDay = {};
-  gState.events.filter(e => ym(e.play_date) === gState.month).forEach(e => (evByDay[e.play_date] = evByDay[e.play_date] || []).push(e));
   const W = lang === 'ko' ? '일월화수목금토' : 'SMTWTFS';
   let cells = '';
   for (let i = 0; i < first; i++) cells += '<span class="cd blank"></span>';
   for (let d = 1; d <= days; d++) {
-    const ds = `${gState.month}-${String(d).padStart(2, '0')}`, evs = evByDay[ds] || [];
+    const ds = `${month}-${String(d).padStart(2, '0')}`, ks = marks[ds] || [];
     const wd = (first + d - 1) % 7;
-    cells += `<button class="cd ${evs.length ? 'hasev' + (evs.every(e => e.kind === 'screen') ? ' scr' : '') : ''} ${ds === t0 ? 'today' : ''} ${ds === gState.day ? 'sel' : ''} ${wd === 0 ? 'sun' : wd === 6 ? 'sat' : ''}" onclick="pickDay('${ds}')">
-      <span class="num">${d}</span><i>${evs.slice(0, 3).map(e => `<em class="${e.kind}"></em>`).join('')}</i></button>`;
+    cells += `<button class="cd ${ks.length ? 'hasev ' + (ks.every(k => k === 'screen') ? 'scr' : 'fld') : ''} ${ds === t0 ? 'today' : ''} ${ds === day ? 'sel' : ''} ${wd === 0 ? 'sun' : wd === 6 ? 'sat' : ''}" onclick="${pickFn}('${ds}')">
+      <span class="num">${d}</span><i>${ks.slice(0, 3).map(k => `<em class="${k}"></em>`).join('')}</i></button>`;
   }
   const title = lang === 'ko' ? `${y}년 ${m}월` : new Date(y, m - 1, 1).toLocaleString('en', { month: 'long', year: 'numeric' });
   return `<div class="card cal">
-    <div class="cal-h"><button class="cal-nav" onclick="moveMonth(-1)" aria-label="prev">‹</button><b>${title}</b><button class="cal-nav" onclick="moveMonth(1)" aria-label="next">›</button></div>
+    <div class="cal-h"><button class="cal-nav" onclick="${moveFn}(-1)" aria-label="prev">‹</button><b>${title}</b><button class="cal-nav" onclick="${moveFn}(1)" aria-label="next">›</button></div>
     <div class="cal-w">${[...W].map((w, i) => `<span class="${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${w}</span>`).join('')}</div>
     <div class="cal-g">${cells}</div></div>`;
 }
+const addMonth = (month, d) => { const [y, m] = month.split('-').map(Number), dt = new Date(y, m - 1 + d, 1); return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`; };
 function eventRowHTML(e) {
   const yes = gState.att.filter(a => a.event_id === e.id && a.status === 'yes').length;
   const mine = (gState.att.find(a => a.event_id === e.id && a.user_id === me.id) || {}).status;
@@ -2759,8 +2953,8 @@ function vGroup(gid) {
     const ms = [...gState.members].sort((a, b) => order[a.role] - order[b.role] || nameIn(gState.names, a.user_id).localeCompare(nameIn(gState.names, b.user_id)));
     const canRole = m => !gState.transfer && mgr && m.role !== 'owner' && m.user_id !== me.id;
     const canKick = m => mgr && m.role !== 'owner' && m.user_id !== me.id && !(myRole === 'admin' && m.role === 'admin');
-    return head + (gState.transfer ? `<div class="sec-h">${tt('makeOwnerPick')}</div>` : '') + `<div class="card list">${ms.map(m => `<div class="item ${canRole(m) ? 'tap' : ''}" ${canRole(m) ? `onclick="toggleRole('${esc(m.user_id)}')"` : ''}>${avatar(nameIn(gState.names, m.user_id))}<span class="grow"><b>${esc(nameIn(gState.names, m.user_id))}</b>${m.user_id === me.id ? ` <span class="meb">${tt('you')}</span>` : ''}</span>
-        <span class="badge role-${m.role}">${tt(m.role)}</span>
+    return head + (gState.transfer ? `<div class="sec-h">${tt('makeOwnerPick')}</div>` : mgr ? `<p class="hint">${tt('roleSegHint')}</p>` : '') + `<div class="card list">${ms.map(m => `<div class="item mrow">${avatar(nameIn(gState.names, m.user_id))}<span class="grow"><b>${esc(nameIn(gState.names, m.user_id))}</b>${m.user_id === me.id ? ` <span class="meb">${tt('you')}</span>` : ''}</span>
+        ${canRole(m) ? `<span class="seg rseg"><button class="${m.role === 'member' ? 'on' : ''}" onclick="setRole('${esc(m.user_id)}','member')">${tt('member')}</button><button class="${m.role === 'admin' ? 'on' : ''}" onclick="setRole('${esc(m.user_id)}','admin')">${tt('admin')}</button></span>` : `<span class="badge role-${m.role}">${tt(m.role)}</span>`}
         ${gState.transfer && myRole === 'owner' && m.user_id !== me.id ? `<button class="btn ghost sm" onclick="event.stopPropagation();transferOwner('${esc(m.user_id)}')">${tt('makeOwnerBtn')}</button>` : ''}
         ${!gState.transfer && canKick(m) ? `<button class="btn ghost sm" onclick="event.stopPropagation();removeMember('${esc(m.user_id)}')">${tt('removeMember')}</button>` : ''}</div>`).join('')}</div>
       ${gState.transfer ? `<button type="button" class="linkbtn" onclick="gState.transfer=false;render()">${tt('cancel')}</button>` : ''}`;
@@ -2796,6 +2990,7 @@ async function transferOwner(uidv) {
   try { await q(sb.rpc('transfer_group', { p_group: gState.id, p_user: uidv })); gState.transfer = false; gState.group = undefined; groupsCache = null; render(); } catch (e) { fail(e); }
 }
 async function setMaxMembers() {
+  try { await loadGroup(gState.id); } catch (e) { console.error(e); }
   const lim = PLAN_LIMIT[gState.group.ownerPlan] || 0, pn = PLAN_NAME[gState.group.ownerPlan]; if (!lim) return alert(tt('lockedOwnerFree'));
   const v = prompt(tt('maxQ', lim, pn), gState.group.max_members || ''); if (v == null) return;
   const n = v.trim() === '' ? null : parseInt(v, 10);
@@ -2931,7 +3126,8 @@ async function makeEvent(gid) {
 /* ---- 약속 상세 ---- */
 let evState = { id: null, ev: undefined, att: [], rounds: {}, names: {}, group: null, myRole: 'member' };
 const evSaveTimers = {}, evDirty = new Set();
-const evPending = () => evDirty.size > 0;
+let evInflight = 0;
+const evPending = () => evDirty.size > 0 || evInflight > 0;
 function evRoundFor(ev, holes18) {
   return { id: 'ev-' + ev.id, date: ev.play_date, source: 'event', eventId: ev.id, groupId: ev.group_id,
            cards: (ev.cards || []).map((c, ci) => ({ courseId: c.courseId, snap: c.snap, holes: Array.from({ length: 9 }, (_, i) => normHole(holes18?.[ci * 9 + i])) })) };
@@ -2953,14 +3149,16 @@ const evManager = () => ['owner', 'admin'].includes(evState.myRole);
 const canEditScore = u => u === me.id || evState.ev.host === me.id || evManager();
 function scheduleEvSave(u) {
   evDirty.add(u); evStatus('savingEv');
-  clearTimeout(evSaveTimers[u]); evSaveTimers[u] = setTimeout(() => flushEv(u), 900);
+  clearTimeout(evSaveTimers[u]); evSaveTimers[u] = setTimeout(() => flushEv(u), 250);   // v1.2.4 바로 서버로
 }
 async function flushEv(u) {
   if (!u || !evDirty.has(u)) return;
   clearTimeout(evSaveTimers[u]); evDirty.delete(u);
   const r = evState.rounds[u]; if (!r) return;
+  evInflight++;
   try { await q(sb.rpc('save_event_score', { p_event: evState.id, p_user: u, p_holes: flatHoles(r) })); evStatus(evDirty.size ? 'savingEv' : 'savedEv'); if (u === me.id) evRoundsStale = true; rankStale(); }
   catch (e) { evDirty.add(u); evStatus(''); fail(e); }
+  finally { evInflight--; }
 }
 let evCardsTimer = null;
 function saveEventCards() {
@@ -2968,7 +3166,7 @@ function saveEventCards() {
   evCardsTimer = setTimeout(async () => { try { await q(sb.from('events').update({ cards: evState.ev.cards }).eq('id', evState.id)); } catch (e) { fail(e); } }, 900);
 }
 function flushAllEv() { [...evDirty].forEach(u => flushEv(u)); }
-function evStatus(k) { const el = document.getElementById('ev-status'); if (el) el.textContent = k ? tt(k) : ''; if (k === 'savedEv' && isMobile()) toast(tt(k)); }
+function evStatus(k) { const el = document.getElementById('ev-status'); if (el) el.textContent = k ? tt(k) : ''; if (k === 'savedEv' && isMobile() && view.name !== 'evAll') toast(tt(k)); }
 function eventResultHTML() {
   const rows = Object.entries(evState.rounds).map(([u, r]) => ({ u, t: roundTotals(r), a: roundAgg(r), done: r.cards.every(cardDone) }));
   const done = rows.filter(x => x.done).sort((a, b) => a.t.strokes - b.t.strokes), wip = rows.filter(x => !x.done);
@@ -2999,7 +3197,9 @@ function vEvent(eid) {
   const yes = evState.att.filter(a => a.status === 'yes').map(a => a.user_id), no = evState.att.filter(a => a.status === 'no').map(a => a.user_id);
   const courseTxt = evCourse(ev);
   const cr = ev.kind === 'field' && ev.cards ? fmtCR(ev.cards.reduce((a, c) => a + cardRating(c), 0)) : '';
-  const foot = canDelete ? `<div class="card list" style="margin-top:28px"><div class="item tap danger-row" onclick="deleteEvent()"><span class="grow">${tt('deleteEvent')}</span></div></div>` : '';
+  const canEditEv = ev.host === me.id || evManager();
+  const foot = (canEditEv ? `<div class="card list" style="margin-top:28px"><div class="item tap" onclick="go('eventEdit','${esc(ev.id)}')"><span class="grow">${tt('editEvent')}</span><span class="chev">›</span></div>${canDelete ? `<div class="item tap danger-row" onclick="deleteEvent()"><span class="grow">${tt('deleteEvent')}</span></div>` : ''}</div>`
+    : canDelete ? `<div class="card list" style="margin-top:28px"><div class="item tap danger-row" onclick="deleteEvent()"><span class="grow">${tt('deleteEvent')}</span></div></div>` : '');
   let body = `<div class="row back"><button class="btn ghost sm" onclick="go('group','${esc(ev.group_id)}')">${tt('toGroup')}</button></div>
     <div class="card evhero">
       ${dateBlock(ev.play_date)}
@@ -3017,7 +3217,7 @@ function vEvent(eid) {
     </div>`;
   if (ev.kind !== 'field') return body + foot;
   if (!yes.length) return body + `<p class="hint">${tt('needAttendees')}</p>` + foot;
-  body += `<div class="sec-h">${tt('scoreList')}</div>
+  body += `<div class="sec-h">${tt('scoreList')}<span class="spacer"></span><button class="btn sm" onclick="go('evAll','${esc(ev.id)}')">${tt('teamBtn')}</button></div>
     <div class="card list">${yes.map(u => { const r = evState.rounds[u], t = roundTotals(r), done = r.cards.every(cardDone);
       return `<div class="item tap" onclick="go('evScore','${esc(ev.id)}|${esc(u)}')">${avatar(nameIn(evState.names, u))}<span class="grow"><b>${esc(nameIn(evState.names, u))}</b>${u === me.id ? ` <span class="meb">${tt('you')}</span>` : ''}</span>
         <span class="num pscore">${t.scored ? `${t.strokes}<small>${done ? fmtTot(t.rel) : t.scored + '/18'}</small>` : '<small>0/18</small>'}</span>${canEditScore(u) ? '<span class="chev">›</span>' : '<span class="chev">›</span>'}</div>`; }).join('')}</div>
@@ -3141,7 +3341,7 @@ async function removeFriend(id, isCancel) {
 }
 function statTiles(L) {
   const recent = L.slice(-20), tile = (k, v) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`;
-  return `<p class="hint">${tt('st_rounds', recent.length)}</p><div class="tiles">
+  return `<div class="tiles ftiles">
     ${tile(tt('st_avg'), recent.length ? (+RANK.avg.val(recent)).toFixed(1) : '-')}
     ${tile(tt('st_hcp'), (() => { const o = recent.filter(s => s.official); return o.length ? fmtHcp(RANK.hcp.val(o)) : '-'; })())}
     ${tile(tt('st_fw'), (() => { const v = RANK.fw.val(recent); return v == null ? '-' : RANK.fw.show(v); })())}
@@ -3303,7 +3503,7 @@ async function doAuth(e) {
   const cap = TURNSTILE_SITEKEY ? { captchaToken: capToken } : {};
   try {
     const { data, error } = authMode === 'up'
-      ? await sb.auth.signUp({ email, password, options: { data: { handle: document.getElementById('a-handle').value.trim() }, emailRedirectTo: location.origin + location.pathname + (pendingJoin ? '#join-' + pendingJoin : ''), ...cap } })
+      ? await sb.auth.signUp({ email, password, options: { data: { handle: document.getElementById('a-handle').value.trim(), ...(pendingJoin ? { join: pendingJoin } : {}) }, emailRedirectTo: location.origin + location.pathname, ...cap } })
       : await sb.auth.signInWithPassword({ email, password, options: cap });
     if (TURNSTILE_SITEKEY) resetCaptcha();
     if (error) { err.textContent = authErr(error); return; }
@@ -3353,23 +3553,275 @@ async function deleteAccount() {
 /* =========================================================
    시작
    ========================================================= */
-let pendingJoin = (location.hash.match(/^#join-([A-Za-z0-9]{6})$/) || [])[1] || null;
+let pendingJoin = (((location.search || '') + (location.hash || '')).match(/[?&#]join[-=]([A-Za-z0-9]{6})(?![A-Za-z0-9])/) || [])[1] || null;   // v1.2.4 ?join=코드 도 받기
+if (pendingJoin) pendingJoin = pendingJoin.toUpperCase();
+let joinFromMeta = false;
 // v1.2.1 초대 코드는 가입·메일 인증 사이에도 잊지 않게 저장 (7일)
 try { if (pendingJoin) localStorage.setItem('gm_join', JSON.stringify({ c: pendingJoin, t: Date.now() })); else { const j = JSON.parse(localStorage.getItem('gm_join') || 'null'); if (j && Date.now() - j.t < 7 * 864e5) pendingJoin = j.c; } } catch (e) {}
 let inviteName = null;
 if (pendingJoin && CLOUD) q(sb.rpc('group_name_by_code', { p_code: pendingJoin })).then(n => { inviteName = n || ''; render(); }).catch(() => { inviteName = ''; });
-const inviteStrip = () => pendingJoin && !me ? `<div class="invite-strip">${inviteName ? tt('invitedTo', esc(inviteName)) : tt('invitedCode')}</div>` : '';
+const inviteStrip = () => pendingJoin && !me ? `<div class="invite-strip tap" onclick="go('join')">${inviteName ? tt('invitedTo', esc(inviteName)) : tt('invitedCode')}</div>` : '';
 // v1.1.2 기록이 바뀌면 랭킹을 다시 불러오게
 function rankStale() { rState.sums = {}; fState.sums = null; fState.rows = null; if (gState) gState.sums = null; }
 function resetCaches() { rState = { ...rState, gid: null, sums: {}, names: {}, loading: {} }; groupsCache = null; gState = { ...gState, id: null, group: undefined, sums: null }; evState = { ...evState, id: null, ev: undefined }; fState = { ...fState, rows: null, sums: null }; evRoundsStale = true; }
 async function afterLogin() {
-  if (!pendingJoin || !me) return;
-  const code = pendingJoin.toUpperCase(); pendingJoin = null;
-  try { history.replaceState(null, '', location.pathname); localStorage.removeItem('gm_join'); } catch (e) {}
-  let gname = inviteName; if (gname == null) { try { gname = await q(sb.rpc('group_name_by_code', { p_code: code })); } catch (e) { gname = ''; } }
-  if (!await ask(gname ? tt('joinQName', gname) : tt('joinQ', code))) return;
-  try { const gid = await joinByCode(code); if (gid) { alert(tt('joined')); go('group', gid); } } catch (e) { fail(e); }
+  if (!me) return;
+  // v1.2.4 다른 브라우저에서 메일 인증을 해도: 가입할 때 계정에 적어 둔 초대 코드로 이어서
+  if (!pendingJoin) { try { const { data } = await sb.auth.getSession(); const mj = data?.session?.user?.user_metadata?.join; if (mj && /^[A-Za-z0-9]{6}$/.test(mj)) { pendingJoin = mj.toUpperCase(); joinFromMeta = true; } } catch (e) {} }
+  if (!pendingJoin) return;
+  if (inviteName == null) { try { inviteName = await q(sb.rpc('group_name_by_code', { p_code: pendingJoin })) || ''; } catch (e) { inviteName = ''; } }
+  go('join');
 }
+// v1.2.4 초대 받은 모임 가입 화면 (알림창 대신 화면으로: 어느 계정으로 들어가는지 보이게)
+const isKakao = () => /KAKAOTALK/i.test(navigator.userAgent || '');
+function openExternal() { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(inviteUrl(pendingJoin || '')); }
+async function clearJoin() {
+  pendingJoin = null; inviteName = null;
+  try { localStorage.removeItem('gm_join'); } catch (e) {}
+  if (joinFromMeta || me) { joinFromMeta = false; try { await sb.auth.updateUser({ data: { join: null } }); } catch (e) {} }
+}
+let joinBusy = false;
+async function doJoin() {
+  if (joinBusy || !pendingJoin) return; joinBusy = true; render();
+  const code = pendingJoin;
+  try { const gid = await joinByCode(code); if (gid) { await clearJoin(); toast(tt('joined')); gState.group = undefined; go('group', gid); } }
+  catch (e) { fail(e); } finally { joinBusy = false; if (view.name === 'join') render(); }
+}
+async function skipJoin() { await clearJoin(); go('menu'); }
+async function joinOtherAccount() { const c = pendingJoin; await signOut(); pendingJoin = c; try { localStorage.setItem('gm_join', JSON.stringify({ c, t: Date.now() })); } catch (e) {} goAuth('in'); }
+function vJoin() {
+  if (!pendingJoin) { setTimeout(() => go('menu'), 0); return ''; }
+  const name = inviteName ? `<b>'${esc(inviteName)}'</b>` : '';
+  const kakao = isKakao() ? `<div class="jn-kakao"><span>${tt('jn_kakao')}</span><button class="btn ghost sm" onclick="openExternal()">${tt('jn_external')}</button></div>` : '';
+  if (!me) return `<div class="card jn-card"><div class="jn-ico">⛳</div><h2>${name ? tt('jn_titleName', name) : tt('jn_title')}</h2>
+      <p class="hint">${tt('jn_needLogin')}</p>
+      <button class="btn block" onclick="goAuth('in')">${tt('signIn')}</button><button class="btn ghost block" onclick="goAuth('up')">${tt('guestSignUp')}</button>${kakao}</div>`;
+  const already = (groupsCache || []).find(g => (g.code || '').toUpperCase() === pendingJoin);
+  if (already) return `<div class="card jn-card"><div class="jn-ico">⛳</div><h2>${tt('jn_already', esc(already.name))}</h2>
+      <p class="hint">${tt('jn_as', esc(me.handle || ''))}</p>
+      <button class="btn block" onclick="clearJoin();go('group','${esc(already.id)}')">${tt('jn_goGroup')}</button>
+      <button class="linkbtn" onclick="joinOtherAccount()">${tt('jn_other')}</button></div>`;
+  if (groupsCache == null) loadGroups().then(() => { if (view.name === 'join') render(); }).catch(e => console.error(e));
+  return `<div class="card jn-card"><div class="jn-ico">⛳</div><h2>${name ? tt('jn_titleName', name) : tt('jn_title')}</h2>
+      <p class="hint">${tt('jn_as', esc(me.handle || ''))}</p>
+      <button class="btn block" ${joinBusy ? 'disabled' : ''} onclick="doJoin()">${tt('jn_join')}</button>
+      <button class="btn ghost block" onclick="skipJoin()">${tt('jn_later')}</button>
+      <button class="linkbtn" onclick="joinOtherAccount()">${tt('jn_other')}</button>${kakao}</div>`;
+}
+/* =========================================================
+   v1.2.4 화면 이동·앱 복귀마다 서버에서 새로 불러오기 + 실시간 반영
+   ========================================================= */
+let rtPending = false;   // 입력창이 열려 있어 미뤄 둔 화면 갱신
+const typing = () => { const a = document.activeElement; return !!a && ['INPUT', 'TEXTAREA', 'SELECT'].includes(a.tagName) && a.type !== 'button'; };
+function softRender(name, arg) {
+  if (view.name !== name || String(view.arg) !== String(arg)) return;
+  if (sheet || asheet || typing() || document.querySelector('.mdl')) { rtPending = true; return; }
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+}
+const evIdOf = a => String(a || '').split('|')[0];
+function refreshFor(name, arg, wake) {
+  if (!CLOUD || !me || !authReady) return;
+  const again = () => softRender(name, arg);
+  if (wake && ['menu', 'groups', 'rank'].includes(name) && groupsCache != null) loadGroups().then(again).catch(e => console.error(e));
+  if (name === 'menu') { if (fState.rows != null) loadFriends().then(again).catch(e => console.error(e)); if (!evRoundsStale) loadMyEventRounds().then(again).catch(e => console.error(e)); }
+  if (name === 'group' && gState.id === arg && gState.group) loadGroup(arg).then(again).catch(e => console.error(e));
+  if (['event', 'evScore', 'evAll', 'eventEdit'].includes(name) && name !== 'eventEdit' && evState.ev && evState.id === evIdOf(arg) && !evPending())
+    loadEvent(evState.id).then(() => { if (!evPending()) again(); }).catch(e => console.error(e));
+  if ((name === 'friends' || name === 'friend') && fState.rows != null) loadFriends().then(again).catch(e => console.error(e));
+  if ((name === 'home' || name === 'records') && !evRoundsStale) loadMyEventRounds().then(again).catch(e => console.error(e));
+}
+// 실시간: 약속 화면에서는 스코어·참석·약속, 모임 화면에서는 약속·모임원·모임 설정
+let rtCh = null, rtKey = null, rtTimer = null;
+function rtWatch() {
+  if (!CLOUD || !me || !sb.channel) return;
+  const eid = ['event', 'evScore', 'evAll'].includes(view.name) ? evIdOf(view.arg) : null;
+  const gid = view.name === 'group' ? view.arg : null;
+  const key = eid ? 'ev:' + eid : gid ? 'g:' + gid : null;
+  if (key === rtKey) return;
+  if (rtCh) { try { sb.removeChannel(rtCh); } catch (e) {} rtCh = null; }
+  clearInterval(rtTimer); rtTimer = null;
+  rtKey = key; if (!key) return;
+  try {
+    const ch = sb.channel('gm-' + key.replace(':', '-') + '-' + Math.random().toString(36).slice(2, 8));
+    if (eid) {
+      ch.on('postgres_changes', { event: '*', schema: 'public', table: 'event_scores', filter: 'event_id=eq.' + eid }, p => rtScore(eid, p))
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'event_attendance', filter: 'event_id=eq.' + eid }, () => rtEvent(eid))
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'events', filter: 'id=eq.' + eid }, () => rtEvent(eid));
+    } else {
+      ch.on('postgres_changes', { event: '*', schema: 'public', table: 'events', filter: 'group_id=eq.' + gid }, () => rtGroup(gid))
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'group_members', filter: 'group_id=eq.' + gid }, () => rtGroup(gid))
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'groups', filter: 'id=eq.' + gid }, () => rtGroup(gid));
+    }
+    ch.subscribe(); rtCh = ch;
+  } catch (e) { console.error(e); }
+  // 실시간이 막혀 있어도 약속 화면은 20초마다 한 번씩 새로
+  if (eid) rtTimer = setInterval(() => { if (!document.hidden && rtKey === 'ev:' + eid) rtEvent(eid); }, 20000);
+}
+let rtEvBusy = false;
+function rtEvent(eid) {
+  if (rtEvBusy || evState.id !== eid || !evState.ev || evPending()) return;
+  rtEvBusy = true;
+  const nm = view.name, a = view.arg;
+  loadEvent(eid).then(() => { if (!evPending()) softRender(nm, a); }).catch(e => console.error(e)).finally(() => { rtEvBusy = false; });
+}
+function rtScore(eid, p) {
+  if (evState.id !== eid || !evState.ev) return;
+  const row = p && p.new;
+  if (!row || !row.user_id || !evState.rounds[row.user_id]) return rtEvent(eid);
+  if (evDirty.has(row.user_id) || evInflight) return;   // 내가 고치는 중인 사람은 건드리지 않음
+  evState.rounds[row.user_id] = evRoundFor(evState.ev, row.holes);
+  rankStale();
+  if (view.name === 'evAll' && !asheet) { drawAllTables(); return; }
+  if (view.name === 'evAll' && asheet) { drawAllTables(); drawAllSheet(); return; }
+  softRender(view.name, view.arg);
+}
+function rtGroup(gid) {
+  if (gState.id !== gid || !gState.group) return;
+  loadGroup(gid).then(() => softRender('group', gid)).catch(e => console.error(e));
+}
+
+/* ---- 모임원 ↔ 관리자 (세그먼트) ---- */
+async function setRole(uidv, to) {
+  const m = gState.members.find(x => x.user_id === uidv); if (!m || m.role === to) return;
+  const prev = m.role; m.role = to; render();
+  try { await q(sb.rpc('set_member_role', { p_group: gState.id, p_user: uidv, p_role: to })); toast(tt('roleChanged', nameIn(gState.names, uidv), tt(to))); groupsCache = null; }
+  catch (e) { m.role = prev; render(); fail(e); }
+}
+
+/* ---- 간략 · 상세 · 모든 팀원 ---- */
+let lastEvUser = {};
+function setScView(m) {
+  if (m === 'team') { if (view.name === 'evScore') { const [eid, u] = String(view.arg).split('|'); lastEvUser[eid] = u; go('evAll', eid); } return; }
+  if (view.name === 'evAll') { const eid = view.arg; scMode = m; try { localStorage.setItem('gm_scmode', m); } catch (e) {} go('evScore', eid + '|' + (lastEvUser[eid] || me.id)); return; }
+  setScMode(m);
+}
+
+/* ---- 모든 팀원: 캐디 태블릿처럼 4명 스코어를 한 표로, 홀을 누르면 한 번에 입력 ---- */
+let asheet = null;   // { eid, h: 0~17 }
+const PL = ['A', 'B', 'C', 'D'];
+function evPlayers() { return evState.att.filter(a => a.status === 'yes').map(a => a.user_id).filter(u => evState.rounds[u]).slice(0, 4); }
+function allTablesHTML() {
+  const ev = evState.ev, ps = evPlayers(), r0 = evState.rounds[ps[0]];
+  if (!r0) return '';
+  return r0.cards.map((c, ci) => {
+    const pars = c.snap.holes.map(h => +h.par), parT = pars.reduce((a, b) => a + b, 0);
+    const head = `<tr class="th"><th class="nm">${ci === 0 ? tt('front') : tt('back')}</th>${pars.map((_, i) => `<th class="tap" onclick="openAll(${ci * 9 + i})">${ci * 9 + i + 1}</th>`).join('')}<th class="tt">${tt('sumShort')}</th></tr>
+      <tr class="tp"><td class="nm">PAR</td>${pars.map((p, i) => `<td class="tap" onclick="openAll(${ci * 9 + i})">${p}</td>`).join('')}<td class="tt">${parT}</td></tr>`;
+    const rows = ps.map((u, k) => {
+      const cd = evState.rounds[u].cards[ci]; let tot = 0, n = 0;
+      const cells = cd.holes.map((h, i) => { if (h.score != null) { tot += pars[i] + h.score; n++; } return `<td class="tap ${asheet && asheet.h === ci * 9 + i ? 'cur' : ''}" onclick="openAll(${ci * 9 + i})">${h.score == null ? '' : `<span class="sv ${scMark(h.score)}">${pars[i] + h.score}</span>`}</td>`; }).join('');
+      return `<tr class="${u === me.id ? 'me' : ''}"><td class="nm"><i>${PL[k]}</i>${esc(nameIn(evState.names, u))}</td>${cells}<td class="tt">${n ? tot : ''}</td></tr>`;
+    }).join('');
+    return `<div class="card tsc-card"><div class="tsc-t"><b>${esc(c.snap.club)} ${esc(c.snap.nine)}</b><span class="hint" style="margin:0">PAR ${parT}</span></div><div class="tsc-wrap"><table class="tsc">${head}${rows}</table></div></div>`;
+  }).join('');
+}
+function allTotalsHTML() {
+  return `<div class="tsc-sum">${evPlayers().map((u, k) => { const t = roundTotals(evState.rounds[u]); return `<span class="${u === me.id ? 'me' : ''}"><i>${PL[k]}</i>${esc(nameIn(evState.names, u))} <b class="num">${t.scored ? t.strokes : '-'}</b>${t.scored ? `<small class="num">${fmtTot(t.rel)}</small>` : ''}</span>`; }).join('')}</div>`;
+}
+function drawAllTables() { const el = document.getElementById('tsc-all'); if (el) el.innerHTML = allTotalsHTML() + allTablesHTML(); }
+function vEvAll(eid) {
+  if (!needEvent(eid, 'evAll', eid)) return `<div class="empty">${tt('loading')}</div>`;
+  const ev = evState.ev;
+  if (!ev || ev.kind !== 'field') return `<div class="empty">${tt('notFound')}</div>`;
+  const ps = evPlayers();
+  const back = `<div class="row back"><button class="btn ghost sm" onclick="closeAll();flushAllEv();go('event','${esc(eid)}')">${tt('toEvent')}</button><span class="spacer"></span><span class="hint" id="ev-status" style="margin:0"></span></div>`;
+  if (!ps.length) return back + `<p class="hint">${tt('needAttendees')}</p>`;
+  const canAny = ps.some(canEditScore);
+  return back + `<h2>${tt('teamH')}</h2>
+    <div class="hint" style="margin:-8px 0 10px">${esc(evTitle(ev))} · <span class="num">${esc(fmtD(ev.play_date))}</span> (${dow(ev.play_date)})${canAny ? ' · ' + tt('teamTap') : ''}</div>
+    <div id="tsc-all">${allTotalsHTML()}${allTablesHTML()}</div>`;
+}
+function openAll(h) {
+  if (!evPlayers().some(canEditScore)) return toast(tt('readOnly'));
+  asheet = { eid: evState.id, h }; drawAllSheet(); drawAllTables();
+}
+function closeAll() {
+  asheet = null; document.getElementById('asheet')?.remove(); document.body.classList.remove('sheet-open'); drawAllTables();
+  if (rtPending) { rtPending = false; if (!sheet) setTimeout(() => softRender(view.name, view.arg), 0); }
+}
+function drawAllSheet() {
+  if (!asheet || evState.id !== asheet.eid || !evState.ev) return closeAll();
+  const ps = evPlayers(), ci = asheet.h < 9 ? 0 : 1, hi = asheet.h % 9;
+  const r0 = evState.rounds[ps[0]]; if (!r0 || !r0.cards[ci]) return closeAll();
+  const p = +r0.cards[ci].snap.holes[hi].par;
+  let el = document.getElementById('asheet'); const first = !el;
+  if (!el) { el = document.createElement('div'); el.id = 'asheet'; document.body.appendChild(el); document.body.classList.add('sheet-open'); }
+  const nm = v => p + v === 1 ? (lang === 'ko' ? '홀인원' : 'Ace') : (SC_NAME[lang][String(v)] || fmtRel(v));
+  const rows = ps.map((u, k) => {
+    const h = evState.rounds[u].cards[ci].holes[hi], ok = canEditScore(u), v = h.score;
+    return `<div class="as-row ${u === me.id ? 'me' : ''}"><span class="as-nm"><i>${PL[k]}</i>${esc(nameIn(evState.names, u))}</span>
+      <button class="as-b" ${ok ? '' : 'disabled'} onclick="allStep('${esc(u)}',-1)" aria-label="-1">−</button>
+      <button class="as-v ${v == null ? 'none' : scMark(v)}" ${ok ? '' : 'disabled'} onclick="allSet('${esc(u)}',${v === 0 ? 'null' : 0})">${v == null ? `<b class="num">-</b><small>${tt('tapPar')}</small>` : `<b class="num">${p + v}</b><small>${esc(nm(v))}</small>`}</button>
+      <button class="as-b" ${ok ? '' : 'disabled'} onclick="allStep('${esc(u)}',1)" aria-label="+1">＋</button></div>`;
+  }).join('');
+  const isFirst = asheet.h === 0, isLast = asheet.h === r0.cards.length * 9 - 1;
+  el.innerHTML = `<div class="sh-bg" onclick="closeAll()"></div>
+  <div class="sh ${first ? 'enter' : ''}" role="dialog">
+    <div class="sh-h"><div>${lang === 'en' ? `<span>Hole </span><b class="num">${asheet.h + 1}</b>` : `<b class="num">${asheet.h + 1}</b><span>${tt('holeN')}</span>`} · PAR <b class="num">${p}</b></div>
+      <button class="sh-x" onclick="closeAll()" aria-label="close">✕</button></div>
+    <div class="as-list">${rows}</div>
+    <div class="sh-f">
+      <button class="btn ghost" ${isFirst ? 'disabled' : ''} onclick="allMove(-1)">← ${tt('prevHole')}</button>
+      ${isLast ? `<button class="btn" onclick="closeAll()">${tt('done')}</button>` : `<button class="btn" onclick="allMove(1)">${tt('nextHole')} →</button>`}
+    </div>
+  </div>`;
+}
+function allHole(u) { const ci = asheet.h < 9 ? 0 : 1; return { h: evState.rounds[u].cards[ci].holes[asheet.h % 9], p: +evState.rounds[u].cards[ci].snap.holes[asheet.h % 9].par }; }
+function allSet(u, v) {
+  if (!asheet || !canEditScore(u) || !evState.rounds[u]) return;
+  const { h, p } = allHole(u);
+  if (v != null) v = Math.max(Math.max(1 - p, -4), Math.min(12, v));
+  h.score = v; if (v == null) { h.putts = null; }
+  scheduleEvSave(u); drawAllSheet(); drawAllTables();
+}
+function allStep(u, d) { if (!asheet || !evState.rounds[u]) return; const { h } = allHole(u); allSet(u, h.score == null ? d : h.score + d); }
+function allMove(d) {
+  if (!asheet) return; const n = (evState.rounds[evPlayers()[0]]?.cards.length || 2) * 9;
+  asheet.h = Math.max(0, Math.min(n - 1, asheet.h + d)); drawAllSheet(); drawAllTables();
+}
+
+/* ---- 약속 수정 (약속장·관리자) ---- */
+let evEdit = { id: null, course: false };
+function vEventEdit(eid) {
+  if (!needEvent(eid, 'eventEdit', eid)) return `<div class="empty">${tt('loading')}</div>`;
+  const ev = evState.ev;
+  if (!ev) return `<div class="empty">${tt('notFound')}</div>`;
+  if (!(ev.host === me.id || evManager())) return `<div class="empty">${tt('err_not_allowed')}</div>`;
+  if (evEdit.id !== eid) evEdit = { id: eid, course: false };
+  const hasScores = Object.values(evState.rounds).some(r => r.cards.some(c => c.holes.some(h => h.score != null)));
+  const [hh, mm] = (ev.tee_time || '').split(':');
+  const opt = (n, cur) => [...Array(n).keys()].map(v => { const s2 = String(v).padStart(2, '0'); return `<option value="${s2}" ${cur === s2 ? 'selected' : ''}>${s2}</option>`; }).join('');
+  return `<div class="row back"><button class="btn ghost sm" onclick="go('event','${esc(eid)}')">${tt('toEvent')}</button></div>
+  <h2>${tt('editEventH')}</h2>
+  <div class="card">
+    <label class="f">${tt('eventKind')}</label><div><span class="kb ${ev.kind}">${tt('kind_' + ev.kind)}</span></div>
+    <label class="f">${tt('eventTitle')}</label><input type="text" id="ev-title" maxlength="60" value="${esc(ev.title || '')}" placeholder="${esc(tt('eventTitlePh'))}">
+    <div class="two" style="gap:10px">
+      <div><label class="f">${tt('eventDate')}</label><input type="date" id="ev-date" value="${esc(ev.play_date)}"></div>
+      <div><label class="f">${tt('eventTime')}</label><div class="tsel"><select id="ev-hh"><option value="">${tt('noTime')}</option>${opt(24, hh || null)}</select><b>:</b><select id="ev-mm">${opt(60, mm || '00')}</select></div></div>
+    </div>
+    ${ev.kind === 'screen' ? `<label class="f">${tt('evPlace')}</label><input type="text" id="ev-place" maxlength="60" value="${esc(ev.place || '')}" placeholder="${esc(tt('evPlacePh'))}">` : ''}
+    ${ev.kind === 'field' ? `<label class="f">${tt('evCourseNow')}</label><div class="hint" style="margin:0 0 6px">${esc(evCourse(ev))}</div>
+      ${hasScores ? `<p class="hint">${tt('evCourseLocked')}</p>` : evEdit.course ? `<div id="pk-wrap">${coursePickHTML()}</div>` : `<button type="button" class="btn ghost sm" onclick="evEdit.course=true;render()">${tt('evCourseChange')}</button>`}` : ''}
+    ${formFoot(`<button class="btn block" id="ev-save" onclick="saveEventEdit('${esc(eid)}')">${tt('save')}</button>`, `go('event','${esc(eid)}')`)}
+  </div>`;
+}
+async function saveEventEdit(eid) {
+  const btn = document.getElementById('ev-save'); btn.disabled = true;
+  const ev = evState.ev;
+  try {
+    const hh = document.getElementById('ev-hh').value;
+    const row = { title: document.getElementById('ev-title').value.trim(), play_date: document.getElementById('ev-date').value || ev.play_date,
+                  tee_time: hh ? hh + ':' + document.getElementById('ev-mm').value : '' };
+    if (ev.kind === 'screen') row.place = (document.getElementById('ev-place')?.value || '').trim();
+    if (ev.kind === 'field' && evEdit.course) { const pc = pickedCards(); if (!pc) { btn.disabled = false; return alert(tt('needCourse')); } row.cards = pc; }
+    await q(sb.from('events').update(row).eq('id', eid));
+    evEdit = { id: null, course: false }; evState.ev = undefined; gState.group = undefined; evRoundsStale = true; groupsCache = null;
+    if (row.play_date) gState.month = ym(row.play_date);
+    toast(tt('evSaved')); go('event', eid);
+  } catch (e) { btn.disabled = false; fail(e); }
+}
+
 document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });   // v1.2.1 iOS 화면 확대 막기
 render();
 if (CLOUD) {
@@ -3378,7 +3830,7 @@ if (CLOUD) {
     try { await loadAccount(); } catch (e) { console.error(e); alert(tt('offline') + '\n\n[' + (e?.code || '') + '] ' + (e?.message || e)); }
     authReady = true;
     if (LINK_ERR) { try { history.replaceState(null, '', location.pathname); } catch (e) {} authMode = 'reset'; go('account'); toast(tt(LINK_ERR), true); }
-    else if (recovering) go('newpw'); else render();
+    else if (recovering) go('newpw'); else if (pendingJoin && !me) go('join'); else render();
     afterLogin();
   })();
   sb.auth.onAuthStateChange(evt => {
@@ -3390,7 +3842,7 @@ if (CLOUD) {
       try { await loadAccount(); } catch (e) { console.error(e); alert(tt('offline') + '\n\n[' + (e?.code || '') + '] ' + (e?.message || e)); }
       if (me && me.id !== wasId) resetCaches();
       authReady = true;
-      if (evt === 'SIGNED_IN' && recovering) go('newpw'); else if (evt === 'SIGNED_IN' && view.name === 'account') go('groups'); else render();
+      if (evt === 'SIGNED_IN' && recovering) go('newpw'); else if (evt === 'SIGNED_IN' && view.name === 'account' && !pendingJoin) go('groups'); else render();
       afterLogin();
     }, 0);
   });
