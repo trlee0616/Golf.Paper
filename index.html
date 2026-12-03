@@ -5,13 +5,13 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Golf.MOIM · 골프 모임 약속·스코어·랭킹</title>
 <meta name="description" content="골프 모임(동아리·친구) 약속 잡기, 18홀 스코어 기록, 핸디캡 계산, 모임 랭킹까지 한 곳에서. 무료로 시작하는 골프 모임 앱 Golf.MOIM">
 <meta name="keywords" content="골프모임,골프 모임 앱,골프 동아리,골프 스코어 기록,골프 핸디캡,골프 랭킹,Golf.MOIM">
 <link rel="canonical" href="https://golfmoim.app/">
 <meta name="naver-site-verification" content="88df89e8538af0b3f79c688dd17a79e433c7fe97" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Golf.MOIM","alternateName":"골프모임","url":"https://golfmoim.app/","applicationCategory":"SportsApplication","operatingSystem":"Web, iOS, Android","inLanguage":"ko","description":"골프 모임 약속·스코어·핸디캡·랭킹 관리 앱","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Golf.MOIM","alternateName":"골프모임","url":"https://golfmoim.app/","applicationCategory":"SportsApplication","operatingSystem":"Web","inLanguage":"ko","description":"골프 모임 약속·스코어·핸디캡·랭킹 관리 앱","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Golf.MOIM">
 <meta property="og:title" content="Golf.MOIM · 골프 모임">
@@ -220,7 +220,7 @@ table.edit input{padding:6px 4px;text-align:center;font-size:14px}
 .toolbar.selmode{background:#fffaf0;border-color:#f3cf6a}
 .listzone{border-top:2px solid var(--line);margin-top:16px;padding-top:2px}
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media all{.cgrid{grid-template-columns:1fr}}
+@media all{.cgrid{grid-template-columns:minmax(0,1fr)}}
 .ccard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
 .ccard:hover{border-color:#9bbca7}
 .ccard.sel{border:2px solid var(--gold);background:#fffaf0;padding:11px 13px}
@@ -939,6 +939,18 @@ main#app.pg-fwd{animation:pgFwd .22s ease-out}
 main#app.pg-back{animation:pgBack .22s ease-out}
 main#app.pg-fade{animation:pgFade .2s ease-out}
 @media (prefers-reduced-motion:reduce){main#app.pg-fwd,main#app.pg-back,main#app.pg-fade{animation:none}}
+/* ===== v1.2.1 ===== */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:820px){input,select,textarea{font-size:16px}}
+.ghero-top h2{min-width:0;overflow-wrap:anywhere}
+.sm-g b,.gcard b,.item .grow b{min-width:0;overflow-wrap:anywhere}
+.invite-strip{background:#E8F3EE;color:#0F3B2E;border:1px solid #BFDCCF;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin:0 0 12px}
+.invite-strip b{color:#0F3B2E}
+.pitch3{display:grid;gap:10px;margin-top:4px}
+.pitch3 .ps{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;gap:12px;align-items:flex-start}
+.pitch3 .ps i{flex:0 0 28px;height:28px;border-radius:50%;background:var(--dk);color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.pitch3 .ps b{display:block;font-size:15px;margin-bottom:2px}
+.pitch3 .ps span{font-size:13.5px;color:#5d6862;line-height:1.5}
 /* ===== v1.2 모임 랭킹 탭 ===== */
 .rank-pick{width:100%;margin:0 0 10px;font-weight:700}
 .rank-one{margin:0 0 10px;font-size:15px}
@@ -995,7 +1007,7 @@ main#app.pg-fade{animation:pgFade .2s ease-out}
 .adm-sub{color:var(--dk);font-weight:600}
 </style>
 </head>
-<body spellcheck="false"><noscript><h1>Golf.MOIM · 골프 모임 앱</h1><p>골프 모임(동아리·친구·직장 모임)의 라운드 약속을 잡고, 18홀 스코어를 기록하고, 핸디캡과 모임 랭킹을 확인하는 골프 모임 앱입니다. 모임 참가와 기록은 무료예요.</p><ul><li>모임 만들기와 초대 코드</li><li>필드·스크린 약속과 참석 관리</li><li>홀별 스코어카드와 기록 통계</li><li>대한골프협회 코스레이팅 기반 핸디캡</li><li>모임·친구·세계 랭킹</li></ul></noscript>
+<body spellcheck="false"><noscript><h1>Golf.MOIM · 골프 모임 앱</h1><p>골프 모임(동아리·친구·직장 모임)의 라운드 약속을 잡고, 18홀 스코어를 기록하고, 핸디캡과 모임 랭킹을 확인하는 골프 모임 앱입니다. 모임 참가와 기록은 무료예요.</p><ul><li>모임 만들기와 초대 코드</li><li>필드·스크린 약속과 참석 관리</li><li>홀별 스코어카드와 기록 통계</li><li>대한골프협회 코스레이팅 기반 핸디캡</li><li>모임 랭킹·친구 랭킹</li></ul></noscript>
 <header class="top">
   <div class="topbar"><div class="wrap">
     <span class="sstat" id="sstat"></span>
@@ -1061,7 +1073,6 @@ ko: {
   shotStats:'샷 지표', m_fw:'페어웨이 적중률', m_gir:'GIR', m_putts:'퍼트 수 (18홀)',
   noData:'아직 데이터가 없어요.', avg:'평균', hcp:'핸디캡', best:'베스트', noRec:'기록 없음', recentN:'최근 {0}라운드',
   coursesH:'골프장', tabOfficial:'공식', tabMine:'직접 추가', addCourseBtn:'＋ 골프장 추가', exportCourses:'⬇ 내보내기', importCourses:'⬆ 불러오기',
-  officialHint:'운영자가 등록한 골프장이에요. 공식 골프장에서 친 라운드만 세계 랭킹에 들어가요.',
   mineHint:'목록에 없는 골프장은 여기서 직접 추가하세요. 내 기록과 친구·그룹 랭킹에 쓰이고, 내보내기 파일로 친구와 공유할 수 있어요.',
   courseSub:'파 {0} · {1}{2} · 기록 {3}번', edit:'수정', noMine:'직접 추가한 골프장이 없어요.',
   nothingToExport:'내보낼 골프장이 없어요.', importedCourses:'골프장 {0}개를 추가했어요.', skippedCourses:' (이미 있는 {0}개는 건너뜀)', notCourseFile:'골프장 파일이 아니에요',
@@ -1078,7 +1089,7 @@ ko: {
   saving:'저장 중…', saved:'저장됨', saveFail:'저장 실패 · 다시 시도 중', leaveQ:'아직 저장 중이에요.',
   loginNeeded:'라운드를 기록하려면 로그인하세요. 기록은 계정에 저장돼서 휴대폰·컴퓨터 어디서든 이어서 쓸 수 있어요.', goLogin:'로그인 / 회원가입',
   uploadLocalQ:'이 브라우저에 저장된 기록(골프장 {0}개, 라운드 {1}개)이 있어요. 내 계정으로 옮길까요?',
-  rankH:'랭킹', world:'세계', friends:'친구', group:'그룹', country:'국가', allCountries:'전체 국가', chooseGroup:'그룹', metric:'항목',
+  rankH:'랭킹', friends:'친구', group:'그룹', chooseGroup:'그룹', metric:'항목',
   mt_avg:'평균 스코어', mt_hcp:'핸디캡', mt_fw:'페어웨이 안착률', mt_gir:'GIR', mt_putts:'퍼팅 수', mt_best:'베스트 스코어',
   colRecent:'최근 20라운드',
   player:'플레이어', you:'나', loading:'불러오는 중…',
@@ -1108,7 +1119,6 @@ en: {
   shotStats:'Shot stats', m_fw:'Fairways hit', m_gir:'Greens in regulation', m_putts:'Putts (per 18)',
   noData:'No data yet.', avg:'Avg', hcp:'Handicap', best:'Best', noRec:'not recorded', recentN:'Last {0} rounds',
   coursesH:'Courses', tabOfficial:'Official', tabMine:'My courses', addCourseBtn:'＋ Add course', exportCourses:'⬇ Export', importCourses:'⬆ Import',
-  officialHint:'Courses added by Golf.MOIM. Only rounds on official courses count toward the world ranking.',
   mineHint:'Course not listed? Add it here. Your own courses count for your stats and friend/group rankings, and you can share them with an export file.',
   courseSub:'Par {0} · {1} {2} · played {3}×', edit:'Edit', noMine:'You haven’t added any courses yet.',
   nothingToExport:'No courses to export.', importedCourses:'Added {0} courses.', skippedCourses:' (skipped {0} already in your list)', notCourseFile:'This isn’t a course file',
@@ -1125,7 +1135,7 @@ en: {
   saving:'Saving…', saved:'Saved', saveFail:'Save failed · retrying', leaveQ:'Still saving.',
   loginNeeded:'Sign in to record rounds. Everything is saved to your account, so you can pick up on any phone or computer.', goLogin:'Sign in / Create account',
   uploadLocalQ:'This browser has saved data ({0} courses, {1} rounds). Move it into your account?',
-  rankH:'Rankings', world:'World', friends:'Friends', group:'Group', country:'Country', allCountries:'All countries', chooseGroup:'Group', metric:'Rank by',
+  rankH:'Rankings', friends:'Friends', group:'Group', chooseGroup:'Group', metric:'Rank by',
   mt_avg:'Scoring average', mt_hcp:'Handicap', mt_fw:'Fairways hit', mt_gir:'GIR', mt_putts:'Putts', mt_best:'Best score',
   colRecent:'Last 20 rounds',
   player:'Player', you:'you', loading:'Loading…',
@@ -1240,7 +1250,7 @@ Object.assign(I18N.en, {
   hcpNote:'Handicap = average over course rating of the best 8 of the last 20 official-course rounds (top 40% if fewer than 20)'
 });
 Object.assign(I18N.ko, {   // v0.0.2
-  nav_rank:'랭킹', tab_rank:'랭킹', menu_groups:'약속 잡고 함께 치기', menu_home:'내 라운드와 통계', menu_friends:'친구와 기록 비교', menu_rank:'세계 랭킹',
+  nav_rank:'랭킹', tab_rank:'랭킹', menu_groups:'약속 잡고 함께 치기', menu_home:'내 라운드와 통계', menu_friends:'친구와 기록 비교',
   accessInfo:'요금제<br>· <b>Free</b> — 계정, 클라우드 저장, 내 기록, 친구<br>· <b>Basic</b> 월 1,900원 — 모임 접속 + 4명 모임 (모임원 모두 필요, 가입 후 3개월 무료)<br>· <b>Plus</b> 월 4,900원 — 모임 10명<br>· <b>Pro</b> 월 9,900원 — 모임 30명<br>· <b>Max</b> 월 14,900원 — 모임 200명<br>(Plus·Pro·Max는 모임장만 결제)',
   maxPh:'최대 인원 {0}명', maxLabel:'최대 인원', maxQ:'최대 인원을 입력해 주세요 ({1} 요금제: 2~{0}명, 비우면 {0}명)', maxBad:'{1} 요금제는 최대 {0}명까지예요. 2~{0} 사이로 적어 주세요.',
   admin:'관리자', owner:'모임장', member:'모임원', roleToAdminQ:'{0}님을 관리자로 바꿀까요?', roleToMemberQ:'{0}님을 모임원으로 바꿀까요?',
@@ -1248,8 +1258,6 @@ Object.assign(I18N.ko, {   // v0.0.2
   inviteText:"[Golf.MOIM] '{0}' 모임에 초대해요! 초대 코드: {1}", codeCopied:'초대 코드와 링크를 복사했어요. 카톡방에 붙여 넣어 보내 주세요.',
   calNoEvMonth:'이 달에는 약속이 없어요', calNoEvDay:'이 날은 약속이 없어요',
   scoreList:'스코어', tapToEnter:'이름을 누르면 입력해요', toEvent:'← 약속', scoreOf:'{0} 스코어', colFw:'페어웨이', colPutts:'퍼트',
-  worldH:'세계 랭킹', worldInfo:'세계 랭킹은 참여한 골퍼의 <b>공식 골프장</b> 라운드로만 계산해요 (최근 20라운드, 1라운드부터 표시). 참여 여부는 내 계정에서 바꿀 수 있어요.',
-  worldOffNote:'지금 세계 랭킹에 참여하지 않고 있어요. 내 계정에서 켤 수 있어요.', worldLabel:'세계 랭킹', worldOn:'참여', worldOffOpt:'참여 안 함',
   handleRule:'골퍼 이름은 2주에 한 번 바꿀 수 있어요.', handleNext:'다음 변경 가능일: {0}', err_handle_cooldown:'골퍼 이름은 2주에 한 번만 바꿀 수 있어요.',
   deleteAccount:'회원 탈퇴', deleteAccountQ:'정말 탈퇴할까요?\n내 기록과 내가 모임장인 모임이 모두 지워지고 되돌릴 수 없어요.', deleteAccountQ2:'마지막 확인이에요. 탈퇴할까요?', deleted:'탈퇴했어요. 그동안 이용해 주셔서 감사합니다.',
   show:'보기', addFriendPh:'친구 코드/골퍼 이름', scOff:'공식 코스만', colRecent:'최근 3라운드',
@@ -1258,7 +1266,7 @@ Object.assign(I18N.ko, {   // v0.0.2
   emptyGroupsT:'아직 모임이 없어요', emptyEvT:'아직 약속이 없어요'
 });
 Object.assign(I18N.en, {   // v0.0.2
-  nav_rank:'Rankings', tab_rank:'Rank', menu_groups:'Tee times with your group', menu_home:'Your rounds & stats', menu_friends:'Compare with friends', menu_rank:'World rankings',
+  nav_rank:'Rankings', tab_rank:'Rank', menu_groups:'Tee times with your group', menu_home:'Your rounds & stats', menu_friends:'Compare with friends',
   accessInfo:'Plans<br>· <b>Free</b> — account, cloud save, rounds, friends<br>· <b>Basic</b> ₩1,900/mo — group access + groups of 4 (every member needs it; first 3 months free)<br>· <b>Plus</b> ₩4,900/mo — groups of 10<br>· <b>Pro</b> ₩9,900/mo — groups of 30<br>· <b>Max</b> ₩14,900/mo — groups of 200<br>(Plus/Pro/Max paid by the organizer)',
   maxPh:'Max {0} members', maxLabel:'Max members', maxQ:'Max members ({1} plan: 2–{0}, blank = {0})', maxBad:'The {1} plan allows up to {0} members. Use 2–{0}.',
   admin:'Admin', owner:'Organizer', member:'Member', roleToAdminQ:'Make {0} an admin?', roleToMemberQ:'Make {0} a regular member?',
@@ -1266,8 +1274,6 @@ Object.assign(I18N.en, {   // v0.0.2
   inviteText:"[Golf.MOIM] Join '{0}'! Invite code: {1}", codeCopied:'Invite code and link copied. Paste them into your group chat.',
   calNoEvMonth:'No tee times this month', calNoEvDay:'No tee times on this day',
   scoreList:'Scores', tapToEnter:'Tap a name to enter', toEvent:'← Tee time', scoreOf:'{0}’s card', colFw:'Fairways', colPutts:'Putts',
-  worldH:'World rankings', worldInfo:'World rankings use <b>official-course</b> rounds of golfers who opted in (last 20 rounds, shown from the first). Change it in your account.',
-  worldOffNote:'You are not in the world rankings. Turn it on in your account.', worldLabel:'World rankings', worldOn:'Join', worldOffOpt:'Don’t join',
   handleRule:'You can change your golfer name once every 2 weeks.', handleNext:'Next change possible: {0}', err_handle_cooldown:'Golfer names can be changed once every 2 weeks.',
   deleteAccount:'Delete account', deleteAccountQ:'Delete your account?\nYour rounds and the groups you organize will be deleted for good.', deleteAccountQ2:'Last check — delete your account?', deleted:'Your account was deleted. Thanks for playing with us.',
   show:'Show', addFriendPh:'Friend code / golfer name', scOff:'Official courses only', colRecent:'Last 3 rounds',
@@ -1292,7 +1298,7 @@ Object.assign(I18N.en, {   // v0.2.0
   cancel:'Cancel', makeOwner:'Hand over group', makeOwnerBtn:'Hand over', makeOwnerPick:'Tap [Hand over] next to the new organizer.', makeOwnerQ:'Hand over the group to {0}? You become an admin and the member limit follows {0}\'s plan.',
 });
 Object.assign(I18N.ko, {   // v0.1.1
-  sm_hello:'{0}님, 반가워요', sm_next:'다음 약속', sm_noGroups:'아직 모임이 없어요', sm_groupsN:'내 모임', sm_rounds:'라운드', sm_avg5:'최근 5회 평균', sm_last:'최근 {0}', sm_noRounds:'아직 기록한 라운드가 없어요', sm_friends:'친구', sm_pending:'받은 요청', sm_myRank:'내 순위', sm_players:'참여 골퍼', sm_rankOff:'세계 랭킹에 참여하지 않고 있어요', sm_rankNone:'라운드를 기록하면 순위가 생겨요',
+  sm_hello:'{0}님, 반가워요', sm_next:'다음 약속', sm_noGroups:'아직 모임이 없어요', sm_groupsN:'내 모임', sm_rounds:'라운드', sm_avg5:'최근 5회 평균', sm_last:'최근 {0}', sm_noRounds:'아직 기록한 라운드가 없어요', sm_friends:'친구', sm_pending:'받은 요청', sm_myRank:'내 순위', sm_players:'참여 골퍼', sm_rankNone:'라운드를 기록하면 순위가 생겨요',
 });
 Object.assign(I18N.ko, {   // v0.1.0
   pkOfficial:'공식 골프장', pkMine:'내 골프장', noMineYet:'직접 추가한 골프장이 없어요. 기록 › 골프장에서 추가할 수 있어요.', swapNines:'전반/후반 바꾸기', slope:'슬로프',
@@ -1302,7 +1308,7 @@ Object.assign(I18N.ko, {   // v0.1.0
   parSaved:'{0} 홀별 파를 저장했어요. 다음부터 모두에게 그대로 나와요.', grpOfficial:'공식 골프장 (대한골프협회)'
 });
 Object.assign(I18N.en, {   // v0.1.1
-  sm_hello:'Hi, {0}', sm_next:'Next tee time', sm_noGroups:'No groups yet', sm_groupsN:'Groups', sm_rounds:'Rounds', sm_avg5:'Last 5 avg', sm_last:'Last {0}', sm_noRounds:'No rounds yet', sm_friends:'Friends', sm_pending:'Requests', sm_myRank:'My rank', sm_players:'Golfers', sm_rankOff:'You are not in the world rankings', sm_rankNone:'Log a round to get ranked',
+  sm_hello:'Hi, {0}', sm_next:'Next tee time', sm_noGroups:'No groups yet', sm_groupsN:'Groups', sm_rounds:'Rounds', sm_avg5:'Last 5 avg', sm_last:'Last {0}', sm_noRounds:'No rounds yet', sm_friends:'Friends', sm_pending:'Requests', sm_myRank:'My rank', sm_players:'Golfers', sm_rankNone:'Log a round to get ranked',
 });
 Object.assign(I18N.en, {   // v0.1.0
   pkOfficial:'Official courses', pkMine:'My courses', noMineYet:'No custom courses yet. Add one in Rounds › Courses.', swapNines:'Swap nines', slope:'Slope',
@@ -1345,7 +1351,7 @@ Object.assign(I18N.ko, {   // v1.0.3
   lockedOwnerFree:'Free 요금제로는 모임을 운영할 수 없어 잠겼어요. 요금제를 올리거나 모임장을 넘기면 다시 열려요.',
   lockedMember:'모임 인원이 모임장 요금제보다 많아 잠겼어요. 지난 기록은 볼 수 있어요.',
   makeOwnerPick:'넘길 사람을 골라 주세요', kickQ:'{0}님을 불참으로 바꿀까요?', memberCanCreate:'모임원도 약속 만들기',
-  colRecent:'최근 기록', worldInfo:'공식 골프장 라운드만 계산해요. 최근 20라운드 기준이에요.',
+  colRecent:'최근 기록',
   groupRankInfo:'평균은 모든 약속, 핸디캡은 공식 골프장 약속만으로 계산해요. 최근 20라운드 기준이에요.',
   rkHcp:'핸디캡', addFriendPh:'친구 코드 또는 닉네임', fr_not_found:'해당 친구 코드나 닉네임이 없어요.', mt_putts:'퍼트',
   err_handle_cooldown:'닉네임은 2주에 한 번만 바꿀 수 있어요.', sm_players:'참여 인원',
@@ -1359,7 +1365,7 @@ Object.assign(I18N.en, {   // v1.0.3
   lockedOwnerFree:'The Free plan can’t run a group, so it is locked. Upgrade or hand over ownership to unlock.',
   lockedMember:'This group is over the organizer’s plan limit and is locked. Past records stay visible.',
   makeOwnerPick:'Pick the new organizer', kickQ:'Mark {0} as not attending?', memberCanCreate:'Members can create tee times',
-  colRecent:'Recent', worldInfo:'Official-course rounds only, last 20 rounds.',
+  colRecent:'Recent',
   groupRankInfo:'Averages use all tee times; handicap uses official courses only. Last 20 rounds.',
   rkHcp:'Handicap', addFriendPh:'Friend code or nickname', fr_not_found:'No matching friend code or nickname.', mt_putts:'Putts',
   err_handle_cooldown:'You can change your nickname once every 2 weeks.', sm_players:'Players',
@@ -1414,6 +1420,32 @@ Object.assign(I18N.en, {   // v1.1.0
   adm_search:'Email or nickname', adm_find:'Search', adm_none:'No members found', adm_planSet:'Plan', adm_until:'Until (empty = no end)',
   adm_apply:'Apply', adm_owned:'{0} groups', adm_rounds:'{0} rounds', adm_noLimit:'No end date', adm_recent:'Latest 50 sign-ups',
   st_users:'Users', st_new7:'New (7 days)', st_groups:'Groups', st_events:'Tee times this month', st_roundsM:'Rounds this month', st_notices:'Notices', st_plans:'Users by plan',
+});
+Object.assign(I18N.ko, {   // v1.2.1
+  invitedTo:'⛳ <b>\'{0}\'</b> 모임에 초대받았어요. 가입하거나 로그인하면 바로 참여할 수 있어요.', invitedCode:'⛳ 모임 초대를 받았어요. 가입하거나 로그인하면 바로 참여할 수 있어요.',
+  joinQName:'\'{0}\' 모임에 가입할까요?',
+  pitch1T:'약속 잡기', pitch1D:'필드·스크린 약속을 만들고, 모임원이 참석/불참을 바로 표시해요.',
+  pitch2T:'18홀 스코어 기록', pitch2D:'각자 입력하거나 약속장이 한 번에 입력해요. 끝나면 결과표가 바로 나와요.',
+  pitch3T:'모임 랭킹', pitch3D:'평균 스코어, 공식 핸디캡, 베스트로 모임 안 순위를 확인해요.',
+  betaGuest:'🎉 <b>모임 참가와 기록은 누구나 무료</b>예요. 지금은 베타 기간이라 모임을 만들 수 있는 <b>Basic 요금제도 무료</b>로 드려요.',
+  err_bad_handle_chars:'닉네임은 한글, 영문, 숫자, _ . - 만 쓸 수 있어요.', err_bad_score:'점수나 퍼트 값이 올바르지 않아요.', err_bad_cards:'코스 정보가 올바르지 않아요.',
+  err_too_long:'입력한 내용이 너무 길어요.', err_too_many:'오늘은 약속을 더 만들 수 없어요. 내일 다시 시도해 주세요.', err_too_big:'기록 데이터가 너무 커요.',
+  mineHint:'목록에 없는 골프장은 여기서 직접 추가하세요. 내 기록과 친구·모임 랭킹에 쓰이고, 내보내기 파일로 친구와 나눌 수 있어요.',
+});
+Object.assign(I18N.en, {   // v1.2.1
+  invitedTo:'⛳ You\'ve been invited to <b>\'{0}\'</b>. Sign up or sign in to join right away.', invitedCode:'⛳ You\'ve been invited to a group. Sign up or sign in to join right away.',
+  joinQName:'Join \'{0}\'?',
+  pitch1T:'Plan tee times', pitch1D:'Create course or screen tee times; members mark going / not going in one tap.',
+  pitch2T:'Log 18-hole scores', pitch2D:'Everyone enters their own, or the host enters all. Results appear right away.',
+  pitch3T:'Group rankings', pitch3D:'See where you stand by average, official handicap and best score.',
+  betaGuest:'🎉 <b>Joining groups and logging scores is free for everyone.</b> During the beta, the <b>Basic plan</b> (to create groups) is free too.',
+  err_bad_handle_chars:'Nicknames can use Korean, English letters, numbers and _ . - only.', err_bad_score:'A score or putt value is out of range.', err_bad_cards:'The course data is invalid.',
+  err_too_long:'That entry is too long.', err_too_many:'You can\'t create more tee times today. Please try again tomorrow.', err_too_big:'Your data is too large.',
+  mineHint:'Course not listed? Add it here. Your own courses count for your stats and friend/group rankings, and you can share them with an export file.',
+  accessInfo:'Plans<br>· <b>Free</b> — join groups, log tee-time scores, view rankings and add up to 30 friends; 3 personal rounds · 3 custom courses<br>· <b>Basic</b> ₩1,900/mo — create up to 3 groups of 10, unlimited rounds<br>· <b>Plus</b> ₩4,900/mo — 3 groups of 30<br>· <b>Pro</b> ₩9,900/mo — 3 groups of 100<br>· <b>Max</b> ₩14,900/mo — 5 groups of 200<br>Only the group organizer needs a plan.',
+  fieldInfo:'A course tee time is one foursome (up to 4 players). For more players, create one per foursome.',
+  resetSent:'Email sent. Check your inbox (and spam).', linkExpired:'This link has expired. Please request a new email.', linkBad:'This link is invalid. Please request a new email.',
+  ms_hcp:'Handicap', tab_account:'Account', sm_groupsN:'My groups',
 });
 let lang = (() => { try { return localStorage.getItem('yb.lang'); } catch (e) { return null; } })()
   || ((navigator.language || '').toLowerCase().startsWith('en') ? 'en' : 'ko');
@@ -1539,7 +1571,7 @@ async function syncSummaries() {
 
 /* ---- 서버 읽기 도우미 ---- */
 async function q(p) { const r = await p; if (r.error) throw r.error; return r.data; }
-const ERR_KEYS = ['handle_cooldown', 'bad_handle', 'bad_max', 'has_score', 'need_plan', 'no_access', 'group_full', 'event_full', 'owner_cannot_leave', 'not_allowed', 'not_attending', 'group_quota', 'free_rounds', 'free_courses', 'free_friends'];
+const ERR_KEYS = ['handle_cooldown', 'bad_handle_chars', 'bad_handle', 'bad_max', 'bad_score', 'bad_cards', 'too_long', 'too_many', 'too_big', 'has_score', 'need_plan', 'no_access', 'group_full', 'event_full', 'owner_cannot_leave', 'not_allowed', 'not_attending', 'group_quota', 'free_rounds', 'free_courses', 'free_friends'];
 function errMsg(e) { const m = String(e?.message || e || ''); const k = ERR_KEYS.find(x => m.includes(x)); return k ? tt('err_' + k) : tt('offline'); }
 function fail(e) { console.error(e); const m = errMsg(e); alert(m === tt('offline') ? m + '\n\n[' + (e?.code || '') + '] ' + (e?.message || e) : m); }
 
@@ -1565,7 +1597,7 @@ async function loadAccount() {
   if (!session) { me = null; db = emptyDb(); synced = {}; myEventRounds = []; return; }
   if (me && me.id === session.user.id) return;
   const p = await q(sb.rpc('my_profile').maybeSingle());
-  me = { world_rank: true, ...(p || { id: session.user.id, handle: '', visibility: 'all', plan: 'free', friend_code: '' }), email: session.user.email };
+  me = { ...(p || { id: session.user.id, handle: '', visibility: 'all', plan: 'free', friend_code: '' }), email: session.user.email };
   const b = await q(sb.from('books').select('data').eq('user_id', me.id).maybeSingle());
   const s = await q(sb.from('round_summaries').select('*').eq('user_id', me.id).eq('source', 'personal'));
   synced = {}; s.forEach(x => synced[x.round_id] = x);
@@ -1656,7 +1688,7 @@ const ICON = {
 };
 const avatar = n => `<span class="av">${esc(String(n || '?').trim().slice(0, 1).toUpperCase())}</span>`;
 const nn = d => d ? d.slice(5, 10).replace('-', '/') : '';   // 날짜는 항상 06/16 형식
-const ordinal = n => { const t = n % 100; return n + (t >= 11 && t <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); };
+const ordinal = n => { if (lang === 'ko') return n + '위'; const t = n % 100; return n + (t >= 11 && t <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); };
 const topBar = (items, cur, fn) => `<div class="gtabbar n${items.length}">${items.map(([v, l, ic]) => `<button class="${cur === v ? 'on' : ''}" onclick="${fn}('${v}')">${ic}<span>${l}</span></button>`).join('')}</div>`;
 function dateBlock(d) {
   const dt = new Date(d + 'T00:00:00');
@@ -1671,7 +1703,8 @@ async function copyText(v, msg) { try { await navigator.clipboard.writeText(v); 
 let view = { name: CLOUD ? 'menu' : 'home' };
 function go(name, arg) { if (name !== 'courses') exportSel = null;
   const prev = view;
-  if (name === 'menu' && CLOUD && me && groupsCache != null && !menuLoading) loadGroups().then(() => { if (view.name === 'menu') render(); }).catch(e => console.error(e)); view = { name, arg }; render(); window.scrollTo(0, 0); const a = document.getElementById('app'); if (a) a.scrollTop = 0;
+  if (name === 'menu' && CLOUD && me && groupsCache != null && !menuLoading) loadGroups().then(() => { if (view.name === 'menu') render(); }).catch(e => console.error(e)); view = { name, arg }; render();
+  if ((name === 'groups' || name === 'rank') && CLOUD && me && groupsCache != null) loadGroups().then(() => { if (view.name === name) render(); }).catch(e => console.error(e)); window.scrollTo(0, 0); const a = document.getElementById('app'); if (a) a.scrollTop = 0;
   if (a && (prev.name !== name || prev.arg !== arg)) pageAnim(a, prev.name, name); }
 // v1.1.1 화면 전환: 깊이가 깊어지면 오른쪽에서, 얕아지면 왼쪽에서, 같은 깊이(탭 이동)는 살짝 페이드
 function pageDepth(n) { return n === 'menu' ? 0 : ['groups', 'home', 'records', 'courses', 'friends', 'rank', 'account'].includes(n) ? 1 : 2; }
@@ -1731,8 +1764,11 @@ const vNeedServer = () => `<h2>${tt('nav_' + NAV_MAP[view.name])}${info('localNo
 function vPromo() { return `<div class="row back"><button class="btn ghost sm" onclick="go('account')">← ${tt('accountH')}</button></div><h2>${tt('eventsH')}</h2><div class="card empty">${tt('noEvents2')}</div>`; }
 // 첫 화면: 모임 · 기록 · 친구 · 랭킹 (2×2)
 function vMenu() {
-  if (CLOUD && !me) {   // 로그인 전: 같은 모양, 값은 전부 -
-    const st = (v, l) => `<div class="sm-st"><b class="num">${v}</b><span>${l}</span></div>`;
+  if (CLOUD && !me) {   // v1.2.1 로그인 전: 초대 안내 + 3단계 소개
+    const step = (n, k) => `<div class="ps"><i>${n}</i><div><b>${tt('pitch' + n + 'T')}</b><span>${tt('pitch' + n + 'D')}</span></div></div>`;
+    return `${noticeBox()}<div class="sm-hello"><b>${tt('sm_login')}</b></div>${inviteStrip()}<div class="beta-strip">${tt('betaGuest')}</div>
+    <div class="guest-cta"><button class="btn block" onclick="goAuth('in')">${tt('signIn')}</button><button class="btn ghost block" onclick="goAuth('up')">${tt('guestSignUp')}</button></div>
+    <div class="pitch3">${step(1)}${step(2)}${step(3)}</div>`;
     const ko = lang === 'ko';
     const card = (n, body) => `<button class="scard s-${n}" onclick="goAuth('in')"><div class="sc-h"><span class="sc-ico">${TAB_ICONS[n]}</span><b>${tt('tab_' + n)}</b><span class="spacer"></span><span class="chev">›</span></div><div class="sc-b">${body}</div></button>`;
     return `${noticeBox()}<div class="sm-hello"><b>${tt('sm_login')}</b></div><div class="beta-strip">${tt('betaGuest')}</div>
@@ -2434,7 +2470,10 @@ function importData(file) {
       if (!Array.isArray(d.courses) || !Array.isArray(d.rounds)) throw new Error(tt('notBackup'));
       if (!await ask(tt('importQ', d.courses.length, d.rounds.length))) return;
       // 골프장·라운드만 가져오기 (같은 브라우저에 있는 예전 연습 기록은 그대로 둠)
-      db = CLOUD ? onlyRounds(d) : { ...db, ...onlyRounds(d) };
+      const clean = onlyRounds(d), idMap = {};   // v1.2.1 파일 안의 id는 믿지 않고 새로 만들어요
+      clean.courses = (clean.courses || []).map(c => { const nid = uid(); idMap[c.id] = nid; return { ...c, id: nid }; });
+      clean.rounds = (clean.rounds || []).map(r => ({ ...r, id: uid(), cards: (r.cards || []).map(c => ({ ...c, courseId: idMap[c.courseId] || (isOfficialId(String(c.courseId)) ? String(c.courseId) : uid()) })) }));
+      db = CLOUD ? clean : { ...db, ...clean };
       migrate(); save(); if (CLOUD) flushSave(); go('home');
     } catch (e) { alert(tt('importFail') + e.message); }
   };
@@ -2744,7 +2783,7 @@ async function removeMember(uidv) {
 }
 async function leaveGroup() {
   if (!await ask(tt('leaveGroupQ'))) return;
-  try { await q(sb.rpc('leave_group', { p_group: gState.id })); groupsCache = null; go('groups'); } catch (e) { fail(e); }
+  try { await q(sb.rpc('leave_group', { p_group: gState.id })); groupsCache = null; evRoundsStale = true; rState.sums = {}; go('groups'); } catch (e) { fail(e); }
 }
 async function deleteGroup() {
   if (!await ask(tt('deleteGroupQ'))) return;
@@ -2938,7 +2977,7 @@ function vEvent(eid) {
       <div class="grow">
         <div class="evt"><span class="kb ${ev.kind}">${tt('kind_' + ev.kind)}</span></div>
         <h2>${esc(evTitle(ev))}</h2>
-        <div class="evmeta">${ev.tee_time ? `<span>${ICON.clock}<span class="num">${esc(ev.tee_time)}</span></span>` : ''}${courseTxt && ev.title ? `<span>${ICON.flag}${esc(courseTxt)}</span>` : ''}${ev.place && ev.title ? `<span>${ICON.flag}${esc(ev.place)}</span>` : ''}<span>${ICON.user}${tt('host')} ${esc(nameIn(evState.names, ev.host))}</span></div>
+        <div class="evmeta">${ev.tee_time ? `<span>${ICON.clock}<span class="num">${esc(ev.tee_time)}</span></span>` : ''}${courseTxt && courseTxt !== evTitle(ev) ? `<span>${ICON.flag}${esc(courseTxt)}</span>` : ''}${ev.place && ev.title ? `<span>${ICON.flag}${esc(ev.place)}</span>` : ''}<span>${ICON.user}${tt('host')} ${esc(nameIn(evState.names, ev.host))}</span></div>
       </div>
     </div>
     <div class="sec-h">${tt('attendH')}<span class="cnt">${ev.kind === 'field' ? yes.length + '/4' : yes.length}</span></div>
@@ -2988,7 +3027,6 @@ async function deleteEvent() {
 /* =========================================================
    랭킹 (세계 랭킹: 참여한 골퍼의 공식 골프장 라운드)
    ========================================================= */
-let wState = { rows: null, metric: 'avg' };   // (v1.2: 세계 랭킹 없앰, 캐시 비우기용으로만 남김)
 // v1.2 랭킹 탭 = 모임 랭킹. 모임이 여럿이면 위에서 고르기
 let rState = { gid: null, metric: 'avg', sums: {}, names: {}, loading: {} };
 const RANK_GID_KEY = 'gm_rank_gid';
@@ -3075,7 +3113,7 @@ async function removeFriend(id, isCancel) {
 function statTiles(L) {
   const recent = L.slice(-20), tile = (k, v) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`;
   return `<p class="hint">${tt('st_rounds', recent.length)}</p><div class="tiles">
-    ${tile(tt('st_avg'), recent.length ? fmt1(RANK.avg.val(recent)) : '-')}
+    ${tile(tt('st_avg'), recent.length ? (+RANK.avg.val(recent)).toFixed(1) : '-')}
     ${tile(tt('st_hcp'), (() => { const o = recent.filter(s => s.official); return o.length ? fmtHcp(RANK.hcp.val(o)) : '-'; })())}
     ${tile(tt('st_fw'), (() => { const v = RANK.fw.val(recent); return v == null ? '-' : RANK.fw.show(v); })())}
     ${tile(tt('st_gir'), (() => { const v = RANK.gir.val(recent); return v == null ? '-' : RANK.gir.show(v); })())}
@@ -3104,12 +3142,9 @@ function vFriend(id) {
    ========================================================= */
 let authMode = 'in';
 function goAuth(m) { authMode = m; go('account'); }
-let accWorld = null;
-function pickWorld(v) { accWorld = v === '1'; document.querySelectorAll('#p-world button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
 function vAccount() {
   if (!CLOUD) return `<h2>${authMode === 'up' ? tt('signUp') : tt('signIn')}${info('localNote')}</h2><div class="card empty">${tt('comingOnline')}</div>`;
   if (!me) return vAuthForm();
-  accWorld = me.world_rank !== false;
   const next = me.handle_changed_at ? new Date(new Date(me.handle_changed_at).getTime() + 14 * 864e5) : null;
   const locked = next && next > new Date();
   return `<h2>${tt('accountH')}</h2>
@@ -3232,13 +3267,14 @@ async function doAuth(e) {
   e.preventDefault();
   const btn = document.getElementById('a-btn'), err = document.getElementById('a-err'); btn.disabled = true; err.textContent = '';
   if (authMode === 'up' && /admin/i.test(document.getElementById('a-handle').value)) { err.textContent = tt('err_bad_handle'); btn.disabled = false; return; }
+  if (authMode === 'up' && !/^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9_.-]+$/.test(document.getElementById('a-handle').value.trim())) { err.textContent = tt('err_bad_handle_chars'); btn.disabled = false; return; }
   let email = document.getElementById('a-email').value.trim();
   const password = document.getElementById('a-pass').value;
   if (TURNSTILE_SITEKEY && !capToken) { err.textContent = tt('capNeed'); btn.disabled = false; return; }
   const cap = TURNSTILE_SITEKEY ? { captchaToken: capToken } : {};
   try {
     const { data, error } = authMode === 'up'
-      ? await sb.auth.signUp({ email, password, options: { data: { handle: document.getElementById('a-handle').value.trim() }, ...cap } })
+      ? await sb.auth.signUp({ email, password, options: { data: { handle: document.getElementById('a-handle').value.trim() }, emailRedirectTo: location.origin + location.pathname + (pendingJoin ? '#join-' + pendingJoin : ''), ...cap } })
       : await sb.auth.signInWithPassword({ email, password, options: cap });
     if (TURNSTILE_SITEKEY) resetCaptcha();
     if (error) { err.textContent = authErr(error); return; }
@@ -3251,11 +3287,12 @@ async function saveProfile(e) {
   e.preventDefault();
   const handle = document.getElementById('p-handle').value.trim(), visibility = document.getElementById('p-vis').value;
   if (handle !== me.handle && /admin/i.test(handle)) { document.getElementById('p-err').textContent = tt('err_bad_handle'); return; }
+  if (handle !== me.handle && !/^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9_.-]+$/.test(handle)) { document.getElementById('p-err').textContent = tt('err_bad_handle_chars'); return; }
   const upd = { visibility }; if (handle !== me.handle) upd.handle = handle;
   const r = await sb.from('profiles').update(upd).eq('id', me.id);
   if (r.error) {
     const m = String(r.error.message || '');
-    document.getElementById('p-err').textContent = r.error.code === '23505' ? tt('handleTaken') : m.includes('handle_cooldown') ? tt('err_handle_cooldown') : tt('offline');
+    document.getElementById('p-err').textContent = r.error.code === '23505' ? tt('handleTaken') : m.includes('handle_cooldown') ? tt('err_handle_cooldown') : m.includes('bad_handle_chars') ? tt('err_bad_handle_chars') : m.includes('bad_handle') ? tt('err_bad_handle') : tt('offline');
     return;
   }
   me = { ...me, ...upd, handle_changed_at: upd.handle ? new Date().toISOString() : me.handle_changed_at };
@@ -3288,16 +3325,23 @@ async function deleteAccount() {
    시작
    ========================================================= */
 let pendingJoin = (location.hash.match(/^#join-([A-Za-z0-9]{6})$/) || [])[1] || null;
+// v1.2.1 초대 코드는 가입·메일 인증 사이에도 잊지 않게 저장 (7일)
+try { if (pendingJoin) localStorage.setItem('gm_join', JSON.stringify({ c: pendingJoin, t: Date.now() })); else { const j = JSON.parse(localStorage.getItem('gm_join') || 'null'); if (j && Date.now() - j.t < 7 * 864e5) pendingJoin = j.c; } } catch (e) {}
+let inviteName = null;
+if (pendingJoin && CLOUD) q(sb.rpc('group_name_by_code', { p_code: pendingJoin })).then(n => { inviteName = n || ''; render(); }).catch(() => { inviteName = ''; });
+const inviteStrip = () => pendingJoin && !me ? `<div class="invite-strip">${inviteName ? tt('invitedTo', esc(inviteName)) : tt('invitedCode')}</div>` : '';
 // v1.1.2 기록이 바뀌면 랭킹을 다시 불러오게
-function rankStale() { wState.rows = null; rState.sums = {}; fState.sums = null; fState.rows = null; if (gState) gState.sums = null; }
-function resetCaches() { wState.rows = null; rState = { ...rState, gid: null, sums: {}, names: {}, loading: {} }; groupsCache = null; gState = { ...gState, id: null, group: undefined, sums: null }; evState = { ...evState, id: null, ev: undefined }; fState = { ...fState, rows: null, sums: null }; evRoundsStale = true; }
+function rankStale() { rState.sums = {}; fState.sums = null; fState.rows = null; if (gState) gState.sums = null; }
+function resetCaches() { rState = { ...rState, gid: null, sums: {}, names: {}, loading: {} }; groupsCache = null; gState = { ...gState, id: null, group: undefined, sums: null }; evState = { ...evState, id: null, ev: undefined }; fState = { ...fState, rows: null, sums: null }; evRoundsStale = true; }
 async function afterLogin() {
   if (!pendingJoin || !me) return;
   const code = pendingJoin.toUpperCase(); pendingJoin = null;
-  try { history.replaceState(null, '', location.pathname); } catch (e) {}
-  if (!await ask(tt('joinQ', code))) return;
+  try { history.replaceState(null, '', location.pathname); localStorage.removeItem('gm_join'); } catch (e) {}
+  let gname = inviteName; if (gname == null) { try { gname = await q(sb.rpc('group_name_by_code', { p_code: code })); } catch (e) { gname = ''; } }
+  if (!await ask(gname ? tt('joinQName', gname) : tt('joinQ', code))) return;
   try { const gid = await joinByCode(code); if (gid) { alert(tt('joined')); go('group', gid); } } catch (e) { fail(e); }
 }
+document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });   // v1.2.1 iOS 화면 확대 막기
 render();
 if (CLOUD) {
   (async () => {
@@ -3448,7 +3492,7 @@ function admNoticeHTML() {
       <input type="text" id="nt-title" maxlength="80" placeholder="${esc(tt('adm_ntTitle'))}" value="${esc(e?.title || '')}">
       <textarea id="nt-body" maxlength="3000" rows="6" placeholder="${esc(tt('adm_ntBody'))}">${esc(e?.body || '')}</textarea>
       <div class="adm-pinrow" id="adm-pin"><span class="grow">${tt('adm_pin')}</span>${swHTML(adm.pin, 'admPin')}</div>
-      ${formFoot(`<button class="btn block" ${adm.busy ? 'disabled' : ''}>${tt(e ? 'adm_update' : 'adm_post')}</button>`, e ? 'admEditNotice(null)' : '')}</form>`;
+      ${e ? formFoot(`<button class="btn block" ${adm.busy ? 'disabled' : ''}>${tt('adm_update')}</button>`, 'admEditNotice(null)') : `<div class="ffoot"><button class="btn block" ${adm.busy ? 'disabled' : ''}>${tt('adm_post')}</button></div>`}</form>`;
   const list = notices == null ? `<div class="empty">${tt('loading')}</div>` : !notices.length ? `<div class="card empty">${tt('ntcNone')}</div>`
     : `<div class="card list">${notices.map(n => `<div class="item adm-nt"><span class="grow">${n.pinned ? `<span class="badge plain">${tt('pinB')}</span> ` : ''}<b>${esc(n.title)}</b><small class="num">${fmtD(localYmd(n.created_at))}</small></span>
         <button class="btn ghost sm" onclick="admEditNotice('${esc(n.id)}')">${tt('adm_edit')}</button><button class="btn ghost sm danger" onclick="admDelNotice('${esc(n.id)}')">${tt('adm_del')}</button></div>`).join('')}</div>`;
