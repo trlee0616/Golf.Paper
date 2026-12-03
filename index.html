@@ -638,7 +638,11 @@ body.orange{}
 .ghero-top h2{margin:0;font-size:22px;margin-right:2px}
 .ghero-top .codechip{margin-left:auto;height:34px;padding:0 10px;font-size:13px}
 .ghero-top .codechip b{font-size:14px}
-.ghero-top .linkchip{margin-left:0;font-weight:600}
+.ghero-top .pchip{margin-left:auto}
+.ghero-acts{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ghero-acts .codechip{height:34px;padding:0 10px;font-size:13px}
+.ghero-acts .codechip b{font-size:14px}
+.ghero-acts .linkchip{font-weight:600}
 .invcard .invcode{margin-top:8px}
 /* 달력 */
 .cal{padding:12px 12px 8px}
@@ -2729,6 +2733,7 @@ function vGroup(gid) {
   const head = `<div class="row back"><button class="btn ghost sm" onclick="go('groups')">← ${tt('groupsH')}</button></div>
   <div class="ghero"><div class="ghero-top">
     <h2>${esc(g.name)}</h2><span class="pchip">${PLAN_NAME[g.ownerPlan]} · <span class="num">${capTxt(gState.members.length, g)}</span></span>
+  </div><div class="ghero-acts">
     <button class="codechip" onclick="copyInvite()" title="${esc(tt('copyCode'))}"><small>${tt('inviteCode')}</small> <b class="num">${esc(g.code)}</b> ⧉</button>
     <button class="codechip linkchip" onclick="copyInviteLink()" title="${esc(tt('linkBtnT'))}">${tt('linkBtn')}</button>
   </div></div>
