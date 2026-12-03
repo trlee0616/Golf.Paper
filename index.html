@@ -638,6 +638,8 @@ body.orange{}
 .ghero-top h2{margin:0;font-size:22px;margin-right:2px}
 .ghero-top .codechip{margin-left:auto;height:34px;padding:0 10px;font-size:13px}
 .ghero-top .codechip b{font-size:14px}
+.ghero-top .linkchip{margin-left:0;font-weight:600}
+.invcard .invcode{margin-top:8px}
 /* 달력 */
 .cal{padding:12px 12px 8px}
 .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
@@ -1446,6 +1448,16 @@ Object.assign(I18N.en, {   // v1.2.1
   fieldInfo:'A course tee time is one foursome (up to 4 players). For more players, create one per foursome.',
   resetSent:'Email sent. Check your inbox (and spam).', linkExpired:'This link has expired. Please request a new email.', linkBad:'This link is invalid. Please request a new email.',
   ms_hcp:'Handicap', tab_account:'Account', sm_groupsN:'My groups',
+});
+Object.assign(I18N.ko, {   // v1.2.2
+  linkBtn:'🔗 초대 링크', linkBtnT:'초대 링크 복사',
+  linkCopied:'초대 링크를 복사했어요. 카톡방에 붙여 넣어 보내 주세요.',
+  inviteMsg:"[Golf.MOIM] '{0}' 모임에 초대해요! 아래 링크를 누르면 바로 가입할 수 있어요.\n{1}\n(초대 코드: {2})",
+});
+Object.assign(I18N.en, {   // v1.2.2
+  linkBtn:'🔗 Invite link', linkBtnT:'Copy invite link',
+  linkCopied:'Invite link copied. Paste it into your group chat.',
+  inviteMsg:"[Golf.MOIM] Join '{0}'! Tap the link below to join right away.\n{1}\n(Invite code: {2})",
 });
 let lang = (() => { try { return localStorage.getItem('yb.lang'); } catch (e) { return null; } })()
   || ((navigator.language || '').toLowerCase().startsWith('en') ? 'en' : 'ko');
@@ -2659,6 +2671,12 @@ async function copyInvite() {
   const code = gState.group.code;
   try { await navigator.clipboard.writeText(code); toast(tt('codeCopied')); } catch (e) { prompt('', code); }
 }
+// v1.2.2 초대 링크 복사: 링크를 열면 로그인(또는 가입) 뒤 바로 이 모임 가입 화면이 떠요
+const inviteUrl = code => location.origin + location.pathname.replace(/index\.html$/, '') + '#join-' + code;
+async function copyInviteLink() {
+  const g = gState.group, url = inviteUrl(g.code), msg = tt('inviteMsg', g.name, url, g.code);
+  try { await navigator.clipboard.writeText(msg); toast(tt('linkCopied')); } catch (e) { prompt('', url); }
+}
 /* 달력 */
 const ym = d => d.slice(0, 7);
 function moveMonth(d) {
@@ -2712,6 +2730,7 @@ function vGroup(gid) {
   <div class="ghero"><div class="ghero-top">
     <h2>${esc(g.name)}</h2><span class="pchip">${PLAN_NAME[g.ownerPlan]} · <span class="num">${capTxt(gState.members.length, g)}</span></span>
     <button class="codechip" onclick="copyInvite()" title="${esc(tt('copyCode'))}"><small>${tt('inviteCode')}</small> <b class="num">${esc(g.code)}</b> ⧉</button>
+    <button class="codechip linkchip" onclick="copyInviteLink()" title="${esc(tt('linkBtnT'))}">${tt('linkBtn')}</button>
   </div></div>
   ${g.locked ? `<div class="strip warn lockstrip">${tt(myRoleIn() === 'owner' ? (groupLimit(g) ? 'lockedOwner' : 'lockedOwnerFree') : 'lockedMember', gState.members.length, groupLimit(g))}</div>` : ''}
   ${topBar([['events', tt('gt_events'), GT_ICON.events], ['rank', tt('gt_rank'), GT_ICON.rank], ['members', tt('gt_members'), GT_ICON.members], ['settings', tt('gt_settings'), GT_ICON.settings]], gState.tab, 'setGTab')}`;
@@ -2752,7 +2771,7 @@ function vGroup(gid) {
     .sort((a, b) => a.play_date.localeCompare(b.play_date) || (a.tee_time || '').localeCompare(b.tee_time || ''));
   const newBtn = canCreateEvent() ? `<button class="btn accent" onclick="newEvDate='${gState.day || ''}';go('eventNew','${esc(gid)}')">${tt('newEventBtn')}</button>` : '';
   const label = gState.day ? `${nn(gState.day)} (${dow(gState.day)})` : (lang === 'ko' ? `${+gState.month.slice(5)}월 약속` : tt('gt_events'));
-  const invite = gState.members.length <= 1 && !g.locked ? `<div class="card invcard"><b>${tt('invT')}</b><button class="btn block" onclick="copyInvite()">${tt('invBtn')} <span class="num">${esc(g.code)}</span></button></div>` : '';
+  const invite = gState.members.length <= 1 && !g.locked ? `<div class="card invcard"><b>${tt('invT')}</b><button class="btn block" onclick="copyInviteLink()">${tt('linkBtnT')}</button><button class="btn ghost sm block invcode" onclick="copyInvite()">${tt('invBtn')} <span class="num">${esc(g.code)}</span></button></div>` : '';
   return head + invite + calendarHTML() + `<div class="sec-h">${label}<span class="spacer"></span>${newBtn}</div>
     ${list.length ? list.map(eventRowHTML).join('') : `<div class="empty" style="padding:14px 0">${tt(gState.day ? 'calNoEvDay' : 'calNoEvMonth')}</div>`}`;
 }
