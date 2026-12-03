@@ -1011,6 +1011,11 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:10
 .st-tile span{font-size:11.5px;color:#444}
 .admrow b{color:var(--or-ink)}
 .adm-sub{color:var(--dk);font-weight:600}
+
+/* v1.2.3 새 라운드 날짜칸이 모바일에서 카드 밖으로 나가지 않게 */
+#nr-date{display:block;width:100%;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;text-align:left}
+#nr-date::-webkit-date-and-time-value{text-align:left}
+.parbtns .pb button{padding:6px 0}
 </style>
 </head>
 <body spellcheck="false"><noscript><h1>Golf.MOIM · 골프 모임 앱</h1><p>골프 모임(동아리·친구·직장 모임)의 라운드 약속을 잡고, 18홀 스코어를 기록하고, 핸디캡과 모임 랭킹을 확인하는 골프 모임 앱입니다. 모임 참가와 기록은 무료예요.</p><ul><li>모임 만들기와 초대 코드</li><li>필드·스크린 약속과 참석 관리</li><li>홀별 스코어카드와 기록 통계</li><li>대한골프협회 코스레이팅 기반 핸디캡</li><li>모임 랭킹·친구 랭킹</li></ul></noscript>
@@ -1309,7 +1314,7 @@ Object.assign(I18N.ko, {   // v0.1.1
 Object.assign(I18N.ko, {   // v0.1.0
   pkOfficial:'공식 골프장', pkMine:'내 골프장', noMineYet:'직접 추가한 골프장이 없어요. 기록 › 골프장에서 추가할 수 있어요.', swapNines:'전반/후반 바꾸기', slope:'슬로프',
   parUnknownHint:'이 코스는 아직 홀별 파 정보가 없어요. 처음 치시는 분이 홀마다 파를 눌러 주면 모두에게 저장돼요.', pkChange:'다른 골프장 고르기',
-  pkSearchHint:'골프장 이름으로 검색하세요. (대한골프협회 코스레이팅 {0}개 조합)', pkNone:'찾는 골프장이 없어요. 내 골프장으로 직접 추가할 수 있어요.',
+  pkSearchHint:'골프장 이름으로 검색하세요.<br>(대한골프협회 코스레이팅 {0}개 조합)', pkNone:'찾는 골프장이 없어요. 내 골프장으로 직접 추가할 수 있어요.',
   courseSearchPh:'골프장 이름 (예: 가평베네스트)', parSetHint:'홀별 파 정보가 없는 코스예요. 맞는 파를 눌러 주세요.',
   parSaved:'{0} 홀별 파를 저장했어요. 다음부터 모두에게 그대로 나와요.', grpOfficial:'공식 골프장 (대한골프협회)'
 });
@@ -1319,7 +1324,7 @@ Object.assign(I18N.en, {   // v0.1.1
 Object.assign(I18N.en, {   // v0.1.0
   pkOfficial:'Official courses', pkMine:'My courses', noMineYet:'No custom courses yet. Add one in Rounds › Courses.', swapNines:'Swap nines', slope:'Slope',
   parUnknownHint:'Hole pars for this course are not in the database yet. The first player to enter them saves them for everyone.', pkChange:'Pick another course',
-  pkSearchHint:'Search by course name ({0} KGA-rated combinations).', pkNone:'No match. You can add it under My courses.',
+  pkSearchHint:'Search by course name.<br>({0} KGA-rated combinations)', pkNone:'No match. You can add it under My courses.',
   courseSearchPh:'Course name', parSetHint:'Hole pars are unknown here. Tap the right par.',
   parSaved:'Saved the hole pars for {0} for everyone.', grpOfficial:'Official (KGA)'
 });
@@ -2059,7 +2064,7 @@ function bindCard() {
   const app = document.getElementById('app');
   app.onclick = e => {
     const pc = e.target.closest('[data-act="par"]');
-    if (pc && ctx?.editable) { const ci = +pc.dataset.ci, hi = +pc.dataset.hi, cur = +ctxRound().cards[ci].snap.holes[hi].par; setPar(ci, hi, cur >= 5 ? 3 : cur + 1); return; }
+    if (pc && ctx?.editable) { const ci = +pc.dataset.ci, hi = +pc.dataset.hi, cur = +ctxRound().cards[ci].snap.holes[hi].par; setPar(ci, hi, cur >= 6 ? 3 : cur + 1); return; }
     const row = e.target.closest('[data-act="sheet"]');
     if (row && ctx?.editable) { openSheet(+row.dataset.ci, +row.dataset.hi); return; }
     const el = e.target.closest('[data-act="tog"]'); if (!el || !ctx?.editable) return;
@@ -3407,7 +3412,7 @@ function vCourseEdit(id) {
     <label class="f">${tt('nineName')}</label>
     <input type="text" id="ce-nine" maxlength="40" value="${esc(c.nine)}" placeholder="${esc(tt('ninePh'))}">
     <label class="f">${tt('parRow')}</label>
-    <div class="parbtns" id="ce-pars">${c.holes.map((h, i) => `<div class="pb"><small>${i + 1}</small>${[3, 4, 5].map(v => `<button type="button" class="${+h.par === v ? 'on' : ''}" onclick="setCePar(${i},${v})">${v}</button>`).join('')}</div>`).join('')}</div>
+    <div class="parbtns" id="ce-pars">${c.holes.map((h, i) => `<div class="pb"><small>${i + 1}</small>${[3, 4, 5, 6].map(v => `<button type="button" class="${+h.par === v ? 'on' : ''}" onclick="setCePar(${i},${v})">${v}</button>`).join('')}</div>`).join('')}</div>
     ${formFoot(`<button class="btn block" onclick="saveCourse('${esc(id || '')}')">${tt('save')}</button>`, "go('courses')")}
   </div>
   ${id ? `<div class="card list" style="margin-top:20px"><div class="item tap danger-row" onclick="delCourse('${esc(id)}')"><span class="grow">${tt('del')}</span></div></div>` : ''}`;
