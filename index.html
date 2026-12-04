@@ -1189,6 +1189,9 @@ input.scrlink{width:100%;height:48px;font-size:15px}
 .scrtop .scrdiff>div>span:first-child{font-size:13px}
 .stars .st{width:19px;height:19px}
 .scrtop .rsum{display:flex !important;grid-template-columns:none}
+/* v2.0.2 파3 페어웨이 칸: 칸 전체 X */
+.sc td.hatch,.hsc td:has(> .na){background-color:#F1F4F2 !important;background-image:linear-gradient(to top right,transparent calc(50% - 1px),#AEB8B2 calc(50% - 1px),#AEB8B2 calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#AEB8B2 calc(50% - 1px),#AEB8B2 calc(50% + 1px),transparent calc(50% + 1px)) !important}
+.hsc td:has(> .na) .na{visibility:hidden}
 </style>
 </head>
 <body spellcheck="false"><noscript><h1>Golf.MOIM · 골프 모임 앱</h1><p>골프 모임(동아리·친구·직장 모임)의 라운드 약속을 잡고, 18홀 스코어를 기록하고, 핸디캡과 모임 랭킹을 확인하는 골프 모임 앱입니다. 모임 참가와 기록은 무료예요.</p><ul><li>모임 만들기와 초대 코드</li><li>필드·스크린 약속과 참석 관리</li><li>홀별 스코어카드와 기록 통계</li><li>대한골프협회 코스레이팅 기반 핸디캡</li><li>모임 랭킹·친구 랭킹</li></ul></noscript>
@@ -1365,7 +1368,7 @@ Object.assign(I18N.ko, {
   toGroup:'← 모임', host:'약속장', deleteEvent:'약속 삭제', deleteEventQ:'이 약속을 삭제할까요? 입력한 스코어도 지워져요.',
   attendH:'참석', iAttend:'참석', iSkip:'불참', yesList:'참석', noList:'불참', nobodyYet:'아직 없어요',
   scoresH:'스코어 입력', scoreWho:'누구 스코어를 입력할까요?', readOnly:'보기만 가능 (본인 또는 약속장만 입력)',
-  resultH:'결과', rkName:'이름', rkStrokes:'타수', rkToPar:'파 대비', rkHcp:'핸디', rkNet:'네트', rkNetRank:'네트 순위', inProgress:'입력 중 {0}/18',
+  resultH:'결과', rkName:'이름', rkStrokes:'타수', rkToPar:'스코어', rkHcp:'핸디', rkNet:'네트', rkNetRank:'네트 순위', inProgress:'입력 중 {0}/18',
   noScreenScores:'스크린 약속은 스코어를 남기지 않아요.', needAttendees:'참석한 사람이 있어야 스코어를 입력할 수 있어요.',
   savingEv:'저장 중…', savedEv:'저장됨',
   // 친구
@@ -3921,7 +3924,7 @@ Object.assign(I18N.ko, {   // v2.0.0
   scrDrv: '드라이버 평균', scrDrvMax: '드라이버 최대', scrFw: '페어웨이 적중률', scrGir: '그린 적중률', scrPutts: '총 퍼팅',
   scrParSave: '파세이브율', scrNear: '숏게임 근접률', scrDist: '스코어 분포', scrHoles: '홀별 기록', scrShots: '티샷 산포도',
   scrBirdie: '버디', scrParN: '파', scrBogey: '보기', scrDouble: '더블', scrTriple: '트리플',
-  scrMull: '멀리건', scrShotsNone: '티샷 기록이 없어요', scrRel: '파 대비',
+  scrMull: '멀리건', scrShotsNone: '티샷 기록이 없어요', scrRel: '스코어',
   gz_bad_link: 'Golfzon 스코어카드 공유 링크가 아니에요. 링크를 다시 확인해 주세요.',
   gz_short_fail: '짧은 링크를 열지 못했어요. 링크를 한 번 열어서 주소창의 긴 주소(m.golfzon.com/…)를 붙여넣어 주세요.',
   gz_fetch_fail: 'Golfzon에서 기록을 불러오지 못했어요. 잠시 뒤 다시 해 보거나 직접 입력해 주세요.',
@@ -4212,7 +4215,11 @@ async function gzFetch(text) {
   if (!E || typeof E !== 'object') throw 'gz_not_found';
   const sc = Array.isArray(E.scorecard) ? E.scorecard : [];
   if (+E.playHoleCount !== 18 || +(E.skipHoleCount || 0) > 0 || sc.length !== 18 || sc.some(h => h.skipYn === 'Y')) throw 'gz_not18';
-  return gzToS(E);
+  const S = gzToS(E);
+  // v2.0.2 친 날짜(시각은 버림): 저장하는 기록 안에는 안 넣고 날짜칸 채우기에만 씀
+  const dm = /^(\d{4})(\d{2})(\d{2})/.exec(String(E.roundDate || ''));
+  if (dm && +dm[2] >= 1 && +dm[2] <= 12 && +dm[3] >= 1 && +dm[3] <= 31) Object.defineProperty(S, '_date', { value: `${dm[1]}-${dm[2]}-${dm[3]}`, enumerable: false });
+  return S;
 }
 // 가져오는 것만: 골프장 이름·타수·기준 파·난이도·홀인원·홀별(파·타수·퍼팅·멀리건)·드라이버·FW·GIR·퍼팅·버디~트리플·숏게임 근접률·티샷 산포도
 function gzToS(E) {
@@ -4324,7 +4331,7 @@ async function scrLoad(fid) {
   const inp = document.getElementById('scr-' + fid); if (inp) F.text = inp.value;
   if (!String(F.text || '').trim() || F.busy) return;
   F.busy = true; F.err = ''; scrRerender(fid);
-  try { F.S = await gzFetch(F.text); }
+  try { F.S = await gzFetch(F.text); if (fid === 'nr' && F.S._date) nrState.date = F.S._date; }   // v2.0.2 개인 기록은 Golfzon 날짜로 (약속은 약속 날짜)
   catch (e) { F.err = typeof e === 'string' ? e : 'gz_fetch_fail'; console.error(e); }
   finally { F.busy = false; scrRerender(fid); }
 }
@@ -4557,7 +4564,7 @@ function drawModeSeg() {
    ========================================================= */
 Object.assign(I18N.ko, {   // v2.0.1
   dCourse: '코스', dGreen: '그린', pkSearchHint: '골프장 이름으로 검색하세요.',
-  scrStatGz: 'FW·GIR·퍼팅은 Golfzon으로 불러온 기록만 세요', scrTrend: '스코어 추이 (총타수)', scrHcpNote: '핸디캡은 기준 파 대비',
+  scrStatGz: 'FW·GIR·퍼팅은 Golfzon으로 불러온 기록만 세요', scrTrend: '스코어 추이 (총타수)', scrHcpNote: '핸디캡은 스코어(기준 파와의 차이)로 계산',
 });
 Object.assign(I18N.en, {   // v2.0.1
   dCourse: 'Course', dGreen: 'Green', pkSearchHint: 'Search by course name.',
