@@ -1119,6 +1119,51 @@ body[data-theme=home] .cd.hasev.fld{background:rgba(76,58,143,.16)}
 body[data-theme=home] .cd.hasev.fld .num{color:#4C3A8F}
 body[data-theme=home] .cd em.field{background:#4C3A8F}
 .tabbar button.hb .hbc{background:#0E3B2E}   /* 가운데 홈 버튼은 언제나 홈(초록) 색 */
+/* v2.0.0 */
+.av.img{padding:0;overflow:hidden;background:var(--lt)}
+.av.img img{width:100%;height:100%;object-fit:cover;display:block}
+.avedit{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.avedit .av{width:64px;height:64px;font-size:26px;background:var(--lt);color:var(--dk)}
+.acctbtn .abav{width:22px;height:22px}
+.teerow{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.teerow .teel{font-size:13px;font-weight:700;color:var(--ink2)}
+.teeseg2 button{height:32px;padding:0 14px}
+.teeseg2 button.tee-W.on{background:#fff;color:#14201B;box-shadow:0 0 0 2px #14201B inset}
+.teeseg2 button.tee-R.on{background:#D9483B;color:#fff}
+.teechip{border:0;margin-left:4px;width:20px;height:20px;border-radius:6px;font-size:11px;font-weight:800;line-height:20px;padding:0;vertical-align:1px}
+.teechip.tee-W{background:#fff;color:#14201B;box-shadow:0 0 0 1.5px #14201B inset}
+.teechip.tee-R{background:#D9483B;color:#fff}
+.teechip:disabled{opacity:.7}
+.pk-tees{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--ink2)}
+.pk-tees b{color:var(--dk)}
+.scrhero .rsum{margin-top:12px}
+.acebadge{background:#FFE9A8;color:#7A5300}
+.scrdist{display:flex;justify-content:space-between;gap:6px;padding:12px 14px}
+.scrdist span{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
+.scrdist small{font-size:11.5px;color:var(--ink2)}
+.scrdist b{font-size:20px;font-weight:800;color:var(--dk)}
+.scrdist b.bd{color:var(--under,#2563eb)}.scrdist b.bg,.scrdist b.db{color:var(--or-ink,#c2410c)}
+.scrholes{padding:10px 8px}
+.scrholes .sc-wrap+.sc-wrap{margin-top:10px}
+.hsc.scrh td{height:34px;font-size:14px}
+.hsc.scrh .sv{position:relative;display:inline-block}
+.hsc.scrh td.tt,.hsc.scrh th.tt{font-weight:800;background:var(--total)}
+.hsc.scrh tr.mull td{color:var(--muted);font-size:12.5px}
+svg.shots{width:100%;max-width:420px;display:block;margin:0 auto}
+svg.shots text{font-size:10px;fill:#8a948f}
+svg.shots .g{stroke:#e5ebe8;stroke-width:1}
+svg.shots .c{stroke:#c9d4ce;stroke-dasharray:4 4}
+svg.shots .fwband{fill:#e6f2ea}
+svg.shots .pt{fill:var(--dk);opacity:.85}
+svg.shots text.pn{fill:#fff;font-size:8.5px;font-weight:800}
+.tile .v small{font-size:11px;color:var(--ink2);font-weight:600}
+.scrall .scrrow{flex-direction:column;align-items:stretch;gap:8px}
+.scr-in{gap:6px;flex-wrap:nowrap}
+.scr-in input{flex:1;min-width:0;height:36px;font-size:13px}
+.scr-mini{background:var(--lt2,#f2f7f4);border-radius:10px;padding:10px 12px;font-size:14px}
+.scritem .kb{font-size:11px;padding:1px 6px;vertical-align:1px}
+.filters .seg{margin-right:8px}
+.hsc.scrh thead th.tt{background:var(--dk2);color:#fff}
 </style>
 </head>
 <body spellcheck="false"><noscript><h1>Golf.MOIM · 골프 모임 앱</h1><p>골프 모임(동아리·친구·직장 모임)의 라운드 약속을 잡고, 18홀 스코어를 기록하고, 핸디캡과 모임 랭킹을 확인하는 골프 모임 앱입니다. 모임 참가와 기록은 무료예요.</p><ul><li>모임 만들기와 초대 코드</li><li>필드·스크린 약속과 참석 관리</li><li>홀별 스코어카드와 기록 통계</li><li>대한골프협회 코스레이팅 기반 핸디캡</li><li>모임 랭킹·친구 랭킹</li></ul></noscript>
@@ -1610,8 +1655,8 @@ let recovering = /type=recovery/.test(URL_HASH);                       // 비밀
 const LINK_ERR = /error_code=/.test(URL_HASH) ? (/otp_expired/.test(URL_HASH) ? 'linkExpired' : 'linkBad') : '';
 const sb = CLOUD ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const emptyDb = () => ({ courses: [], rounds: [] });
-const onlyRounds = d => ({ courses: Array.isArray(d?.courses) ? d.courses : [], rounds: Array.isArray(d?.rounds) ? d.rounds : [], starterAdded: !!d?.starterAdded, cleared002: !!d?.cleared002 });
+const emptyDb = () => ({ courses: [], rounds: [], screens: [] });
+const onlyRounds = d => ({ courses: Array.isArray(d?.courses) ? d.courses : [], rounds: Array.isArray(d?.rounds) ? d.rounds : [], screens: Array.isArray(d?.screens) ? d.screens : [], starterAdded: !!d?.starterAdded, cleared002: !!d?.cleared002 });
 function loadLocal() {
   try { const s = localStorage.getItem(KEY); if (s) { const d = JSON.parse(s); if (Array.isArray(d.courses) && Array.isArray(d.rounds)) return d; } } catch (e) {}
   return null;
@@ -1863,7 +1908,8 @@ const ICON = {
   flag: svgI('<path d="M6 21V3l11 4.5L6 12"/><path d="M3 21h14"/>'),
   user: svgI('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/>'),
 };
-const avatar = n => `<span class="av">${esc(String(n || '?').trim().slice(0, 1).toUpperCase())}</span>`;
+const AVS = {};   // v2.0.0 사람별 프로필 사진 경로
+const avatar = (n, id) => { const i = esc(String(n || '?').trim().slice(0, 1).toUpperCase()), p = id && (typeof me !== 'undefined' && me && id === me.id ? me.avatar : AVS[id]); return p ? `<span class="av img" data-i="${i}"><img src="${esc(avatarUrl(p))}" alt="" loading="lazy" onerror="const s=this.parentNode;s.classList.remove('img');s.textContent=s.dataset.i"></span>` : `<span class="av">${i}</span>`; };
 const nn = d => d ? d.slice(5, 10).replace('-', '/') : '';   // 날짜는 항상 06/16 형식
 const ordinal = n => { if (lang === 'ko') return n + '위'; const t = n % 100; return n + (t >= 11 && t <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); };
 const topBar = (items, cur, fn) => `<div class="gtabbar n${items.length}">${items.map(([v, l, ic]) => `<button class="${cur === v ? 'on' : ''}" onclick="${fn}('${v}')">${ic}<span>${l}</span></button>`).join('')}</div>`;
@@ -1878,7 +1924,7 @@ async function copyText(v, msg) { try { await navigator.clipboard.writeText(v); 
    화면 이동
    ========================================================= */
 // v1.2.4 주소 뒤에 지금 화면을 적어 둬서 새로고침해도 그대로 (#/group/아이디)
-const ROUTE_OK = ['groups', 'group', 'event', 'evScore', 'evAll', 'eventEdit', 'friends', 'friend', 'rank', 'home', 'records', 'courses', 'course', 'round', 'account', 'notices', 'join'];
+const ROUTE_OK = ['groups', 'group', 'event', 'evScore', 'evAll', 'eventEdit', 'friends', 'friend', 'rank', 'home', 'records', 'courses', 'course', 'round', 'screen', 'account', 'notices', 'join'];
 const ROUTE0 = (() => { const m = (location.hash || '').match(/^#\/([A-Za-z]+)(?:\/(.+))?$/); if (!m || !ROUTE_OK.includes(m[1])) return null; let a; try { a = m[2] != null ? decodeURIComponent(m[2]) : undefined; } catch (e) { return null; } return { name: m[1], arg: a }; })();
 let view = ROUTE0 || { name: CLOUD ? (pendingJoinAtLoad() ? 'join' : 'menu') : 'home' };
 function pendingJoinAtLoad() { return /[?&#]join[-=][A-Za-z0-9]{6}/.test((location.search || '') + (location.hash || '')); }
@@ -1907,7 +1953,7 @@ function pageAnim(a, from, to) {
 function tabGo(n) { go(CLOUD && NAV_MAP[view.name] === n ? 'menu' : n); }
 const NAV = [['groups'], ['home'], ['friends'], ['rank']];
 const NAV_MAP = { join: 'menu', menu: 'menu', groups: 'groups', group: 'groups', event: 'groups', eventNew: 'groups', eventEdit: 'groups', evScore: 'groups', evAll: 'groups',
-  home: 'home', round: 'home', newRound: 'home', records: 'home', courses: 'home', course: 'home', courseEdit: 'home', backup: 'home',
+  home: 'home', round: 'home', screen: 'home', newRound: 'home', records: 'home', courses: 'home', course: 'home', courseEdit: 'home', backup: 'home',
   friends: 'friends', friend: 'friends', rank: 'rank', account: 'account', promo: 'account', newpw: 'account', notices: 'menu', admin: 'account' };
 const REC_TABS = ['home', 'records', 'courses'];
 const TAB_ICONS = {
@@ -1919,7 +1965,7 @@ const TAB_ICONS = {
   menu: '<svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg>',
 };
 const TABS = [['groups'], ['home'], ['menu'], ['friends'], ['rank']];
-const PRIVATE = ['groups', 'group', 'event', 'eventNew', 'eventEdit', 'evScore', 'evAll', 'friends', 'friend', 'rank', 'home', 'round', 'newRound', 'records', 'courses', 'course', 'courseEdit', 'backup'];
+const PRIVATE = ['groups', 'group', 'event', 'eventNew', 'eventEdit', 'evScore', 'evAll', 'friends', 'friend', 'rank', 'home', 'round', 'screen', 'newRound', 'records', 'courses', 'course', 'courseEdit', 'backup'];
 const SOCIAL = ['groups', 'group', 'event', 'eventNew', 'eventEdit', 'evScore', 'evAll', 'friends', 'friend', 'rank'];
 const recTabs = cur => topBar([['home', tt('rt_rounds'), TAB_ICONS.home], ['records', tt('rt_stats'), '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'], ['courses', tt('rt_courses'), '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>']], cur, 'go');
 
@@ -1946,7 +1992,7 @@ function render() {
   if (CLOUD && !me && PRIVATE.includes(view.name)) { app.innerHTML = vNeedLogin(); unbindCard(); return; }
   if (!CLOUD && SOCIAL.includes(view.name)) { app.innerHTML = vNeedServer(); unbindCard(); return; }
   if (CLOUD && evRoundsStale && NAV_MAP[view.name] === 'home') { app.innerHTML = `<div class="empty">${tt('loading')}</div>`; loadMyEventRounds().catch(fail).finally(() => { evRoundsStale = false; render(); }); return; }
-  const V = { home: vHome, newRound: vNewRound, round: vRound, courses: vCourses, courseEdit: vCourseEdit, course: vCourseStats,
+  const V = { home: vHome, newRound: vNewRound, round: vRound, screen: vScreen, courses: vCourses, courseEdit: vCourseEdit, course: vCourseStats,
               backup: vBackup, records: vRecords, account: vAccount, promo: vPromo, rank: vRank,
               groups: vGroups, group: vGroup, newpw: vNewPw, eventNew: vEventNew, event: vEvent, evScore: vEvScore, evAll: vEvAll, eventEdit: vEventEdit, join: vJoin, friends: vFriends, friend: vFriend, notices: vNotices, admin: vAdmin }[view.name] || vHome;
   app.innerHTML = (REC_TABS.includes(view.name) ? recTabs(view.name) : '') + V(view.arg);
@@ -2001,8 +2047,8 @@ function vMenu() {
     const gid = rankGid();
     if (!gid) rB = `<div class="sm-none">${tt('rankNoGroups')}</div>`;
     else if (rState.sums[gid]) {
-      const ps = groupSummaries(rState.sums[gid]), gname = (groupsCache.find(g => g.id === gid) || {}).name || '';
-      rB = `<div class="sm-rg">${esc(gname)}</div><div class="sm-row sm-six">${Object.keys(RANK).map(k => { const r = rankOf(ps, k, me.id); return stat(r == null ? '-' : r >= 100 ? '100+' : ordinal(r), tt('ms_' + k)); }).join('')}</div>`;
+      const ps = groupSummaries(kindRows(rState.sums[gid])), gname = (groupsCache.find(g => g.id === gid) || {}).name || '';
+      rB = `<div class="sm-rg">${esc(gname)} · ${tt('kind_' + rankKind)}</div><div class="sm-row sm-six">${Object.keys(RANK).map(k => { const r = rankOf(ps, k, me.id); return stat(r == null ? '-' : r >= 100 ? '100+' : ordinal(r), tt('ms_' + k)); }).join('')}</div>`;
     }
   }
   return `${noticeBox()}<div class="sm-hello"><b>${esc(tt('sm_hello', me.handle || ''))}</b>${myPlanBadge()}</div>
@@ -2359,6 +2405,7 @@ function vRound(id) {
   </div>
   <div class="rdate"><input type="date" value="${esc(r.date)}" onchange="pushUndo();curRound().date=this.value;save();updateSummary()"><span class="num">${esc(fmtD(r.date))} (${r.date ? dow(r.date) : ''})</span></div>
   <div>
+    ${teeRowHTML(r.cards, 'setRoundTee')}
     ${r.cards.map((c, ci) => `<div id="card-${ci}">${cardHTML(c, ci)}</div>`).join('')}
     ${r.cards.length < 2 ? `<div class="row" style="margin-top:10px"><span class="hint" style="margin:0">${tt('nineOnlyHint')}</span>
       <select id="add-c" style="flex:1;max-width:360px">${courseOptions()}</select>
@@ -2690,6 +2737,7 @@ function importData(file) {
       const clean = onlyRounds(d), idMap = {};   // v1.2.1 파일 안의 id는 믿지 않고 새로 만들어요
       clean.courses = (clean.courses || []).map(c => { const nid = uid(); idMap[c.id] = nid; return { ...c, id: nid }; });
       clean.rounds = (clean.rounds || []).map(r => ({ ...r, id: uid(), cards: (r.cards || []).map(c => ({ ...c, courseId: idMap[c.courseId] || (isOfficialId(String(c.courseId)) ? String(c.courseId) : uid()) })) }));
+      clean.screens = (clean.screens || []).filter(x => x && typeof x === 'object').map(x => ({ ...x, id: uid() }));   // v2.0.0 스크린 기록도
       db = CLOUD ? clean : { ...db, ...clean };
       migrate(); save(); if (CLOUD) flushSave(); go('home');
     } catch (e) { alert(tt('importFail') + e.message); }
@@ -2705,7 +2753,7 @@ const sumK = (L, k) => L.reduce((a, s) => a + (+s[k] || 0), 0);
 const toPar = s => s.strokes - (s.rating != null ? +s.rating : s.par);
 const RANK = {
   avg:   { asc: true,  val: L => mean(L.map(s => +s.strokes)), show: v => v.toFixed(1), cell: s => s.strokes },
-  hcp:   { asc: true,  pick: L => L.filter(s => s.official), val: L => handicapOf(L.map(toPar)).hcp, show: fmtHcp, cell: s => s.strokes, hl: L => handicapOf(L.map(toPar)).used },
+  hcp:   { asc: true,  pick: L => L.filter(s => s.official || s.kind === 'screen'), val: L => handicapOf(L.map(toPar)).hcp, show: fmtHcp, cell: s => s.strokes, hl: L => handicapOf(L.map(toPar)).used },
   fw:    { asc: false, val: L => sumK(L, 'fw_n') ? sumK(L, 'fw') / sumK(L, 'fw_n') : null, show: v => (v * 100).toFixed(1) + '%', cell: s => pct1(s.fw, s.fw_n) },
   gir:   { asc: false, val: L => sumK(L, 'gir_n') ? sumK(L, 'gir') / sumK(L, 'gir_n') : null, show: v => (v * 100).toFixed(1) + '%', cell: s => pct1(s.gir, s.gir_n) },
   putts: { asc: true,  val: L => sumK(L, 'putt_n') ? sumK(L, 'putts') * 18 / sumK(L, 'putt_n') : null, show: v => v.toFixed(1), cell: s => per18(s.putts, s.putt_n) },
@@ -2811,7 +2859,7 @@ function vGroups() {
         <input type="number" id="g-max" min="2" max="${PLAN_LIMIT[myPlan()] || 4}" inputmode="numeric" placeholder="${esc(tt('maxPh', PLAN_LIMIT[myPlan()]))}">
         ${formFoot(`<button class="btn block">${tt('createShort')}</button>`, 'setGForm(null)')}</form>`
     : gForm === 'join'
-    ? `<form class="card gform" onsubmit="joinGroup(event)"><input type="text" id="g-code" maxlength="12" autocomplete="off" placeholder="${esc(tt('joinPh'))}" style="text-transform:uppercase">
+    ? `<form class="card gform" onsubmit="joinGroup(event)"><input type="text" id="g-code" maxlength="6" autocomplete="off" placeholder="${esc(tt('joinPh'))}" style="text-transform:uppercase">
         ${formFoot(`<button class="btn block">${tt('join')}</button>`, 'setGForm(null)')}</form>` : '';
   if (gForm) setTimeout(() => document.querySelector('.gform input')?.focus(), 0);
   const btns = `<button class="btn ghost" onclick="setGForm('join')">${tt('joinByCodeBtn')}</button><button class="btn accent" onclick="setGForm('create')">${tt('newGroupBtn')}</button>`;
@@ -2952,15 +3000,15 @@ function vGroup(gid) {
       }).catch(fail).finally(() => { if (gState.sums == null) gState.sums = []; if (view.name === 'group') render(); });
       return head + `<div class="empty">${tt('loading')}</div>`;
     }
-    return head + `<div class="filters">${metricSelect(gState.metric, 'setGMetric')}</div>
-      <div class="rank-wrap">${rankTableHTML(groupSummaries(gState.sums), gState.metric, id => nameIn(gState.names, id))}</div>`;
+    return head + `<div class="filters">${kindSegHTML()}${metricSelect(gState.metric, 'setGMetric')}</div>
+      <div class="rank-wrap">${rankTableHTML(groupSummaries(kindRows(gState.sums)), gState.metric, id => nameIn(gState.names, id))}</div>`;
   }
   if (gState.tab === 'members') {
     const order = { owner: 0, admin: 1, member: 2 }, mgr = isManager(), myRole = myRoleIn();
     const ms = [...gState.members].sort((a, b) => order[a.role] - order[b.role] || nameIn(gState.names, a.user_id).localeCompare(nameIn(gState.names, b.user_id)));
     const canRole = m => !gState.transfer && mgr && m.role !== 'owner' && m.user_id !== me.id;
     const canKick = m => mgr && m.role !== 'owner' && m.user_id !== me.id && !(myRole === 'admin' && m.role === 'admin');
-    return head + (gState.transfer ? `<div class="sec-h">${tt('makeOwnerPick')}</div>` : mgr ? `<p class="hint">${tt('roleSegHint')}</p>` : '') + `<div class="card list">${ms.map(m => `<div class="item mrow">${avatar(nameIn(gState.names, m.user_id))}<span class="grow"><b>${esc(nameIn(gState.names, m.user_id))}</b>${m.user_id === me.id ? ` <span class="meb">${tt('you')}</span>` : ''}</span>
+    return head + (gState.transfer ? `<div class="sec-h">${tt('makeOwnerPick')}</div>` : mgr ? `<p class="hint">${tt('roleSegHint')}</p>` : '') + `<div class="card list">${ms.map(m => `<div class="item mrow">${avatar(nameIn(gState.names, m.user_id), m.user_id)}<span class="grow"><b>${esc(nameIn(gState.names, m.user_id))}</b>${m.user_id === me.id ? ` <span class="meb">${tt('you')}</span>` : ''}</span>
         ${canRole(m) ? `<span class="seg rseg"><button class="${m.role === 'member' ? 'on' : ''}" onclick="setRole('${esc(m.user_id)}','member')">${tt('member')}</button><button class="${m.role === 'admin' ? 'on' : ''}" onclick="setRole('${esc(m.user_id)}','admin')">${tt('admin')}</button></span>` : `<span class="badge role-${m.role}">${tt(m.role)}</span>`}
         ${gState.transfer && myRole === 'owner' && m.user_id !== me.id ? `<button class="btn ghost sm" onclick="event.stopPropagation();transferOwner('${esc(m.user_id)}')">${tt('makeOwnerBtn')}</button>` : ''}
         ${!gState.transfer && canKick(m) ? `<button class="btn ghost sm" onclick="event.stopPropagation();removeMember('${esc(m.user_id)}')">${tt('removeMember')}</button>` : ''}</div>`).join('')}</div>
@@ -3060,8 +3108,8 @@ function pickResHTML() {
     const holesOk = f?.holes && b?.holes;
     return `<div class="card pk-sel">
       <div class="row"><b class="grow">${esc(comboName(c, pick.swap))}</b><button type="button" class="btn ghost sm" onclick="pickSwap()" title="${esc(tt('swapNines'))}">⇄ ${tt('swapNines')}</button></div>
-      <div class="seg full teeseg">${['W', 'R'].map(k => `<button type="button" class="${pick.tee === k ? 'on' : ''} tee-${k}" ${c.tees[k] ? '' : 'disabled'} onclick="pickTee('${k}')">${k === 'W' ? 'White' : 'Red'}${c.tees[k] && !/^(white|red)$/i.test(c.tees[k].n) ? `<small>${esc(c.tees[k].n)}</small>` : ''}</button>`).join('')}</div>
-      <div class="pk-cr"><span class="pk-rs">CR ${t.cr ?? '-'} · ${tt('slope')} ${t.sl ?? '-'}</span></div>
+      <div class="pk-tees">${['W', 'R'].filter(k => c.tees[k]).map(k => `<span>${k === 'W' ? 'White' : 'Red'}${!/^(white|red)$/i.test(c.tees[k].n || '') ? ` (${esc(c.tees[k].n)})` : ''} · CR <b class="num">${c.tees[k].cr ?? '-'}</b> · ${tt('slope')} ${c.tees[k].sl ?? '-'}</span>`).join('')}</div>
+      <p class="hint" style="margin:8px 0 0">${tt('teeHint')}</p>
       ${holesOk ? '' : `<p class="hint" style="margin:8px 0 0">${tt('parUnknownHint')}</p>`}
       <button type="button" class="btn ghost sm" style="margin-top:10px" onclick="pickClear()">${tt('pkChange')}</button>
     </div>`;
@@ -3090,7 +3138,10 @@ function pickedCards() {
   return ids.map(id => {
     const n = NINES[id], nt = n.tees?.[tee];
     const rating = nt?.cr ?? (t?.cr != null ? Math.round(t.cr / 2 * 10) / 10 : null);
-    return { courseId: id, tee, snap: JSON.parse(JSON.stringify({ club: n.club, nine: n.name, unit: n.unit || 'yd', rating, tee, teeName: t?.n || tee,
+    // v2.0.0 두 티의 코스레이팅을 같이 저장 (기록 화면에서 사람마다 티를 바꿀 수 있게)
+    const ratings = {}, teeNames = {};
+    ['W', 'R'].forEach(k => { if (!c.tees[k]) return; const v = n.tees?.[k]?.cr ?? (c.tees[k].cr != null ? Math.round(c.tees[k].cr / 2 * 10) / 10 : null); if (v != null) ratings[k] = v; teeNames[k] = c.tees[k].n || k; });
+    return { courseId: id, tee, snap: JSON.parse(JSON.stringify({ club: n.club, nine: n.name, unit: n.unit || 'yd', rating, tee, teeName: t?.n || tee, ratings, teeNames,
       holes: n.holes || DEF_HOLES(), parUnknown: !n.holes })) };
   });
 }
@@ -3109,7 +3160,7 @@ function vEventNew(gid) {
       <div><label class="f">${tt('eventTime')}</label><div class="tsel"><select id="ev-hh"><option value="">${tt('noTime')}</option>${[...Array(24).keys()].map(h => `<option value="${String(h).padStart(2, '0')}">${String(h).padStart(2, '0')}</option>`).join('')}</select><b>:</b><select id="ev-mm">${[...Array(60).keys()].map(m => `<option value="${String(m).padStart(2, '0')}">${String(m).padStart(2, '0')}</option>`).join('')}</select></div></div>
     </div>
     ${newEvKind === 'screen' ? `<label class="f">${tt('evPlace')}</label><input type="text" id="ev-place" maxlength="60" placeholder="${esc(tt('evPlacePh'))}">` : ''}
-    ${newEvKind === 'field' ? `<div id="pk-wrap">${coursePickHTML()}</div>` : ''}
+    ${newEvKind === 'field' ? `<div id="pk-wrap">${coursePickHTML()}</div><p class="hint" style="margin:10px 0 0">${tt('teeHint')}</p>` : ''}
     ${formFoot(`<button class="btn block" id="ev-create" onclick="makeEvent('${esc(gid)}')">${tt('createEvent')}</button>`, `go('group','${esc(gid)}')`)}
   </div>`;
 }
@@ -3197,7 +3248,7 @@ function vEvent(eid) {
   if (!needEvent(eid, 'event', eid)) return `<div class="empty">${tt('loading')}</div>`;
   const ev = evState.ev;
   if (!ev) return `<div class="empty">${tt('notFound')}</div>`;
-  const hasScores = Object.values(evState.rounds).some(r => r.cards.some(c => c.holes.some(h => h.score != null)));
+  const hasScores = Object.values(evState.rounds).some(r => r.cards.some(c => c.holes.some(h => h.score != null))) || Object.keys(evState.screens || {}).length > 0;
   const canDelete = (ev.host === me.id || evManager()) && !hasScores;
   const canKick = u => (ev.host === me.id || evManager()) && u !== me.id;
   const mine = (evState.att.find(a => a.user_id === me.id) || {}).status;
@@ -3219,14 +3270,15 @@ function vEvent(eid) {
     <div class="sec-h">${tt('attendH')}<span class="cnt">${ev.kind === 'field' ? yes.length + '/4' : yes.length}</span></div>
     <div class="card">
       <div class="seg full attseg"><button class="${mine === 'yes' ? 'on yes' : ''}" onclick="setAttend('yes')">${tt('iAttend')}</button><button class="${mine === 'no' ? 'on no' : ''}" onclick="setAttend('no')">${tt('iSkip')}</button></div>
-      <div class="attl">${yes.length ? yes.map(u => `<span class="chip yes">${avatar(nameIn(evState.names, u))}${esc(nameIn(evState.names, u))}${u === ev.host ? ' ★' : ''}${canKick(u) ? ` <button type="button" class="kx" aria-label="kick" onclick="kickAttendee('${esc(u)}')">×</button>` : ''}</span>`).join('') : `<span class="hint" style="margin:0">${tt('nobodyYet')}</span>`}</div>
+      <div class="attl">${yes.length ? yes.map(u => `<span class="chip yes">${avatar(nameIn(evState.names, u), u)}${esc(nameIn(evState.names, u))}${u === ev.host ? ' ★' : ''}${canKick(u) ? ` <button type="button" class="kx" aria-label="kick" onclick="kickAttendee('${esc(u)}')">×</button>` : ''}</span>`).join('') : `<span class="hint" style="margin:0">${tt('nobodyYet')}</span>`}</div>
       ${no.length ? `<div class="attl"><span class="hint" style="margin:0">${tt('noList')}</span> ${no.map(u => `<span class="chip no">${esc(nameIn(evState.names, u))}</span>`).join('')}</div>` : ''}
     </div>`;
+  if (ev.kind === 'screen') return body + screenEventHTML(ev, yes) + foot;
   if (ev.kind !== 'field') return body + foot;
   if (!yes.length) return body + `<p class="hint">${tt('needAttendees')}</p>` + foot;
   body += `<div class="sec-h">${tt('scoreList')}<span class="spacer"></span><button class="btn sm" onclick="go('evAll','${esc(ev.id)}')">${tt('teamBtn')}</button></div>
     <div class="card list">${yes.map(u => { const r = evState.rounds[u], t = roundTotals(r), done = r.cards.every(cardDone);
-      return `<div class="item tap" onclick="go('evScore','${esc(ev.id)}|${esc(u)}')">${avatar(nameIn(evState.names, u))}<span class="grow"><b>${esc(nameIn(evState.names, u))}</b>${u === me.id ? ` <span class="meb">${tt('you')}</span>` : ''}</span>
+      return `<div class="item tap" onclick="go('evScore','${esc(ev.id)}|${esc(u)}')">${avatar(nameIn(evState.names, u), u)}<span class="grow"><b>${esc(nameIn(evState.names, u))}</b>${u === me.id ? ` <span class="meb">${tt('you')}</span>` : ''}</span>
         <span class="num pscore">${t.scored ? `${t.strokes}<small>${done ? fmtTot(t.rel) : t.scored + '/18'}</small>` : '<small>0/18</small>'}</span>${canEditScore(u) ? '<span class="chev">›</span>' : '<span class="chev">›</span>'}</div>`; }).join('')}</div>
     <div class="sec-h">${tt('resultH')}</div>
     <div id="ev-result">${eventResultHTML()}</div>${foot}`;
@@ -3290,8 +3342,8 @@ function vRank() {
     ? `<select class="rank-pick" onchange="pickRankGroup(this.value)">${groupsCache.map(g => `<option value="${esc(g.id)}" ${g.id === gid ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select>`
     : `<div class="rank-one"><b>${esc(groupsCache[0].name)}</b></div>`;
   if (!rState.sums[gid]) { loadRankSums(gid); return head + pick + `<div class="empty">${tt('loading')}</div>`; }
-  return head + pick + `<div class="filters">${metricSelect(rState.metric, 'setRMetric')}</div>
-    <div class="rank-wrap">${rankTableHTML(groupSummaries(rState.sums[gid]), rState.metric, id => nameIn(rState.names, id))}</div>`;
+  return head + pick + `<div class="filters">${kindSegHTML()}${metricSelect(rState.metric, 'setRMetric')}</div>
+    <div class="rank-wrap">${rankTableHTML(groupSummaries(kindRows(rState.sums[gid])), rState.metric, id => nameIn(rState.names, id))}</div>`;
 }
 
 /* =========================================================
@@ -3301,8 +3353,8 @@ let fState = { rows: null, profiles: {}, sums: null, metric: 'avg', showCode: fa
 async function loadFriends() {
   const rows = await q(sb.from('friendships').select('*'));
   const ids = rows.map(r => r.requester === me.id ? r.addressee : r.requester);
-  const ps = ids.length ? await q(sb.from('profiles').select('id,handle,visibility').in('id', ids)) : [];
-  const profiles = {}; ps.forEach(p => profiles[p.id] = p);
+  const ps = ids.length ? await q(sb.from('profiles').select('id,handle,visibility,avatar').in('id', ids)) : [];
+  const profiles = {}; ps.forEach(p => { profiles[p.id] = p; AVS[p.id] = p.avatar || null; });
   const friendIds = rows.filter(r => r.status === 'accepted').map(r => r.requester === me.id ? r.addressee : r.requester);
   const [own, masked] = await Promise.all([q(sb.from('round_summaries').select('*').in('user_id', [me.id, ...friendIds])), q(sb.rpc('friend_summaries'))]);
   const seen = new Set(own.map(x => x.user_id + '|' + x.round_id));
@@ -3319,10 +3371,10 @@ function vFriends() {
   const incoming = fState.rows.filter(r => r.status === 'pending' && r.addressee === me.id);
   const outgoing = fState.rows.filter(r => r.status === 'pending' && r.requester === me.id);
   const fr = friendIds();
-  const players = groupSummaries((fState.sums || []).filter(s => s.user_id === me.id || fr.includes(s.user_id)));
+  const players = groupSummaries(kindRows((fState.sums || []).filter(s => s.user_id === me.id || fr.includes(s.user_id))));
   const ftab = fState.tab || 'list';
   const bar = topBar([['list', tt('friendList'), TAB_ICONS.friends], ['rank', tt('friendRank'), TAB_ICONS.rank]], ftab, 'setFTab');
-  if (ftab === 'rank') return bar + `<div class="filters">${metricSelect(fState.metric, 'setFMetric')}</div>
+  if (ftab === 'rank') return bar + `<div class="filters">${kindSegHTML()}${metricSelect(fState.metric, 'setFMetric')}</div>
   <div class="rank-wrap">${rankTableHTML(players, fState.metric, nm, p => p.user_id !== me.id && P[p.user_id]?.visibility === 'summary')}</div>`;
   return bar + `<div class="card fcode"><span class="hint" style="margin:0">${tt('myCode')}</span><b class="code num">${fState.showCode ? esc(me.friend_code) : '******'}</b><span class="spacer"></span>
       ${fState.showCode ? `<button class="btn ghost sm" onclick="copyText('${esc(me.friend_code)}')">${tt('copy')}</button>` : `<button class="btn ghost sm" onclick="showMyCode()">${tt('show')}</button>`}</div>
@@ -3332,7 +3384,7 @@ function vFriends() {
   ${outgoing.length ? `<div class="sec-h">${tt('outgoing')}</div><div class="card list">${outgoing.map(r => `<div class="item"><span class="grow">${esc(nm(r.addressee))}</span>
     <button class="btn ghost sm" onclick="removeFriend('${esc(r.addressee)}',true)">${tt('cancelReq')}</button></div>`).join('')}</div>` : ''}
   <div class="sec-h">${tt('friendList')}<span class="cnt">${fr.length}</span></div>
-  <div class="card list">${fr.length ? fr.map(id => `<div class="item">${avatar(nm(id))}<span class="grow"><b>${esc(nm(id))}</b> <span class="badge plain">${tt('vis_' + (P[id]?.visibility || 'all'))}</span></span>
+  <div class="card list">${fr.length ? fr.map(id => `<div class="item">${avatar(nm(id), id)}<span class="grow"><b>${esc(nm(id))}</b> <span class="badge plain">${tt('vis_' + (P[id]?.visibility || 'all'))}</span></span>
     <button class="btn ghost sm" onclick="go('friend','${esc(id)}')">${tt('view')}</button><button class="btn ghost sm" onclick="removeFriend('${esc(id)}')">${tt('removeFriend')}</button></div>`).join('')
     : `<div class="hint" style="padding:14px 0">${tt('noFriends')}</div>`}</div>`;
 }
@@ -3350,7 +3402,7 @@ function statTiles(L) {
   const recent = L.slice(-20), tile = (k, v) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`;
   return `<div class="tiles ftiles">
     ${tile(tt('st_avg'), recent.length ? (+RANK.avg.val(recent)).toFixed(1) : '-')}
-    ${tile(tt('st_hcp'), (() => { const o = recent.filter(s => s.official); return o.length ? fmtHcp(RANK.hcp.val(o)) : '-'; })())}
+    ${tile(tt('st_hcp'), (() => { const o = recent.filter(s => s.official || s.kind === 'screen'); return o.length ? fmtHcp(RANK.hcp.val(o)) : '-'; })())}
     ${tile(tt('st_fw'), (() => { const v = RANK.fw.val(recent); return v == null ? '-' : RANK.fw.show(v); })())}
     ${tile(tt('st_gir'), (() => { const v = RANK.gir.val(recent); return v == null ? '-' : RANK.gir.show(v); })())}
     ${tile(tt('st_putts'), (() => { const v = RANK.putts.val(recent); return v == null ? '-' : RANK.putts.show(v); })())}
@@ -3360,9 +3412,9 @@ function statTiles(L) {
 function vFriend(id) {
   if (fState.rows == null) { loadFriends().catch(fail).finally(() => { if (fState.rows == null) fState.rows = []; if (view.name === 'friend') render(); }); return `<div class="empty">${tt('loading')}</div>`; }
   const p = fState.profiles[id], name = p?.handle || '—';
-  const head = `<div class="row back"><button class="btn ghost sm" onclick="go('friends')">${tt('toFriends')}</button></div><h2>${esc(name)}</h2>`;
+  const head = `<div class="row back"><button class="btn ghost sm" onclick="go('friends')">${tt('toFriends')}</button></div><h2>${esc(name)}</h2><div class="filters">${kindSegHTML()}</div>`;
   if (!friendIds().includes(id) || p?.visibility === 'private') return head + `<div class="card empty">${tt('friendPrivate')}</div>`;
-  const L = (groupSummaries(fState.sums.filter(s => s.user_id === id))[0] || { rounds: [] }).rounds;
+  const L = (groupSummaries(kindRows(fState.sums.filter(s => s.user_id === id)))[0] || { rounds: [] }).rounds;
   if (!L.length) return head + `<div class="card empty">${tt('friendNoRounds')}</div>`;
   const list = p.visibility === 'summary' ? `<p class="hint">${tt('friendSummaryOnly')}</p>`
     : `<div class="sec-h">${tt('roundsH')}</div>${[...L].reverse().map(s => `<div class="card list-item" style="cursor:default">
@@ -3385,6 +3437,7 @@ function vAccount() {
   const locked = next && next > new Date();
   return `<h2>${tt('accountH')}</h2>
     <form class="card auth accform" onsubmit="saveProfile(event)">
+      ${avatarEditHTML()}
       <div class="hint" style="margin:0 0 6px">${tt('signedInAs', esc(me.email || ''))}</div>
       <label class="f">${tt('handle')}</label><input type="text" id="p-handle" minlength="2" maxlength="20" required value="${esc(me.handle)}" ${locked ? 'readonly' : ''}>
       ${locked ? `<div class="hint hrule">${tt('handleNext', fmtD(next.toISOString()))}</div>` : ''}
@@ -3827,6 +3880,657 @@ async function saveEventEdit(eid) {
     if (row.play_date) gState.month = ym(row.play_date);
     toast(tt('evSaved')); go('event', eid);
   } catch (e) { btn.disabled = false; fail(e); }
+}
+
+/* =========================================================
+   v2.0.0 프로필 사진 · 사람마다 티 · 스크린 기록(골프존 링크 / 직접 4항목) · 랭킹 필드/스크린
+   ========================================================= */
+Object.assign(I18N.ko, {   // v2.0.0
+  teeL: '티', teeHint: '티(White/Red)는 스코어 기록 화면에서 사람마다 골라요',
+  scrKindQ: '어디서 쳤나요?', scrLink: '골프존 링크', scrManual: '직접 입력',
+  scrLinkPh: '골프존 앱의 스코어카드 공유 링크를 붙여넣어 주세요', scrLoad: '불러오기', scrLoading: '불러오는 중…',
+  scrLinkHint: '골프존 앱 → 스코어카드 → 공유 → 링크 복사 후 붙여넣기. 내 기록만 불러와요.',
+  scrCourse: '골프장 이름', scrCoursePh: '예) 골프존 카운티 안성', scrPar: '기준 파', scrStrokes: '총타수',
+  scrDiffC: '코스 난이도', scrDiffG: '그린 난이도', scrDiffNone: '선택 안 함', scrSave: '저장', scrRedo: '다시 입력', scrDel: '기록 지우기', scrDelQ: '이 스크린 기록을 지울까요?',
+  scrPreview: '이 기록을 저장할까요?', scrCancel: '취소',
+  scrDiff: '코스 {0}/5 · 그린 {1}/5', scrDiffC1: '코스 {0}/5', scrDiffG1: '그린 {0}/5',
+  scrFromGz: '골프존', scrFromMe: '직접 입력', scrAce: '홀인원',
+  scrDrv: '드라이버 평균', scrDrvMax: '드라이버 최대', scrFw: '페어웨이 적중률', scrGir: '그린 적중률', scrPutts: '총 퍼팅',
+  scrParSave: '파세이브율', scrNear: '숏게임 근접률', scrDist: '스코어 분포', scrHoles: '홀별 기록', scrShots: '티샷 산포도',
+  scrBirdie: '버디', scrParN: '파', scrBogey: '보기', scrDouble: '더블', scrTriple: '트리플',
+  scrMull: '멀리건', scrShotsNone: '티샷 기록이 없어요', scrRel: '파 대비',
+  gz_bad_link: '골프존 스코어카드 공유 링크가 아니에요. 링크를 다시 확인해 주세요.',
+  gz_short_fail: '짧은 링크를 열지 못했어요. 링크를 한 번 열어서 주소창의 긴 주소(m.golfzon.com/…)를 붙여넣어 주세요.',
+  gz_fetch_fail: '골프존에서 기록을 불러오지 못했어요. 잠시 뒤 다시 해 보거나 직접 입력해 주세요.',
+  gz_not_found: '골프존에서 이 기록을 찾지 못했어요.',
+  gz_not18: '18홀을 다 친 기록만 불러올 수 있어요.',
+  gz_dup: '이미 저장한 기록이에요 (같은 날짜·골프장·홀별 타수).',
+  gz_dup_ev: '이 약속에서 다른 사람 칸에 이미 넣은 기록이에요.',
+  scr_need: '골프장 이름, 기준 파(54~108), 총타수를 확인해 주세요.',
+  scrNone: '아직 기록이 없어요', scrNoneMe: '미입력', scrAllHint: '사람마다 골프존 링크를 붙여넣으면 한 번에 넣을 수 있어요',
+  scrResult: '결과', scrDirect: '직접', scrSaved: '저장했어요',
+  rkKind: '종류', avChange: '사진 바꾸기', avAdd: '사진 넣기', avRemove: '사진 지우기', avRemoveQ: '프로필 사진을 지울까요?', avDone: '사진을 바꿨어요', avFail: '사진을 올리지 못했어요',
+  screenRoundH: '스크린 기록', toRounds: '← 라운드 목록',
+});
+Object.assign(I18N.en, {   // v2.0.0
+  teeL: 'Tee', teeHint: 'Each player picks White/Red on the score screen',
+  scrKindQ: 'Where did you play?', scrLink: 'Golfzon link', scrManual: 'Enter manually',
+  scrLinkPh: 'Paste the scorecard share link from the Golfzon app', scrLoad: 'Load', scrLoading: 'Loading…',
+  scrLinkHint: 'Golfzon app → Scorecard → Share → Copy link, then paste. Only your own card is loaded.',
+  scrCourse: 'Course name', scrCoursePh: 'e.g. Golfzon County', scrPar: 'Par', scrStrokes: 'Strokes',
+  scrDiffC: 'Course difficulty', scrDiffG: 'Green difficulty', scrDiffNone: 'Not set', scrSave: 'Save', scrRedo: 'Enter again', scrDel: 'Delete record', scrDelQ: 'Delete this screen record?',
+  scrPreview: 'Save this record?', scrCancel: 'Cancel',
+  scrDiff: 'Course {0}/5 · Green {1}/5', scrDiffC1: 'Course {0}/5', scrDiffG1: 'Green {0}/5',
+  scrFromGz: 'Golfzon', scrFromMe: 'Manual', scrAce: 'Hole in one',
+  scrDrv: 'Driver avg', scrDrvMax: 'Driver max', scrFw: 'Fairways', scrGir: 'Greens', scrPutts: 'Putts',
+  scrParSave: 'Par save', scrNear: 'Short game prox.', scrDist: 'Scoring', scrHoles: 'Holes', scrShots: 'Tee shots',
+  scrBirdie: 'Birdie', scrParN: 'Par', scrBogey: 'Bogey', scrDouble: 'Double', scrTriple: 'Triple',
+  scrMull: 'Mulligan', scrShotsNone: 'No tee shot data', scrRel: 'To par',
+  gz_bad_link: 'This is not a Golfzon scorecard share link.',
+  gz_short_fail: 'Could not open the short link. Open it once and paste the long address (m.golfzon.com/…).',
+  gz_fetch_fail: 'Could not load from Golfzon. Try again later or enter it manually.',
+  gz_not_found: 'Golfzon could not find this record.',
+  gz_not18: 'Only full 18-hole rounds can be loaded.',
+  gz_dup: 'Already saved (same date, course and hole scores).',
+  gz_dup_ev: 'This card is already in another player\'s row.',
+  scr_need: 'Check course name, par (54–108) and strokes.',
+  scrNone: 'No record yet', scrNoneMe: 'Not entered', scrAllHint: 'Paste each player\'s Golfzon link to fill everyone at once',
+  scrResult: 'Result', scrDirect: 'Manual', scrSaved: 'Saved',
+  rkKind: 'Type', avChange: 'Change photo', avAdd: 'Add photo', avRemove: 'Remove photo', avRemoveQ: 'Remove your profile photo?', avDone: 'Photo updated', avFail: 'Could not upload the photo',
+  screenRoundH: 'Screen round', toRounds: '← Rounds',
+});
+
+/* ---- 1) 프로필 사진 ---- */
+const avatarUrl = p => { try { return sb.storage.from('avatars').getPublicUrl(p).data.publicUrl; } catch (e) { return ''; } };
+async function loadNames(ids) {
+  const u = [...new Set(ids.filter(Boolean))]; if (!u.length) return {};
+  const ps = await q(sb.from('profiles').select('id,handle,avatar').in('id', u));
+  const o = {}; ps.forEach(p => { o[p.id] = p.handle; AVS[p.id] = p.avatar || null; }); return o;
+}
+function avatarEditHTML() {
+  const has = !!me.avatar;
+  return `<div class="avedit">${avatar(me.handle, me.id)}<div class="grow"><b>${esc(me.handle || '')}</b>
+      <div class="row" style="gap:8px;margin-top:6px"><button type="button" class="btn ghost sm" onclick="document.getElementById('av-file').click()">${tt(has ? 'avChange' : 'avAdd')}</button>${has ? `<button type="button" class="linkbtn" onclick="removeAvatar()">${tt('avRemove')}</button>` : ''}</div></div>
+      <input type="file" id="av-file" accept="image/*" hidden onchange="uploadAvatar(this.files[0]);this.value=''"></div>`;
+}
+function squareJpeg(file, size = 256) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const s = Math.min(img.naturalWidth, img.naturalHeight), cv = document.createElement('canvas');
+      cv.width = cv.height = size;
+      const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, size, size);
+      g.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, size, size);
+      URL.revokeObjectURL(url);
+      cv.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/jpeg', 0.85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+    img.src = url;
+  });
+}
+let avBusy = false;
+async function uploadAvatar(file) {
+  if (!file || avBusy || !me) return;
+  avBusy = true;
+  try {
+    const blob = await squareJpeg(file);
+    const path = me.id + '/' + uid() + '.jpg', old = me.avatar;
+    const up = await sb.storage.from('avatars').upload(path, blob, { contentType: 'image/jpeg', upsert: false, cacheControl: '31536000' });
+    if (up.error) throw up.error;
+    await q(sb.from('profiles').update({ avatar: path }).eq('id', me.id));
+    me.avatar = path; AVS[me.id] = path;
+    if (old) sb.storage.from('avatars').remove([old]).catch(() => {});
+    toast(tt('avDone')); render();
+  } catch (e) { console.error(e); alert(tt('avFail')); }
+  finally { avBusy = false; }
+}
+async function removeAvatar() {
+  if (!me?.avatar || !await ask(tt('avRemoveQ'))) return;
+  const old = me.avatar;
+  try { await q(sb.from('profiles').update({ avatar: null }).eq('id', me.id)); me.avatar = null; AVS[me.id] = null; sb.storage.from('avatars').remove([old]).catch(() => {}); render(); }
+  catch (e) { fail(e); }
+}
+
+/* ---- 2) 티: 기록 화면에서 고르기 (약속은 사람마다) ---- */
+function teeRatings(c) {
+  const n = NINES[c.courseId], o = {};
+  ['W', 'R'].forEach(k => { const v = c.snap?.ratings?.[k] ?? n?.tees?.[k]?.cr ?? null; if (v != null && Number.isFinite(+v)) o[k] = +v; });
+  return Object.keys(o).length && (c.snap?.ratings || isOfficialId(c.courseId)) ? o : null;
+}
+function applyTee(cards, k) {
+  cards.forEach(c => {
+    const r = teeRatings(c); if (!r || r[k] == null) return;
+    c.tee = k; c.snap.tee = k; c.snap.rating = r[k]; c.snap.teeName = c.snap.teeNames?.[k] || (k === 'W' ? 'White' : 'Red');
+  });
+}
+const curTee = cards => cards[0]?.snap?.tee || cards[0]?.tee || 'W';
+function teeRowHTML(cards, onPick, editable = true) {
+  if (!cards.length || !cards.every(teeRatings)) return '';
+  const cur = curTee(cards), ok = k => cards.every(c => teeRatings(c)[k] != null);
+  const cr = cards.reduce((a, c) => a + (teeRatings(c)[cur] ?? cardRating(c)), 0);
+  return `<div class="teerow"><span class="teel">${tt('teeL')}</span><span class="seg teeseg2">${['W', 'R'].map(k => `<button type="button" class="${cur === k ? 'on' : ''} tee-${k}" ${ok(k) && editable ? '' : 'disabled'} onclick="${onPick}('${k}')">${k === 'W' ? 'White' : 'Red'}</button>`).join('')}</span><span class="spacer"></span><span class="hint num" style="margin:0">CR ${fmtCR(cr)}</span></div>`;
+}
+function setRoundTee(k) { const r = curRound(); if (!r || curTee(r.cards) === k) return; pushUndo(); applyTee(r.cards, k); save(); render(); }
+// 약속: 고른 골프장 카드 + 그 사람 티
+function evRoundFor(ev, holes18, tee) {
+  const r = { id: 'ev-' + ev.id, date: ev.play_date, source: 'event', eventId: ev.id, groupId: ev.group_id,
+           cards: (ev.cards || []).map((c, ci) => ({ courseId: c.courseId, tee: c.tee, snap: JSON.parse(JSON.stringify(c.snap)), holes: Array.from({ length: 9 }, (_, i) => normHole(holes18?.[ci * 9 + i])) })) };
+  if (tee) applyTee(r.cards, tee);
+  return r;
+}
+async function setEvTee(u, k) {
+  const r = evState.rounds[u]; if (!r || !canEditScore(u) || curTee(r.cards) === k) return;
+  const prev = curTee(r.cards);
+  applyTee(r.cards, k); evState.tees[u] = k;
+  if (view.name === 'evAll') drawAllTables(); else render();
+  evInflight++;
+  try { await q(sb.rpc('set_event_tee', { p_event: evState.id, p_user: u, p_tee: k })); evStatus('savedEv'); rankStale(); if (u === me.id) evRoundsStale = true; }
+  catch (e) { applyTee(r.cards, prev); evState.tees[u] = prev; if (view.name === 'evAll') drawAllTables(); else render(); fail(e); }
+  finally { evInflight--; }
+}
+function toggleEvTee(u) { const r = evState.rounds[u]; if (r) setEvTee(u, curTee(r.cards) === 'W' ? 'R' : 'W'); }
+
+/* ---- 약속 불러오기: 사람별 티 + 스크린 기록 ---- */
+async function loadEvent(eid) {
+  const ev = await q(sb.from('events').select('*').eq('id', eid).maybeSingle());
+  if (!ev) { evState = { ...evState, id: eid, ev: null }; return; }
+  const att = await q(sb.from('event_attendance').select('user_id,status').eq('event_id', eid));
+  const sc = await q(sb.from('event_scores').select('user_id,holes,tee,screen').eq('event_id', eid));
+  const g = await q(sb.from('groups').select('id,name,owner').eq('id', ev.group_id).maybeSingle());
+  const mine = await q(sb.from('group_members').select('role').eq('group_id', ev.group_id).eq('user_id', me.id).maybeSingle());
+  const names = await loadNames(att.map(a => a.user_id).concat([ev.host]));
+  const rounds = {}, tees = {}, screens = {};
+  att.filter(a => a.status === 'yes').forEach(a => {
+    const s = sc.find(x => x.user_id === a.user_id);
+    if (ev.kind === 'field') { tees[a.user_id] = s?.tee || null; rounds[a.user_id] = evRoundFor(ev, s && s.holes, s?.tee); }
+    else if (s && s.screen) screens[a.user_id] = s.screen;
+  });
+  evState = { id: eid, ev, att, rounds, tees, screens, names, group: g, myRole: mine?.role || 'member' };
+}
+function needEvent(eid, viewName, argMatch) {
+  if (evState.id !== eid) evState = { id: eid, ev: undefined, att: [], rounds: {}, tees: {}, screens: {}, names: {}, group: null, myRole: 'member' };
+  if (evState.ev === undefined) { loadEvent(eid).catch(fail).finally(() => { if (evState.ev === undefined) evState.ev = null; if (view.name === viewName && view.arg === argMatch) render(); }); return false; }
+  return true;
+}
+function rtScore(eid, p) {
+  if (evState.id !== eid || !evState.ev) return;
+  const row = p && p.new;
+  if (evState.ev.kind === 'screen') return rtEvent(eid);
+  if (!row || !row.user_id || !evState.rounds[row.user_id]) return rtEvent(eid);
+  if (evDirty.has(row.user_id) || evInflight) return;   // 내가 고치는 중인 사람은 건드리지 않음
+  evState.tees[row.user_id] = row.tee || null;
+  evState.rounds[row.user_id] = evRoundFor(evState.ev, row.holes, row.tee);
+  rankStale();
+  if (view.name === 'evAll' && !asheet) { drawAllTables(); return; }
+  if (view.name === 'evAll' && asheet) { drawAllTables(); drawAllSheet(); return; }
+  softRender(view.name, view.arg);
+}
+// 약속 스코어 (한 사람): 필드 = 티 + 스코어카드, 스크린 = 기록 보기·넣기
+function vEvScore(arg) {
+  const [eid, u] = String(arg).split('|');
+  if (!needEvent(eid, 'evScore', arg)) return `<div class="empty">${tt('loading')}</div>`;
+  const ev = evState.ev;
+  const back = `<div class="row back"><button class="btn ghost sm" onclick="flushEv('${esc(u)}');go('event','${esc(eid)}')">${tt('toEvent')}</button><span class="spacer"></span><span class="hint" id="ev-status" style="margin:0"></span></div>`;
+  if (ev && ev.kind === 'screen') {
+    const att = evState.att.some(a => a.user_id === u && a.status === 'yes');
+    if (!att) return back + `<div class="empty">${tt('notFound')}</div>`;
+    const editable = canEditScore(u), rec = evState.screens[u], fid = 'ev:' + u;
+    const head = back + `<h2>${esc(tt('scoreOf', nameIn(evState.names, u)))}</h2>
+      <div class="hint" style="margin:-8px 0 10px">${esc(evTitle(ev))} · <span class="num">${esc(fmtD(ev.play_date))}</span> (${dow(ev.play_date)})</div>`;
+    if (rec && !SCRF[fid]?.redo) return head + screenDetailHTML(rec) + (editable ? `<div class="card list" style="margin-top:28px"><div class="item tap" onclick="scrRedo('${esc(fid)}')"><span class="grow">${tt('scrRedo')}</span><span class="chev">›</span></div>
+      <div class="item tap danger-row" onclick="delEvScreen('${esc(u)}')"><span class="grow">${tt('scrDel')}</span></div></div>` : '');
+    if (!editable) return head + `<div class="card empty">${tt('scrNone')}</div>`;
+    return head + screenFormHTML(fid);
+  }
+  const r = ev && evState.rounds[u];
+  if (!ev || !r) return back + `<div class="empty">${tt('notFound')}</div>`;
+  const editable = canEditScore(u);
+  ctx = { getRound: () => evState.rounds[u], editable, undo: false, who: () => nameIn(evState.names, u), changed: () => { scheduleEvSave(u); updateSummary(); },
+          parEditable: ev.host === me.id || evManager(), parChanged: () => saveEventCards() };
+  return back + `<h2>${esc(tt('scoreOf', nameIn(evState.names, u)))}</h2>
+    <div class="hint" style="margin:-8px 0 10px">${esc(evTitle(ev))} · <span class="num">${esc(fmtD(ev.play_date))}</span> (${dow(ev.play_date)})</div>
+    ${editable ? '' : `<p class="hint">${tt('readOnly')}</p>`}
+    ${teeRowHTML(r.cards, 'setEvTeeCur', editable)}
+    ${r.cards.map((c, ci) => `<div id="card-${ci}">${cardHTML(c, ci, editable)}</div>`).join('')}
+    <div class="rsum" id="rsum" style="margin-top:14px">${summaryHTML(r)}</div>`;
+}
+function setEvTeeCur(k) { const u = String(view.arg).split('|')[1]; if (u) setEvTee(u, k); }
+// 모든 팀원: 필드는 이름 옆 티(W/R) 버튼, 스크린은 사람마다 링크 붙여넣기
+function allTotalsHTML() {
+  return `<div class="tsc-sum">${evPlayers().map((u, k) => {
+    const r = evState.rounds[u], t = roundTotals(r), tr = r.cards.every(teeRatings), tee = curTee(r.cards), ed = canEditScore(u);
+    const chip = tr ? `<button type="button" class="teechip tee-${tee}" ${ed ? `onclick="toggleEvTee('${esc(u)}')"` : 'disabled'} title="${esc(tt('teeL'))}">${tee}</button>` : '';
+    return `<span class="${u === me.id ? 'me' : ''}"><i>${PL[k]}</i>${esc(nameIn(evState.names, u))}${chip} <b class="num">${t.scored ? t.strokes : '-'}</b>${t.scored ? `<small class="num">${fmtTot(t.rel)}</small>` : ''}</span>`; }).join('')}</div>`;
+}
+function vEvAll(eid) {
+  if (!needEvent(eid, 'evAll', eid)) return `<div class="empty">${tt('loading')}</div>`;
+  const ev = evState.ev;
+  if (!ev) return `<div class="empty">${tt('notFound')}</div>`;
+  const back = `<div class="row back"><button class="btn ghost sm" onclick="closeAll();flushAllEv();go('event','${esc(eid)}')">${tt('toEvent')}</button><span class="spacer"></span><span class="hint" id="ev-status" style="margin:0"></span></div>`;
+  if (ev.kind === 'screen') {
+    const ps = evState.att.filter(a => a.status === 'yes').map(a => a.user_id);
+    if (!ps.length) return back + `<p class="hint">${tt('needAttendees')}</p>`;
+    return back + `<h2>${tt('teamH')}</h2>
+      <div class="hint" style="margin:-8px 0 10px">${esc(evTitle(ev))} · <span class="num">${esc(fmtD(ev.play_date))}</span> (${dow(ev.play_date)}) · ${tt('scrAllHint')}</div>
+      <div class="card list scrall">${ps.map(u => scrAllRowHTML(u)).join('')}</div>`;
+  }
+  const ps = evPlayers();
+  if (!ps.length) return back + `<p class="hint">${tt('needAttendees')}</p>`;
+  const canAny = ps.some(canEditScore);
+  return back + `<h2>${tt('teamH')}</h2>
+    <div class="hint" style="margin:-8px 0 10px">${esc(evTitle(ev))} · <span class="num">${esc(fmtD(ev.play_date))}</span> (${dow(ev.play_date)})${canAny ? ' · ' + tt('teamTap') : ''}</div>
+    <div id="tsc-all">${allTotalsHTML()}${allTablesHTML()}</div>`;
+}
+function scrAllRowHTML(u) {
+  const rec = evState.screens[u], ed = canEditScore(u), fid = 'all:' + u, F = SCRF[fid] || {};
+  const nm = nameIn(evState.names, u);
+  const right = rec ? `<span class="num pscore">${rec.strokes}<small>${fmtTot(rec.strokes - rec.par)}</small></span>` : `<span class="hint" style="margin:0">${tt('scrNoneMe')}</span>`;
+  let body = '';
+  if (ed && F.S) body = `<div class="scr-mini">${scrMiniHTML(F.S)}<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm" ${F.busy ? 'disabled' : ''} onclick="scrSave('${esc(fid)}')">${tt('scrSave')}</button><button class="btn ghost sm" onclick="scrReset('${esc(fid)}')">${tt('scrCancel')}</button></div></div>`;
+  else if (ed && !rec) body = `<div class="row scr-in"><input type="url" id="scr-${esc(fid)}" value="${esc(F.text || '')}" placeholder="${esc(tt('scrLinkPh'))}" oninput="scrText('${esc(fid)}',this.value)" autocomplete="off">
+      <button class="btn sm" ${F.busy ? 'disabled' : ''} onclick="scrLoad('${esc(fid)}')">${F.busy ? tt('scrLoading') : tt('scrLoad')}</button>
+      <button class="btn ghost sm" onclick="go('evScore','${esc(evState.id)}|${esc(u)}')">${tt('scrDirect')}</button></div>`;
+  if (F.err) body += `<p class="err" style="margin:6px 0 0">${esc(tt(F.err))}</p>`;
+  return `<div class="item scrrow"><div class="row" style="width:100%">${avatar(nm, u)}<span class="grow tap" onclick="go('evScore','${esc(evState.id)}|${esc(u)}')"><b>${esc(nm)}</b>${rec ? ` <span class="hint" style="margin:0">${esc(rec.course)}</span>` : ''}</span>${right}</div>${body ? `<div style="width:100%">${body}</div>` : ''}</div>`;
+}
+// 약속 상세의 스크린 부분: 스코어 목록 + 결과
+function screenEventHTML(ev, yes) {
+  if (!yes.length) return `<p class="hint">${tt('needAttendees')}</p>`;
+  const rows = yes.map(u => ({ u, s: evState.screens[u] }));
+  const done = rows.filter(x => x.s).sort((a, b) => a.s.strokes - b.s.strokes || (a.s.strokes - a.s.par) - (b.s.strokes - b.s.par));
+  let rk = 0, prev;
+  return `<div class="sec-h">${tt('scoreList')}<span class="spacer"></span><button class="btn sm" onclick="go('evAll','${esc(ev.id)}')">${tt('teamBtn')}</button></div>
+    <div class="card list">${rows.map(({ u, s }) => `<div class="item tap" onclick="go('evScore','${esc(ev.id)}|${esc(u)}')">${avatar(nameIn(evState.names, u), u)}<span class="grow"><b>${esc(nameIn(evState.names, u))}</b>${u === me.id ? ` <span class="meb">${tt('you')}</span>` : ''}${s ? `<small class="hint" style="display:block;margin:0">${esc(s.course)}${s.src === 'gz' ? ' · ' + tt('scrFromGz') : ''}</small>` : ''}</span>
+      <span class="num pscore">${s ? `${s.strokes}<small>${fmtTot(s.strokes - s.par)}</small>` : `<small>${tt('scrNoneMe')}</small>`}</span><span class="chev">›</span></div>`).join('')}</div>
+    ${done.length ? `<div class="sec-h">${tt('resultH')}</div><div class="sc-wrap"><table class="stat rtable">
+      <tr><th>#</th><th>${tt('rkName')}</th><th>${tt('rkStrokes')}</th><th>±</th><th>${tt('colFw')}</th><th>GIR</th><th>${tt('colPutts')}</th></tr>
+      ${done.map((x, i) => { if (x.s.strokes !== prev) { rk = i + 1; prev = x.s.strokes; }
+        return `<tr class="${x.u === me.id ? 'me' : ''}"><td>${rk <= 3 ? `<span class="medal m${rk}">${rk}</span>` : rk}</td><td class="pl">${esc(nameIn(evState.names, x.u))}</td>
+          <td><b class="num">${x.s.strokes}</b></td><td class="num">${fmtTot(x.s.strokes - x.s.par)}</td>
+          <td class="num">${x.s.fwr != null ? fmtPct(x.s.fwr) : '-'}</td><td class="num">${x.s.girr != null ? fmtPct(x.s.girr) : '-'}</td><td class="num">${x.s.putts ?? '-'}</td></tr>`; }).join('')}
+    </table></div>` : ''}`;
+}
+async function delEvScreen(u) {
+  if (!await ask(tt('scrDelQ'))) return;
+  try { await q(sb.rpc('save_screen_score', { p_event: evState.id, p_user: u, p_data: null })); delete evState.screens[u]; rankStale(); if (u === me.id) evRoundsStale = true; render(); }
+  catch (e) { fail(e); }
+}
+
+/* ---- 4) 스크린 기록: 골프존 링크 / 직접 4항목 ---- */
+const SCRF = {};   // 입력 상태: fid → { mode, text, S, err, busy, redo, course, par, cd, gd, strokes }
+const fmtPct = v => v == null || !Number.isFinite(+v) ? '-' : (Math.round(+v * 10) / 10) + '%';
+const nOr = v => v == null || v === '' || !Number.isFinite(+v) ? null : +v;
+const gzDiff = v => { const n = nOr(v); return n == null ? null : Math.round((n + 1) / 2 * 2) / 2; };   // 골프존 화면 값 = (값+1)/2
+const fmtDiff = v => v == null ? '-' : (+v).toFixed(1);
+function diffText(S) {
+  if (S.cd != null && S.gd != null) return tt('scrDiff', fmtDiff(S.cd), fmtDiff(S.gd));
+  if (S.cd != null) return tt('scrDiffC1', fmtDiff(S.cd));
+  if (S.gd != null) return tt('scrDiffG1', fmtDiff(S.gd));
+  return '';
+}
+function gzKeyFrom(text) {
+  const s = String(text || '');
+  const m = s.match(/detail_share\/([^\s\/?#&"'<>]+)/);
+  if (m) { try { return { key: decodeURIComponent(m[1]) }; } catch (e) { return { key: m[1] }; } }
+  const sh = s.match(/https?:\/\/s\.golfzon\.com\/[A-Za-z0-9_-]{3,32}/);
+  return sh ? { short: sh[0] } : null;
+}
+const GZ_API = k => 'https://fairway.golfzon.com/v1/game/scorecard/sns/' + encodeURIComponent(k) + String.fromCharCode(63) + 'encRoundNo=' + encodeURIComponent(k);
+async function gzFetch(text) {
+  let k = gzKeyFrom(text); if (!k) throw 'gz_bad_link';
+  if (k.short) {
+    let d = null;
+    try { const r = await sb.functions.invoke('golfzon-link', { body: { url: k.short } }); d = r.data; if (r.error) d = null; } catch (e) { d = null; }
+    if (!d || !d.key) throw 'gz_short_fail';
+    k = { key: d.key };
+  }
+  let j;
+  try { const r = await fetch(GZ_API(k.key)); j = await r.json(); } catch (e) { throw 'gz_fetch_fail'; }
+  const E = j && j.entity;
+  if (!E || typeof E !== 'object') throw 'gz_not_found';
+  const sc = Array.isArray(E.scorecard) ? E.scorecard : [];
+  if (+E.playHoleCount !== 18 || +(E.skipHoleCount || 0) > 0 || sc.length !== 18 || sc.some(h => h.skipYn === 'Y')) throw 'gz_not18';
+  return gzToS(E);
+}
+// 가져오는 것만: 골프장 이름·타수·기준 파·난이도·홀인원·홀별(파·타수·퍼팅·멀리건)·드라이버·FW·GIR·퍼팅·버디~트리플·숏게임 근접률·티샷 산포도
+function gzToS(E) {
+  const holes = [...E.scorecard].sort((a, b) => (+a.holeNo || 0) - (+b.holeNo || 0)).map(h => ({ p: +h.basicParCount, s: +h.hitCount, pt: nOr(h.putCount), m: nOr(h.mulliganCount) || 0 }));
+  const A = E.analysis || {}, SA = E.shotAnalysis || {};
+  let shots = [];
+  try {
+    const g = typeof E.shotGroupJson === 'string' ? JSON.parse(E.shotGroupJson) : E.shotGroupJson;
+    shots = (g && Array.isArray(g.T) ? g.T : []).slice(0, 40).map(t => [+t.h, Math.round(+t.x * 10) / 10, Math.round(+t.y * 10) / 10, t.attr == null ? null : String(t.attr).slice(0, 8)])
+      .filter(a => a.slice(0, 3).every(Number.isFinite));
+  } catch (e) { shots = []; }
+  const sumS = holes.reduce((a, h) => a + h.s, 0), sumP = holes.reduce((a, h) => a + h.p, 0);
+  const S = { src: 'gz', course: String(E.ccName || '').trim().slice(0, 60) || '?', par: nOr(E.basicPar) ?? sumP, strokes: nOr(E.hitCount) ?? sumS,
+    cd: gzDiff(E.ccDifficulty), gd: gzDiff(E.greenDifficulty), ace: E.holeinoneYn === 'Y', holes,
+    drvAvg: nOr(A.averageDriverDistance), drvMax: nOr(A.maxDriverDistance), fwr: nOr(A.fairwayRate), girr: nOr(A.greenRate),
+    putts: nOr(A.totalPutCount) ?? (holes.every(h => h.pt != null) ? holes.reduce((a, h) => a + h.pt, 0) : null),
+    cnt: { b: nOr(A.birdieCount), p: nOr(A.parCount), bo: nOr(A.bogeyCount), d: nOr(A.doubleBogeyCount), t: nOr(A.tripleBogeyCount) },
+    near: nOr(SA.prNearshort), shots };
+  S.sum = screenSum(S);
+  return S;
+}
+// 랭킹 요약용 숫자 (FW·GIR은 골프존 비율로 개수 환산)
+function screenSum(S) {
+  if (S.src !== 'gz' || !Array.isArray(S.holes)) return { putts: 0, putt_n: 0, gir: 0, gir_n: 0, fw: 0, fw_n: 0 };
+  const fwN = S.holes.filter(h => h.p > 3).length;
+  const gir = S.girr != null ? Math.round(S.girr / 100 * 18) : S.holes.filter(h => h.pt != null && h.s - h.pt <= h.p - 2).length;
+  return { putts: S.putts ?? 0, putt_n: S.putts != null ? 18 : 0, gir: Math.max(0, Math.min(18, gir)), gir_n: 18,
+           fw: S.fwr != null ? Math.max(0, Math.min(fwN, Math.round(S.fwr / 100 * fwN))) : 0, fw_n: S.fwr != null ? fwN : 0 };
+}
+// 파세이브율: 그린을 놓친 홀(타수-퍼팅 > 파-2) 중 파 이하로 끝낸 비율
+function parSave(S) {
+  if (!Array.isArray(S.holes)) return null;
+  const ch = S.holes.filter(h => h.pt != null && h.s - h.pt > h.p - 2);
+  return { a: ch.filter(h => h.s <= h.p).length, b: ch.length };
+}
+const holesKey = S => Array.isArray(S.holes) ? S.holes.map(h => h.s).join(',') : '';
+const dupKey = (date, S) => S.src === 'gz' ? [date, S.course.trim().toLowerCase(), holesKey(S)].join('|') : null;
+function scrMiniHTML(S) {
+  const d = diffText(S);
+  return `<b>${esc(S.course)}</b> <span class="num"><b>${S.strokes}</b> (${fmtTot(S.strokes - S.par)})</span> <span class="hint" style="margin:0">PAR ${S.par}${d ? ' · ' + esc(d) : ''}</span>${S.ace ? ` <span class="badge acebadge">${tt('scrAce')}</span>` : ''}`;
+}
+function shotsSVG(shots) {
+  if (!shots || !shots.length) return `<p class="hint">${tt('scrShotsNone')}</p>`;
+  const W = 320, H = 280, pad = 26;
+  const ymax = Math.max(250, Math.ceil(Math.max(...shots.map(s => s[2])) / 50) * 50);
+  const xmax = Math.max(30, Math.ceil(Math.max(...shots.map(s => Math.abs(s[1]))) / 10) * 10);
+  const X = x => W / 2 + x / xmax * (W / 2 - pad), Y = y => H - pad - y / ymax * (H - pad * 2);
+  let grid = '';
+  for (let y = 50; y <= ymax; y += 50) grid += `<line x1="${pad}" x2="${W - pad}" y1="${Y(y)}" y2="${Y(y)}" class="g"/><text x="${pad - 4}" y="${Y(y) + 4}" text-anchor="end">${y}</text>`;
+  const pts = shots.map(s => `<g><circle cx="${X(s[1]).toFixed(1)}" cy="${Y(s[2]).toFixed(1)}" r="7" class="pt"/><text x="${X(s[1]).toFixed(1)}" y="${(Y(s[2]) + 3.5).toFixed(1)}" text-anchor="middle" class="pn">${s[0]}</text></g>`).join('');
+  return `<svg class="shots" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(tt('scrShots'))}">
+    <rect x="${X(-15)}" y="${pad}" width="${X(15) - X(-15)}" height="${H - pad * 2}" class="fwband"/>
+    ${grid}<line x1="${W / 2}" x2="${W / 2}" y1="${pad}" y2="${H - pad}" class="c"/>
+    <text x="${W - pad}" y="${H - 8}" text-anchor="end">±${xmax}</text>${pts}</svg>`;
+}
+function screenDetailHTML(S) {
+  const d = diffText(S), ps = parSave(S);
+  const tile = (k, v) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  let html = `<div class="card scrhero"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="kb screen">${tt('kind_screen')}</span><b class="grow">${esc(S.course)}</b><span class="badge plain">${tt(S.src === 'gz' ? 'scrFromGz' : 'scrFromMe')}</span>${S.ace ? `<span class="badge acebadge">${tt('scrAce')}</span>` : ''}</div>
+    <div class="rsum"><div class="k"><small>${tt('scrStrokes')}</small><b>${S.strokes}</b></div><div class="k gold"><small>${tt('scrRel')}</small><b>${fmtTot(S.strokes - S.par)}</b></div><div class="k"><small>${tt('scrPar')}</small><b>${S.par}</b></div></div>
+    ${d ? `<div class="hint" style="margin:10px 0 0">${esc(d)}</div>` : ''}</div>`;
+  if (S.src !== 'gz') return html;
+  html += `<div class="tiles ftiles">
+    ${tile(tt('scrDrv'), S.drvAvg != null ? S.drvAvg + 'm' : '-')}${tile(tt('scrDrvMax'), S.drvMax != null ? S.drvMax + 'm' : '-')}${tile(tt('scrFw'), fmtPct(S.fwr))}
+    ${tile(tt('scrGir'), fmtPct(S.girr))}${tile(tt('scrPutts'), S.putts ?? '-')}${tile(tt('scrParSave'), ps && ps.b ? `${Math.round(ps.a / ps.b * 1000) / 10}%<small> ${ps.a}/${ps.b}</small>` : '-')}
+    ${tile(tt('scrNear'), fmtPct(S.near))}</div>`;
+  const c = S.cnt || {};
+  html += `<div class="sec-h">${tt('scrDist')}</div><div class="card scrdist">${[['b', 'scrBirdie', 'bd'], ['p', 'scrParN', ''], ['bo', 'scrBogey', 'bg'], ['d', 'scrDouble', 'db'], ['t', 'scrTriple', 'db']].map(([k, l, cl]) => `<span><small>${tt(l)}</small><b class="num sv ${cl}">${c[k] ?? '-'}</b></span>`).join('')}</div>`;
+  if (Array.isArray(S.holes) && S.holes.length === 18) {
+    const half = i0 => { const H = S.holes.slice(i0, i0 + 9), sum = k => H.reduce((a, h) => a + (h[k] || 0), 0);
+      return `<div class="sc-wrap"><table class="hsc scrh"><thead><tr><th class="lab">${tt('hole')}</th>${H.map((_, i) => `<th>${i0 + i + 1}</th>`).join('')}<th class="tt">${tt('sumShort')}</th></tr></thead><tbody>
+        <tr class="par"><td class="lab">${tt('par')}</td>${H.map(h => `<td>${h.p}</td>`).join('')}<td class="tt">${sum('p')}</td></tr>
+        <tr class="srow"><td class="lab">${tt('score')}</td>${H.map(h => `<td class="scc ${scMark(h.s - h.p)}"><span class="sv num">${h.s}</span></td>`).join('')}<td class="tt"><b>${sum('s')}</b></td></tr>
+        <tr class="putt"><td class="lab">${tt('puttsShort')}</td>${H.map(h => `<td>${h.pt ?? ''}</td>`).join('')}<td class="tt">${H.every(h => h.pt != null) ? sum('pt') : ''}</td></tr>
+        <tr class="mull"><td class="lab">${tt('scrMull')}</td>${H.map(h => `<td>${h.m ? h.m : ''}</td>`).join('')}<td class="tt">${sum('m') || ''}</td></tr></tbody></table></div>`; };
+    html += `<div class="sec-h">${tt('scrHoles')}</div><div class="card scrholes">${half(0)}${half(9)}</div>`;
+  }
+  html += `<div class="sec-h">${tt('scrShots')}</div><div class="card">${shotsSVG(S.shots)}</div>`;
+  return html;
+}
+const DIFF_OPTS = cur => `<option value="">${tt('scrDiffNone')}</option>` + [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map(v => `<option value="${v}" ${+cur === v && cur !== '' && cur != null ? 'selected' : ''}>${v.toFixed(1)}</option>`).join('');
+function screenFormHTML(fid) {
+  const F = SCRF[fid] = SCRF[fid] || { mode: 'link', text: '' };
+  const tabs = `<div class="seg full" style="margin-bottom:12px">${[['link', tt('scrLink')], ['manual', tt('scrManual')]].map(([v, l]) => `<button type="button" class="${F.mode === v ? 'on' : ''}" onclick="scrMode('${esc(fid)}','${v}')">${l}</button>`).join('')}</div>`;
+  const err = F.err ? `<p class="err" style="margin:8px 0 0">${esc(tt(F.err))}</p>` : '';
+  if (F.S) return `<div class="sec-h">${tt('scrPreview')}</div>${screenDetailHTML(F.S)}${err}
+    <div class="ffoot"><button class="btn block" ${F.busy ? 'disabled' : ''} onclick="scrSave('${esc(fid)}')">${tt('scrSave')}</button><button type="button" class="linkbtn" onclick="scrReset('${esc(fid)}')">${tt('scrCancel')}</button></div>`;
+  if (F.mode === 'link') return `<div class="card">${tabs}
+    <input type="url" id="scr-${esc(fid)}" value="${esc(F.text || '')}" placeholder="${esc(tt('scrLinkPh'))}" oninput="scrText('${esc(fid)}',this.value)" autocomplete="off">
+    <p class="hint" style="margin:8px 0 0">${tt('scrLinkHint')}</p>${err}
+    <button class="btn block" style="margin-top:12px" ${F.busy ? 'disabled' : ''} onclick="scrLoad('${esc(fid)}')">${F.busy ? tt('scrLoading') : tt('scrLoad')}</button></div>`;
+  return `<div class="card">${tabs}
+    <label class="f">${tt('scrCourse')}</label><input type="text" id="sm-course" maxlength="60" value="${esc(F.course || '')}" placeholder="${esc(tt('scrCoursePh'))}" oninput="SCRF['${esc(fid)}'].course=this.value">
+    <div class="two" style="gap:10px">
+      <div><label class="f">${tt('scrPar')}</label><input type="number" id="sm-par" inputmode="numeric" min="54" max="108" value="${esc(F.par ?? 72)}" oninput="SCRF['${esc(fid)}'].par=this.value"></div>
+      <div><label class="f">${tt('scrStrokes')}</label><input type="number" id="sm-strokes" inputmode="numeric" min="18" max="300" value="${esc(F.strokes ?? '')}" oninput="SCRF['${esc(fid)}'].strokes=this.value"></div>
+    </div>
+    <div class="two" style="gap:10px">
+      <div><label class="f">${tt('scrDiffC')}</label><select id="sm-cd" onchange="SCRF['${esc(fid)}'].cd=this.value">${DIFF_OPTS(F.cd)}</select></div>
+      <div><label class="f">${tt('scrDiffG')}</label><select id="sm-gd" onchange="SCRF['${esc(fid)}'].gd=this.value">${DIFF_OPTS(F.gd)}</select></div>
+    </div>${err}
+    <button class="btn block" style="margin-top:14px" ${F.busy ? 'disabled' : ''} onclick="scrSaveManual('${esc(fid)}')">${tt('scrSave')}</button></div>`;
+}
+function scrRerender(fid) { if (fid.startsWith('all:')) { const el = document.querySelector('.scrall'); if (el && evState.ev) { el.innerHTML = evState.att.filter(a => a.status === 'yes').map(a => scrAllRowHTML(a.user_id)).join(''); return; } } render(); }
+function scrMode(fid, m) { const F = SCRF[fid]; F.mode = m; F.err = ''; render(); }
+function scrText(fid, v) { (SCRF[fid] = SCRF[fid] || {}).text = v; }
+function scrReset(fid) { const F = SCRF[fid] || {}; SCRF[fid] = { mode: F.mode || 'link', text: '', redo: F.redo }; scrRerender(fid); }
+function scrRedo(fid) { SCRF[fid] = { mode: 'link', text: '', redo: true }; render(); }
+async function scrLoad(fid) {
+  const F = SCRF[fid] = SCRF[fid] || {};
+  const inp = document.getElementById('scr-' + fid); if (inp) F.text = inp.value;
+  if (!String(F.text || '').trim() || F.busy) return;
+  F.busy = true; F.err = ''; scrRerender(fid);
+  try { F.S = await gzFetch(F.text); }
+  catch (e) { F.err = typeof e === 'string' ? e : 'gz_fetch_fail'; console.error(e); }
+  finally { F.busy = false; scrRerender(fid); }
+}
+function scrManualS(F) {
+  const course = String(F.course || '').trim().slice(0, 60), par = parseInt(F.par, 10), strokes = parseInt(F.strokes, 10);
+  if (!course || !(par >= 54 && par <= 108) || !(strokes >= 18 && strokes <= 300) || strokes < par - 20) return null;
+  const S = { src: 'manual', course, par, strokes, cd: F.cd === '' || F.cd == null ? null : +F.cd, gd: F.gd === '' || F.gd == null ? null : +F.gd };
+  S.sum = screenSum(S); return S;
+}
+function scrSaveManual(fid) {
+  const F = SCRF[fid], v = id => document.getElementById(id)?.value;
+  ['course', 'par', 'strokes', 'cd', 'gd'].forEach(k => { const x = v('sm-' + k); if (x != null) F[k] = x; });
+  const S = scrManualS(F);
+  if (!S) { F.err = 'scr_need'; render(); return; }
+  F.S = S; scrSave(fid);
+}
+async function scrSave(fid) {
+  const F = SCRF[fid]; if (!F || !F.S || F.busy) return;
+  if (fid === 'nr') return saveNewScreen();
+  const u = fid.split(':')[1];
+  const k = holesKey(F.S);
+  if (F.S.src === 'gz' && Object.entries(evState.screens).some(([o, s]) => o !== u && s.src === 'gz' && holesKey(s) === k && s.course === F.S.course)) { F.err = 'gz_dup_ev'; scrRerender(fid); return; }
+  F.busy = true; F.err = ''; scrRerender(fid);
+  try {
+    await q(sb.rpc('save_screen_score', { p_event: evState.id, p_user: u, p_data: F.S }));
+    evState.screens[u] = F.S; delete SCRF[fid]; delete SCRF['ev:' + u]; delete SCRF['all:' + u];
+    rankStale(); if (u === me.id) evRoundsStale = true;
+    toast(tt('scrSaved'));
+    if (view.name === 'evAll') scrRerender('all:' + u); else render();
+  } catch (e) { F.busy = false; scrRerender(fid); fail(e); }
+}
+
+/* ---- 5) 개인 기록: 필드 / 스크린 ---- */
+let nrState = { kind: 'field', date: '' };
+function setNrKind(k) { const d = document.getElementById('nr-date'); if (d) nrState.date = d.value; nrState.kind = k; render(); }
+function vNewRound() {
+  if (!nrState.date) nrState.date = today();
+  const kindSeg = `<label class="f">${tt('scrKindQ')}</label><div class="seg full">${[['field', tt('kind_field')], ['screen', tt('kind_screen')]].map(([v, l]) => `<button type="button" class="${nrState.kind === v ? 'on' : ''}" onclick="setNrKind('${v}')">${l}</button>`).join('')}</div>`;
+  const dateIn = `<label class="f">${tt('date')}</label><input type="date" id="nr-date" value="${esc(nrState.date)}" onchange="nrState.date=this.value">`;
+  if (nrState.kind === 'screen') return `<h2>${tt('newRoundH')}</h2><div class="card">${kindSeg}${dateIn}</div>${screenFormHTML('nr')}
+    <div class="ffoot"><button type="button" class="linkbtn" onclick="nrDone();go('home')">${tt('cancel')}</button></div>`;
+  setTimeout(syncBack, 0);
+  return `<h2>${tt('newRoundH')}${info('nineHint')}</h2>
+  <div class="card">
+    ${kindSeg}${dateIn}
+    <div id="pk-wrap">${coursePickHTML()}</div>
+    <p class="hint" style="margin:10px 0 0">${tt('teeHint')}</p>
+    ${formFoot(`<button class="btn block" onclick="createRound()">${tt('start')}</button>`, "nrDone();go('home')")}
+  </div>`;
+}
+function nrDone() { nrState = { kind: nrState.kind, date: '' }; delete SCRF.nr; }
+function createRound() {
+  const pc = pickedCards(); if (!pc) return alert(tt('needCourse'));
+  if (freeFull('rounds')) return alert(tt('err_free_rounds'));
+  const r = { id: uid(), date: document.getElementById('nr-date').value, cards: pc.map(x => ({ courseId: x.courseId, tee: x.tee, snap: x.snap, holes: x.snap.holes.map(emptyHole) })) };
+  db.rounds.push(r); nrDone(); save(); go('round', r.id);
+}
+const myScreens = () => (db.screens || []).concat(myEventScreens);
+function saveNewScreen() {
+  const F = SCRF.nr, d = document.getElementById('nr-date'); if (d) nrState.date = d.value;
+  const date = nrState.date || today();
+  if (freeFull('rounds')) return alert(tt('err_free_rounds'));
+  const k = dupKey(date, F.S);
+  if (k && myScreens().some(x => dupKey(x.date, x) === k)) { F.err = 'gz_dup'; render(); return; }
+  const rec = { id: uid(), date, ...F.S };
+  db.screens = db.screens || []; db.screens.push(rec);
+  nrDone(); save(); toast(tt('scrSaved')); go('screen', rec.id);
+}
+// 개인 스크린 기록 보기
+function vScreen(id) {
+  const S = (db.screens || []).find(x => x.id === id);
+  if (!S) return `<div class="row back"><button class="btn ghost sm" onclick="go('home')">${tt('toList')}</button></div><div class="empty">${tt('roundNotFound')}</div>`;
+  return `<div class="row rtop"><button class="btn ghost sm" onclick="go('home')">${tt('toList')}</button><span class="spacer"></span>${CLOUD ? `<button class="btn sm" onclick="manualSave()">${tt('save')}</button>` : ''}</div>
+    <div class="rdate"><input type="date" value="${esc(S.date)}" onchange="setScreenDate('${esc(id)}',this.value)"><span class="num">${esc(fmtD(S.date))} (${S.date ? dow(S.date) : ''})</span></div>
+    ${S.groupName ? `<p class="hint">${esc(tt('copyOf', S.groupName))}</p>` : ''}
+    ${screenDetailHTML(S)}
+    <div class="card list" style="margin-top:28px"><div class="item tap danger-row" onclick="delScreen('${esc(id)}')"><span class="grow">${tt('scrDel')}</span></div></div>`;
+}
+function setScreenDate(id, v) {
+  const S = (db.screens || []).find(x => x.id === id); if (!S || !v) return;
+  const k = dupKey(v, S);
+  if (k && myScreens().some(x => x !== S && dupKey(x.date, x) === k)) { alert(tt('gz_dup')); render(); return; }
+  S.date = v; save(); render();
+}
+async function delScreen(id) {
+  if (!await ask(tt('scrDelQ'))) return;
+  db.screens = (db.screens || []).filter(x => x.id !== id); save(); go('home');
+}
+function freeFull(kind) {
+  if (!(CLOUD && !!me && myPlan() === 'free')) return false;
+  return kind === 'rounds' ? (db.rounds || []).length + (db.screens || []).length >= 3 : (db[kind] || []).length >= 3;
+}
+// 랭킹용 요약: 필드 + 스크린
+function summarizeScreen(S) {
+  const m = S.sum || screenSum(S);
+  return { round_id: S.id, played_on: S.date, course: String(S.course || '').slice(0, 80), course_ids: [], tee: null, kind: 'screen',
+           par: S.par, rating: null, strokes: S.strokes, putts: m.putts, putt_n: m.putt_n, gir: m.gir, gir_n: m.gir_n, fw: m.fw, fw_n: m.fw_n };
+}
+async function syncSummaries() {
+  const cur = {};
+  db.rounds.filter(isFull).forEach(r => cur[r.id] = summarize(r));
+  (db.screens || []).filter(S => S.date && S.par >= 54 && S.par <= 108).forEach(S => cur[S.id] = summarizeScreen(S));
+  const kk = s => sumKey(s) + '|' + (s.kind || 'field');
+  const up = Object.values(cur).filter(s => !synced[s.round_id] || kk(synced[s.round_id]) !== kk(s));
+  const gone = Object.keys(synced).filter(id => !cur[id]);
+  if (gone.length) { const { error } = await sb.from('round_summaries').delete().eq('user_id', me.id).in('round_id', gone); if (error) throw error; }
+  if (up.length) { const { error } = await sb.from('round_summaries').upsert(up.map(s => ({ kind: 'field', ...s, user_id: me.id, source: 'personal' }))); if (error) throw error; }
+  synced = cur;
+  if (up.length || gone.length) rankStale();
+}
+// 약속 라운드(필드·스크린)와 사본
+let myEventScreens = [];
+function copyToRound(c) {
+  if (c.screen && typeof c.screen === 'object') return { id: copyRoundId(c.event_id), date: c.play_date, source: 'copy', groupName: c.group_name || '', title: c.title || '', ...c.screen, _screen: true };
+  const cards = Array.isArray(c.cards) ? c.cards.slice(0, 2) : [];
+  if (!cards.length || !cards.every(x => x && x.snap && Array.isArray(x.snap.holes))) return null;
+  const r = { id: copyRoundId(c.event_id), date: c.play_date, source: 'copy', groupName: c.group_name || '', title: c.title || '',
+    cards: cards.map((x, ci) => ({ courseId: x.courseId, tee: x.tee, snap: x.snap, holes: Array.from({ length: 9 }, (_, i) => normHole(c.holes?.[ci * 9 + i])) })) };
+  if (c.tee) applyTee(r.cards, c.tee);
+  return r.cards.some(cd => cd.holes.some(h => h.score != null)) ? r : null;
+}
+async function loadMyEventRounds() {
+  if (!CLOUD || !me) { myEventRounds = []; myEventScreens = []; return; }
+  let copies = null;
+  try { copies = await q(sb.from('round_copies').select('*').eq('user_id', me.id).eq('claimed', false)); } catch (e) { console.error(e); }
+  const sc = await q(sb.from('event_scores').select('event_id,holes,tee,screen').eq('user_id', me.id));
+  const evs = sc.length ? await q(sb.from('events').select('id,group_id,kind,title,play_date,cards').in('id', sc.map(x => x.event_id))) : [];
+  const mem = await q(sb.from('group_members').select('group_id').eq('user_id', me.id));
+  const inG = new Set(mem.map(m => m.group_id));
+  const gids = [...new Set(evs.map(e => e.group_id))].filter(g => inG.has(g));
+  const gs = gids.length ? await q(sb.from('groups').select('id,name').in('id', gids)) : [];
+  const has = new Set(db.rounds.map(r => r.id).concat((db.screens || []).map(s => s.id)));
+  const gname = e => (gs.find(g => g.id === e.group_id) || {}).name || '';
+  const live = e => (inG.has(e.group_id) || copies == null) && !has.has(copyRoundId(e.id));
+  myEventRounds = evs.filter(e => e.kind === 'field' && e.cards && live(e)).map(e => {
+    const s = sc.find(x => x.event_id === e.id);
+    if (!(s.holes || []).some(h => h && h.score != null)) return null;
+    const r = evRoundFor(e, s.holes, s.tee); r.groupName = gname(e); return r;
+  }).filter(Boolean);
+  myEventScreens = evs.filter(e => e.kind === 'screen' && live(e)).map(e => {
+    const s = sc.find(x => x.event_id === e.id);
+    return s && s.screen ? { id: 'ev-' + e.id, date: e.play_date, source: 'event', eventId: e.id, groupName: gname(e), ...s.screen } : null;
+  }).filter(Boolean);
+  evRoundsStale = false;
+  if (!copies || claiming) return;
+  const linked = new Set(myEventRounds.map(r => r.eventId).concat(myEventScreens.map(r => r.eventId)));
+  const detach = copies.filter(c => !linked.has(c.event_id));
+  if (!detach.length) return;
+  claiming = true;
+  try {
+    const added = [];
+    detach.forEach(c => {
+      if (has.has(copyRoundId(c.event_id))) return;
+      const r = copyToRound(c); if (!r) return;
+      if (r._screen) { delete r._screen; db.screens = db.screens || []; db.screens.push(r); } else db.rounds.push(r);
+      added.push(r.id);
+    });
+    if (added.length) {
+      const { error } = await sb.from('books').upsert({ user_id: me.id, data: onlyRounds(db), updated_at: new Date().toISOString() });
+      if (error) { db.rounds = db.rounds.filter(r => !added.includes(r.id)); db.screens = (db.screens || []).filter(r => !added.includes(r.id)); throw error; }
+      syncSummaries().catch(e => console.error(e));
+    }
+    await q(sb.rpc('claim_round_copies', { p_events: detach.map(c => c.event_id) }));
+  } catch (e) { console.error(e); } finally { claiming = false; }
+}
+function openRound(id) {
+  if (String(id).startsWith('ev-')) return go('event', id.slice(3));
+  if ((db.screens || []).some(s => s.id === id)) return go('screen', id);
+  go('round', id);
+}
+// 기록 목록: 필드 + 스크린을 날짜순으로
+function vHome() {
+  const items = allMyRounds().map(r => ({ r, kind: 'field' })).concat(myScreens().map(r => ({ r, kind: 'screen' })))
+    .sort((a, b) => (b.r.date || '').localeCompare(a.r.date || '') || (b.r.id < a.r.id ? -1 : 1));
+  if (!recCal.month) recCal.month = ym(today());
+  const marks = {};
+  items.filter(x => x.r.date && ym(x.r.date) === recCal.month).forEach(x => (marks[x.r.date] = marks[x.r.date] || []).push(x.kind));
+  const list = items.filter(x => recCal.day ? x.r.date === recCal.day : (x.r.date || '').slice(0, 7) === recCal.month);
+  const label = recCal.day ? `${nn(recCal.day)} (${dow(recCal.day)})` : (lang === 'ko' ? `${+recCal.month.slice(5)}월 라운드` : tt('roundsH'));
+  const latest = items.find(x => x.r.date)?.r;
+  const empty = !items.length ? `<div class="empty">${tt('noRounds')}</div>`
+    : `<div class="empty" style="padding:14px 0">${tt(recCal.day ? 'recNoDay' : 'recNoMonth')}${!recCal.day && latest && ym(latest.date) !== recCal.month ? `<br><button class="linkbtn" onclick="jumpRecLatest('${esc(latest.date)}')">${tt('recLatest', nn(latest.date))}</button>` : ''}</div>`;
+  const gbOf = r => r.source === 'event' ? ` <span class="badge grp">${esc(r.groupName || tt('fromGroup'))}</span>`
+    : r.source === 'copy' ? ` <span class="badge cpy">${esc(r.groupName ? tt('copyOf', r.groupName) : tt('copyB'))}</span>` : '';
+  return `
+  <div class="row phead rhead"><h2>${tt('roundsH')}${CLOUD ? '' : info('localNote')}</h2><span class="spacer"></span>
+    <button class="btn accent" onclick="go('newRound')">${tt('newRoundBtn')}</button></div>
+  ${calGrid(recCal.month, recCal.day, marks, 'moveRecMonth', 'pickRecDay')}
+  <div class="sec-h">${label}</div>
+  ${list.length ? list.map(({ r, kind }) => {
+      if (kind === 'screen') return `<div class="card list-item scritem ${r.source === 'event' ? 'rgroup' : ''}" onclick="openRound('${esc(r.id)}')">
+        <div class="date">${esc(fmtD(r.date))}</div>
+        <div class="ri"><div><span class="kb screen">${tt('kind_screen')}</span> ${esc(r.course)}${gbOf(r)}</div></div>
+        <div class="score sc2"><b>${r.strokes}</b><span class="hc2">${tt('scrRel')} <b>${fmtTot(r.strokes - r.par)}</b></span></div></div>`;
+      const t = roundTotals(r);
+      const full = r.cards.length === 2 && t.scored >= 18;
+      return `<div class="card list-item ${r.source === 'event' ? 'rgroup' : ''}" onclick="openRound('${esc(r.id)}')">
+        <div class="date">${esc(fmtD(r.date))}</div>
+        <div class="ri"><div>${esc(roundName(r))}${gbOf(r)}${full ? '' : ` <span class="badge wipb">${tt('wipB')}</span>`}</div>
+          </div>
+        ${full ? `<div class="score sc2"><b>${t.strokes}</b><span class="hc2">${tt('hcp')} <b>${t.hcp == null ? '-' : fmt1(t.hcp)}</b></span></div>`
+          : `<div class="score sc2 wip"><b class="num">${t.scored}<small>/${r.cards.length * 9}</small></b></div>`}
+      </div>`; }).join('') : empty}`;
+}
+
+/* ---- 6) 랭킹: 필드 / 스크린 ---- */
+let rankKind = (() => { try { return localStorage.getItem('gm_rank_kind') === 'screen' ? 'screen' : 'field'; } catch (e) { return 'field'; } })();
+function setRankKind(k) { rankKind = k; try { localStorage.setItem('gm_rank_kind', k); } catch (e) {} render(); }
+const kindRows = rows => (rows || []).filter(s => (s.kind || 'field') === rankKind);
+const kindSegHTML = () => segHTML([['field', tt('kind_field')], ['screen', tt('kind_screen')]], rankKind, 'setRankKind');
+
+/* ---- 공통: 상단 간략/상세 (스크린 약속에선 숨김) + 계정 버튼 사진 ---- */
+function drawModeSeg() {
+  let el = document.getElementById('modeseg');
+  if (!el) { el = document.createElement('div'); el.id = 'modeseg'; el.className = 'modeseg'; document.querySelector('.mainbar .wrap').appendChild(el); }
+  const scrEv = ['evScore', 'evAll'].includes(view.name) && evState.ev && evState.ev.kind === 'screen' && evState.id === evIdOf(view.arg);
+  const show = (view.name === 'round' || view.name === 'evScore' || view.name === 'evAll') && !scrEv;
+  el.style.display = show ? '' : 'none';
+  const team = view.name === 'evScore' || view.name === 'evAll';
+  el.innerHTML = show ? ['simple', 'full'].concat(team ? ['team'] : []).map(m => `<button class="${(view.name === 'evAll' ? m === 'team' : scMode === m) ? 'on' : ''}" onclick="setScView('${m}')">${tt('md_' + m)}</button>`).join('') : '';
+  let ab = document.getElementById('acctbtn');
+  if (!ab) { ab = document.createElement('button'); ab.id = 'acctbtn'; ab.className = 'acctbtn'; document.querySelector('.mainbar .wrap').appendChild(ab); }
+  ab.style.display = show || !CLOUD ? 'none' : '';
+  ab.className = 'acctbtn' + (view.name === 'account' ? ' on' : '');
+  ab.onclick = () => me ? go('account') : goAuth('in');
+  ab.innerHTML = `${me && me.avatar ? `<span class="av img abav"><img src="${esc(avatarUrl(me.avatar))}" alt="" onerror="this.parentNode.remove()"></span>` : TAB_ICONS.account}<span>${me ? esc(me.handle || tt('tab_account')) : tt('nav_login')}</span>`;
 }
 
 document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });   // v1.2.1 iOS 화면 확대 막기
