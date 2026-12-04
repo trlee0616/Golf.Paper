@@ -1192,6 +1192,25 @@ input.scrlink{width:100%;height:48px;font-size:15px}
 /* v2.0.2 파3 페어웨이 칸: 칸 전체 X */
 .sc td.hatch,.hsc td:has(> .na){background-color:#F1F4F2 !important;background-image:linear-gradient(to top right,transparent calc(50% - 1px),#AEB8B2 calc(50% - 1px),#AEB8B2 calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#AEB8B2 calc(50% - 1px),#AEB8B2 calc(50% + 1px),transparent calc(50% + 1px)) !important}
 .hsc td:has(> .na) .na{visibility:hidden}
+/* v2.0.3 사용 설명서 */
+.gdbar{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin:-4px 0 14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.gdbar b{font-size:15px}
+.gd-ico svg,.gdbar svg{width:20px;height:20px;fill:none;stroke:#0E3B2E;stroke-width:1.8;stroke-linejoin:round;display:block}
+.gd-more{font-size:13px;color:var(--ink2)}
+.gd-list{padding:4px 0}
+.gd-i{display:flex;align-items:center;gap:10px;padding:13px 14px;border-top:1px solid var(--line);font-size:15px}
+.gd-i:first-child{border-top:0}
+.gd-no{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 6px;border-radius:12px;background:#0E3B2E;color:#fff;font-size:12.5px;font-weight:700}
+.gd-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gd-cnt{font-size:13px;color:var(--ink2)}
+.gd-arr{color:var(--muted);font-size:18px}
+.gd-img{margin:4px 0 12px;border-radius:14px;overflow:hidden;background:#f3f4f6;min-height:240px}
+.gd-img img{display:block;width:100%;height:auto}
+.gd-img .gd-err{display:none}
+.gd-img.err{min-height:0}.gd-img.err img{display:none}.gd-img.err .gd-err{display:block}
+.gd-nav{display:flex;justify-content:space-between;margin:0 0 16px}
+.gz-note{margin:-4px 0 10px}
+.gd-t{flex:1;min-width:0}
 </style>
 </head>
 <body spellcheck="false"><noscript><h1>Golf.MOIM · 골프 모임 앱</h1><p>골프 모임(동아리·친구·직장 모임)의 라운드 약속을 잡고, 18홀 스코어를 기록하고, 핸디캡과 모임 랭킹을 확인하는 골프 모임 앱입니다. 모임 참가와 기록은 무료예요.</p><ul><li>모임 만들기와 초대 코드</li><li>필드·스크린 약속과 참석 관리</li><li>홀별 스코어카드와 기록 통계</li><li>대한골프협회 코스레이팅 기반 핸디캡</li><li>모임 랭킹·친구 랭킹</li></ul></noscript>
@@ -1952,7 +1971,7 @@ async function copyText(v, msg) { try { await navigator.clipboard.writeText(v); 
    화면 이동
    ========================================================= */
 // v1.2.4 주소 뒤에 지금 화면을 적어 둬서 새로고침해도 그대로 (#/group/아이디)
-const ROUTE_OK = ['groups', 'group', 'event', 'evScore', 'evAll', 'eventEdit', 'friends', 'friend', 'rank', 'home', 'records', 'courses', 'course', 'round', 'screen', 'account', 'notices', 'join'];
+const ROUTE_OK = ['guide', 'groups', 'group', 'event', 'evScore', 'evAll', 'eventEdit', 'friends', 'friend', 'rank', 'home', 'records', 'courses', 'course', 'round', 'screen', 'account', 'notices', 'join'];
 const ROUTE0 = (() => { const m = (location.hash || '').match(/^#\/([A-Za-z]+)(?:\/(.+))?$/); if (!m || !ROUTE_OK.includes(m[1])) return null; let a; try { a = m[2] != null ? decodeURIComponent(m[2]) : undefined; } catch (e) { return null; } return { name: m[1], arg: a }; })();
 let view = ROUTE0 || { name: CLOUD ? (pendingJoinAtLoad() ? 'join' : 'menu') : 'home' };
 function pendingJoinAtLoad() { return /[?&#]join[-=][A-Za-z0-9]{6}/.test((location.search || '') + (location.hash || '')); }
@@ -1982,7 +2001,7 @@ function tabGo(n) { go(CLOUD && NAV_MAP[view.name] === n ? 'menu' : n); }
 const NAV = [['groups'], ['home'], ['friends'], ['rank']];
 const NAV_MAP = { join: 'menu', menu: 'menu', groups: 'groups', group: 'groups', event: 'groups', eventNew: 'groups', eventEdit: 'groups', evScore: 'groups', evAll: 'groups',
   home: 'home', round: 'home', screen: 'home', newRound: 'home', records: 'home', courses: 'home', course: 'home', courseEdit: 'home', backup: 'home',
-  friends: 'friends', friend: 'friends', rank: 'rank', account: 'account', promo: 'account', newpw: 'account', notices: 'menu', admin: 'account' };
+  friends: 'friends', friend: 'friends', rank: 'rank', account: 'account', promo: 'account', newpw: 'account', notices: 'menu', guide: 'menu', admin: 'account' };
 const REC_TABS = ['home', 'records', 'courses'];
 const TAB_ICONS = {
   groups: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.5 2 4.5 4.9"/></svg>',
@@ -2022,7 +2041,7 @@ function render() {
   if (CLOUD && evRoundsStale && NAV_MAP[view.name] === 'home') { app.innerHTML = `<div class="empty">${tt('loading')}</div>`; loadMyEventRounds().catch(fail).finally(() => { evRoundsStale = false; render(); }); return; }
   const V = { home: vHome, newRound: vNewRound, round: vRound, screen: vScreen, courses: vCourses, courseEdit: vCourseEdit, course: vCourseStats,
               backup: vBackup, records: vRecords, account: vAccount, promo: vPromo, rank: vRank,
-              groups: vGroups, group: vGroup, newpw: vNewPw, eventNew: vEventNew, event: vEvent, evScore: vEvScore, evAll: vEvAll, eventEdit: vEventEdit, join: vJoin, friends: vFriends, friend: vFriend, notices: vNotices, admin: vAdmin }[view.name] || vHome;
+              groups: vGroups, group: vGroup, newpw: vNewPw, eventNew: vEventNew, event: vEvent, evScore: vEvScore, evAll: vEvAll, eventEdit: vEventEdit, join: vJoin, friends: vFriends, friend: vFriend, notices: vNotices, guide: vGuide, admin: vAdmin }[view.name] || vHome;
   app.innerHTML = (REC_TABS.includes(view.name) ? recTabs(view.name) : '') + V(view.arg);
   if (ctx) bindCard(); else unbindCard();
   document.querySelector('.top nav button.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -2034,12 +2053,12 @@ function vPromo() { return `<div class="row back"><button class="btn ghost sm" o
 function vMenu() {
   if (CLOUD && !me) {   // v1.2.1 로그인 전: 초대 안내 + 3단계 소개
     const step = (n, k) => `<div class="ps"><i>${n}</i><div><b>${tt('pitch' + n + 'T')}</b><span>${tt('pitch' + n + 'D')}</span></div></div>`;
-    return `${noticeBox()}<div class="sm-hello"><b>${tt('sm_login')}</b></div>${inviteStrip()}<div class="beta-strip">${tt('betaGuest')}</div>
+    return `${noticeBox()}${guideBar()}<div class="sm-hello"><b>${tt('sm_login')}</b></div>${inviteStrip()}<div class="beta-strip">${tt('betaGuest')}</div>
     <div class="guest-cta"><button class="btn block" onclick="goAuth('in')">${tt('signIn')}</button><button class="btn ghost block" onclick="goAuth('up')">${tt('guestSignUp')}</button></div>
     <div class="pitch3">${step(1)}${step(2)}${step(3)}</div>`;
     const ko = lang === 'ko';
     const card = (n, body) => `<button class="scard s-${n}" onclick="goAuth('in')"><div class="sc-h"><span class="sc-ico">${TAB_ICONS[n]}</span><b>${tt('tab_' + n)}</b><span class="spacer"></span><span class="chev">›</span></div><div class="sc-b">${body}</div></button>`;
-    return `${noticeBox()}<div class="sm-hello"><b>${tt('sm_login')}</b></div><div class="beta-strip">${tt('betaGuest')}</div>
+    return `${noticeBox()}${guideBar()}<div class="sm-hello"><b>${tt('sm_login')}</b></div><div class="beta-strip">${tt('betaGuest')}</div>
     <div class="guest-cta"><button class="btn block" onclick="goAuth('in')">${tt('signIn')}</button><button class="btn ghost block" onclick="goAuth('up')">${tt('guestSignUp')}</button></div>
     <div class="sgrid">${card('groups', `<div class="sm-row">${st('-', tt('sm_groupsN'))}</div>`)}
       ${card('home', `<div class="sm-row">${st('-', tt('sm_rounds'))}${st('-', tt('sm_avg5'))}${st('-', tt('sm_lastL'))}</div>`)}
@@ -2075,11 +2094,11 @@ function vMenu() {
     const gid = rankGid();
     if (!gid) rB = `<div class="sm-none">${tt('rankNoGroups')}</div>`;
     else if (rState.sums[gid]) {
-      const ps = groupSummaries(kindRows(rState.sums[gid])), gname = (groupsCache.find(g => g.id === gid) || {}).name || '';
-      rB = `<div class="sm-rg">${esc(gname)} · ${tt('kind_' + rankKind)}</div><div class="sm-row sm-six">${Object.keys(RANK).map(k => { const r = rankOf(ps, k, me.id); return stat(r == null ? '-' : r >= 100 ? '100+' : ordinal(r), tt('ms_' + k)); }).join('')}</div>`;
+      const ps = groupSummaries(rankRows(rState.sums[gid])), gname = (groupsCache.find(g => g.id === gid) || {}).name || '';
+      rB = `<div class="sm-rg">${esc(gname)} · ${tt('kind_' + rankKind)}</div><div class="sm-row sm-six">${rankKeys().map(k => { const r = rankOf(ps, k, me.id); return stat(r == null ? '-' : r >= 100 ? '100+' : ordinal(r), tt('ms_' + k)); }).join('')}</div>`;
     }
   }
-  return `${noticeBox()}<div class="sm-hello"><b>${esc(tt('sm_hello', me.handle || ''))}</b>${myPlanBadge()}</div>
+  return `${noticeBox()}${guideBar()}<div class="sm-hello"><b>${esc(tt('sm_hello', me.handle || ''))}</b>${myPlanBadge()}</div>
   <div class="sgrid">${card('groups', gB, 'div')}${card('home', hB)}${card('friends', fB)}${card('rank', rB)}</div>`;
 }
 let menuLoading = false;
@@ -2826,7 +2845,7 @@ function rankOf(players, metric, uidv) {
   const i = rows.findIndex(p => p.id === uidv); if (i < 0) return null;
   return rows.findIndex(p => p.v === rows[i].v) + 1;
 }
-const metricSelect = (cur, fn) => `<label>${tt('metric')}<select onchange="${fn}(this.value)">${Object.keys(RANK).map(k => `<option value="${k}" ${cur === k ? 'selected' : ''}>${tt('mt_' + k)}</option>`).join('')}</select></label>`;
+const metricSelect = (cur, fn) => `<label>${tt('metric')}<select onchange="${fn}(this.value)">${rankKeys().map(k => `<option value="${k}" ${cur === k ? 'selected' : ''}>${tt('mt_' + k)}</option>`).join('')}</select></label>`;
 
 /* =========================================================
    내 모임
@@ -3028,8 +3047,8 @@ function vGroup(gid) {
       }).catch(fail).finally(() => { if (gState.sums == null) gState.sums = []; if (view.name === 'group') render(); });
       return head + `<div class="empty">${tt('loading')}</div>`;
     }
-    return head + `<div class="filters">${kindSegHTML()}${metricSelect(gState.metric, 'setGMetric')}</div>
-      <div class="rank-wrap">${rankTableHTML(groupSummaries(kindRows(gState.sums)), gState.metric, id => nameIn(gState.names, id))}</div>`;
+    return head + `<div class="filters">${kindSegHTML()}${metricSelect(gState.metric, 'setGMetric')}</div>${scrGzNote()}
+      <div class="rank-wrap">${rankTableHTML(groupSummaries(rankRows(gState.sums)), gState.metric, id => nameIn(gState.names, id))}</div>`;
   }
   if (gState.tab === 'members') {
     const order = { owner: 0, admin: 1, member: 2 }, mgr = isManager(), myRole = myRoleIn();
@@ -3369,8 +3388,8 @@ function vRank() {
     ? `<select class="rank-pick" onchange="pickRankGroup(this.value)">${groupsCache.map(g => `<option value="${esc(g.id)}" ${g.id === gid ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select>`
     : `<div class="rank-one"><b>${esc(groupsCache[0].name)}</b></div>`;
   if (!rState.sums[gid]) { loadRankSums(gid); return head + pick + `<div class="empty">${tt('loading')}</div>`; }
-  return head + pick + `<div class="filters">${kindSegHTML()}${metricSelect(rState.metric, 'setRMetric')}</div>
-    <div class="rank-wrap">${rankTableHTML(groupSummaries(kindRows(rState.sums[gid])), rState.metric, id => nameIn(rState.names, id))}</div>`;
+  return head + pick + `<div class="filters">${kindSegHTML()}${metricSelect(rState.metric, 'setRMetric')}</div>${scrGzNote()}
+    <div class="rank-wrap">${rankTableHTML(groupSummaries(rankRows(rState.sums[gid])), rState.metric, id => nameIn(rState.names, id))}</div>`;
 }
 
 /* =========================================================
@@ -3398,10 +3417,10 @@ function vFriends() {
   const incoming = fState.rows.filter(r => r.status === 'pending' && r.addressee === me.id);
   const outgoing = fState.rows.filter(r => r.status === 'pending' && r.requester === me.id);
   const fr = friendIds();
-  const players = groupSummaries(kindRows((fState.sums || []).filter(s => s.user_id === me.id || fr.includes(s.user_id))));
+  const players = groupSummaries(rankRows((fState.sums || []).filter(s => s.user_id === me.id || fr.includes(s.user_id))));
   const ftab = fState.tab || 'list';
   const bar = topBar([['list', tt('friendList'), TAB_ICONS.friends], ['rank', tt('friendRank'), TAB_ICONS.rank]], ftab, 'setFTab');
-  if (ftab === 'rank') return bar + `<div class="filters">${kindSegHTML()}${metricSelect(fState.metric, 'setFMetric')}</div>
+  if (ftab === 'rank') return bar + `<div class="filters">${kindSegHTML()}${metricSelect(fState.metric, 'setFMetric')}</div>${scrGzNote()}
   <div class="rank-wrap">${rankTableHTML(players, fState.metric, nm, p => p.user_id !== me.id && P[p.user_id]?.visibility === 'summary')}</div>`;
   return bar + `<div class="card fcode"><span class="hint" style="margin:0">${tt('myCode')}</span><b class="code num">${fState.showCode ? esc(me.friend_code) : '******'}</b><span class="spacer"></span>
       ${fState.showCode ? `<button class="btn ghost sm" onclick="copyText('${esc(me.friend_code)}')">${tt('copy')}</button>` : `<button class="btn ghost sm" onclick="showMyCode()">${tt('show')}</button>`}</div>
@@ -3975,7 +3994,7 @@ async function loadNames(ids) {
 }
 function avatarEditHTML() {
   const has = !!me.avatar;
-  return `<div class="avedit">${avatar(me.handle, me.id)}<div class="grow"><b>${esc(me.handle || '')}</b>
+  return `<div class="avedit">${avatar(me.handle, me.id)}<div class="gd-t"><b>${esc(me.handle || '')}</b>
       <div class="row" style="gap:8px;margin-top:6px"><button type="button" class="btn ghost sm" onclick="document.getElementById('av-file').click()">${tt(has ? 'avChange' : 'avAdd')}</button>${has ? `<button type="button" class="linkbtn" onclick="removeAvatar()">${tt('avRemove')}</button>` : ''}</div></div>
       <input type="file" id="av-file" accept="image/*" hidden onchange="uploadAvatar(this.files[0]);this.value=''"></div>`;
 }
@@ -4107,8 +4126,8 @@ function vEvScore(arg) {
     const editable = canEditScreen(u), rec = evState.screens[u], fid = 'ev:' + u;
     const head = back + `<h2>${esc(tt('scoreOf', nameIn(evState.names, u)))}</h2>
       <div class="hint" style="margin:-8px 0 10px">${esc(evTitle(ev))} · <span class="num">${esc(fmtD(ev.play_date))}</span> (${dow(ev.play_date)})</div>`;
-    if (rec && !SCRF[fid]?.redo) return head + screenDetailHTML(rec) + (editable ? `<div class="card list" style="margin-top:28px"><div class="item tap" onclick="scrRedo('${esc(fid)}')"><span class="grow">${tt('scrRedo')}</span><span class="chev">›</span></div>
-      <div class="item tap danger-row" onclick="delEvScreen('${esc(u)}')"><span class="grow">${tt('scrDel')}</span></div></div>` : '');
+    if (rec && !SCRF[fid]?.redo) return head + screenDetailHTML(rec) + (editable ? `<div class="card list" style="margin-top:28px"><div class="item tap" onclick="scrRedo('${esc(fid)}')"><span class="gd-t">${tt('scrRedo')}</span><span class="chev">›</span></div>
+      <div class="item tap danger-row" onclick="delEvScreen('${esc(u)}')"><span class="gd-t">${tt('scrDel')}</span></div></div>` : '');
     if (!editable) return head + `<div class="card empty">${tt('scrNone')}</div>`;
     return head + screenFormHTML(fid);
   }
@@ -4162,7 +4181,7 @@ function screenEventHTML(ev, yes) {
   const done = rows.filter(x => x.s).sort((a, b) => a.s.strokes - b.s.strokes || (a.s.strokes - a.s.par) - (b.s.strokes - b.s.par));
   let rk = 0, prev;
   return `<div class="sec-h">${tt('scoreList')}</div>
-    <div class="card list">${rows.map(({ u, s }) => `<div class="item tap" onclick="go('evScore','${esc(ev.id)}|${esc(u)}')">${avatar(nameIn(evState.names, u), u)}<span class="grow"><b>${esc(nameIn(evState.names, u))}</b>${u === me.id ? ` <span class="meb">${tt('you')}</span>` : ''}${s ? `<small class="hint" style="display:block;margin:0">${esc(s.course)}${s.src === 'gz' ? ' · ' + tt('scrFromGz') : ''}</small>` : ''}</span>
+    <div class="card list">${rows.map(({ u, s }) => `<div class="item tap" onclick="go('evScore','${esc(ev.id)}|${esc(u)}')">${avatar(nameIn(evState.names, u), u)}<span class="gd-t"><b>${esc(nameIn(evState.names, u))}</b>${u === me.id ? ` <span class="meb">${tt('you')}</span>` : ''}${s ? `<small class="hint" style="display:block;margin:0">${esc(s.course)}${s.src === 'gz' ? ' · ' + tt('scrFromGz') : ''}</small>` : ''}</span>
       <span class="num pscore">${s ? `${s.strokes}<small>${fmtTot(s.strokes - s.par)}</small>` : `<small>${tt('scrNoneMe')}</small>`}</span><span class="chev">›</span></div>`).join('')}</div>
     ${done.length ? `<div class="sec-h">${tt('resultH')}</div><div class="sc-wrap"><table class="stat rtable">
       <tr><th>#</th><th>${tt('rkName')}</th><th>${tt('rkStrokes')}</th><th>±</th><th>${tt('colFw')}</th><th>GIR</th><th>${tt('colPutts')}</th></tr>
@@ -4279,7 +4298,7 @@ function screenDetailHTML(S) {
   const ps = parSave(S);
   const tile = (k, v) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`;
   const hasD = S.cd != null || S.gd != null;
-  let html = `<div class="card scrhero"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="kb screen">${tt('kind_screen')}</span><b class="grow">${esc(S.course)}</b>${S.ace ? `<span class="badge acebadge">${tt('scrAce')}</span>` : ''}</div>
+  let html = `<div class="card scrhero"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="kb screen">${tt('kind_screen')}</span><b class="gd-t">${esc(S.course)}</b>${S.ace ? `<span class="badge acebadge">${tt('scrAce')}</span>` : ''}</div>
     <div class="scrtop ${hasD ? '' : 'nod'}">${hasD ? `<div class="scrdiff"><div><span>${tt('dCourse')}</span>${starsHTML(S.cd)}</div><div><span>${tt('dGreen')}</span>${starsHTML(S.gd)}</div></div>` : ''}
     <div class="rsum"><div class="k"><small>${tt('scrStrokes')}</small><b>${S.strokes}</b></div><div class="k gold"><small>${tt('scrRel')}</small><b>${fmtTot(S.strokes - S.par)}</b></div></div></div></div>`;
   if (S.src !== 'gz') return html;
@@ -4407,7 +4426,7 @@ function vScreen(id) {
     <div class="rdate"><input type="date" value="${esc(S.date)}" onchange="setScreenDate('${esc(id)}',this.value)"><span class="num">${esc(fmtD(S.date))} (${S.date ? dow(S.date) : ''})</span></div>
     ${S.groupName ? `<p class="hint">${esc(tt('copyOf', S.groupName))}</p>` : ''}
     ${screenDetailHTML(S)}
-    <div class="card list" style="margin-top:28px"><div class="item tap danger-row" onclick="delScreen('${esc(id)}')"><span class="grow">${tt('scrDel')}</span></div></div>`;
+    <div class="card list" style="margin-top:28px"><div class="item tap danger-row" onclick="delScreen('${esc(id)}')"><span class="gd-t">${tt('scrDel')}</span></div></div>`;
 }
 function setScreenDate(id, v) {
   const S = (db.screens || []).find(x => x.id === id); if (!S || !v) return;
@@ -4427,17 +4446,34 @@ function freeFull(kind) {
 function summarizeScreen(S) {
   const m = S.sum || screenSum(S);
   return { round_id: S.id, played_on: S.date, course: String(S.course || '').slice(0, 80), course_ids: [], tee: null, kind: 'screen',
-           par: S.par, rating: null, strokes: S.strokes, putts: m.putts, putt_n: m.putt_n, gir: m.gir, gir_n: m.gir_n, fw: m.fw, fw_n: m.fw_n };
+           par: S.par, rating: null, strokes: S.strokes, putts: m.putts, putt_n: m.putt_n, gir: m.gir, gir_n: m.gir_n, fw: m.fw, fw_n: m.fw_n, ...screenExtra(S) };
+}
+// v2.0.3 스크린 랭킹 새 항목 (서버 gm_screen_extra와 같은 계산, Golfzon 기록만)
+const SX_KEYS = ['ps_a', 'ps_b', 'near', 'drv_avg', 'drv_max', 'birdies'];
+function screenExtra(S) {
+  const o = { ps_a: null, ps_b: null, near: null, drv_avg: null, drv_max: null, birdies: null };
+  if (!S || S.src !== 'gz') return o;
+  const n = (v, hi) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= hi ? Math.round(v * 10) / 10 : null;
+  o.near = n(S.near, 100); o.drv_avg = n(S.drvAvg, 500); o.drv_max = n(S.drvMax, 500);
+  if (Array.isArray(S.holes)) {
+    o.ps_a = 0; o.ps_b = 0; o.birdies = 0;
+    S.holes.slice(0, 18).forEach(h => {
+      if (!h || typeof h.s !== 'number' || typeof h.p !== 'number') return;
+      if (h.s - h.p <= -1) o.birdies++;
+      if (typeof h.pt === 'number' && h.s - h.pt > h.p - 2) { o.ps_b++; if (h.s <= h.p) o.ps_a++; }
+    });
+  }
+  return o;
 }
 async function syncSummaries() {
   const cur = {};
   db.rounds.filter(isFull).forEach(r => cur[r.id] = summarize(r));
   (db.screens || []).filter(S => S.date && S.par >= 54 && S.par <= 108).forEach(S => cur[S.id] = summarizeScreen(S));
-  const kk = s => sumKey(s) + '|' + (s.kind || 'field');
+  const kk = s => sumKey(s) + '|' + (s.kind || 'field') + '|' + SX_KEYS.map(k => s[k] == null ? '' : +s[k]).join(',');
   const up = Object.values(cur).filter(s => !synced[s.round_id] || kk(synced[s.round_id]) !== kk(s));
   const gone = Object.keys(synced).filter(id => !cur[id]);
   if (gone.length) { const { error } = await sb.from('round_summaries').delete().eq('user_id', me.id).in('round_id', gone); if (error) throw error; }
-  if (up.length) { const { error } = await sb.from('round_summaries').upsert(up.map(s => ({ kind: 'field', ...s, user_id: me.id, source: 'personal' }))); if (error) throw error; }
+  if (up.length) { const { error } = await sb.from('round_summaries').upsert(up.map(s => ({ kind: 'field', ps_a: null, ps_b: null, near: null, drv_avg: null, drv_max: null, birdies: null, ...s, user_id: me.id, source: 'personal' }))); if (error) throw error; }
   synced = cur;
   if (up.length || gone.length) rankStale();
 }
@@ -4538,7 +4574,7 @@ function vHome() {
 
 /* ---- 6) 랭킹: 필드 / 스크린 ---- */
 let rankKind = (() => { try { return localStorage.getItem('gm_rank_kind') === 'screen' ? 'screen' : 'field'; } catch (e) { return 'field'; } })();
-function setRankKind(k) { rankKind = k; try { localStorage.setItem('gm_rank_kind', k); } catch (e) {} render(); }
+function setRankKind(k) { rankKind = k; if (k !== 'screen') [gState, rState, fState].forEach(st => { if (st && RANK[st.metric]?.scr) st.metric = 'avg'; }); try { localStorage.setItem('gm_rank_kind', k); } catch (e) {} render(); }
 const kindRows = rows => (rows || []).filter(s => (s.kind || 'field') === rankKind);
 const kindSegHTML = () => segHTML([['field', tt('kind_field')], ['screen', tt('kind_screen')]], rankKind, 'setRankKind');
 
@@ -4631,6 +4667,95 @@ function vRecordsScreen() {
     ${metric(tt('m_putts'), a => a.putt_n ? a.putts / a.putt_n * 18 : null, per18(tot('putts'), tot('putt_n')), false)}
   </div>`;
 }
+
+/* ===== v2.0.3 스크린 랭킹은 Golfzon에서 불러온 경기만 =====
+   직접 입력한 스크린 기록은 요약의 gir_n이 0 (screenSum이 gz일 때만 18), 개인 기록·통계에는 그대로 남음 */
+const rankable = s => (s.kind || 'field') !== 'screen' || (s.gir_n || 0) > 0;
+const rankRows = rows => kindRows(rows).filter(rankable);
+const scrGzNote = () => rankKind === 'screen' ? `<p class="hint gz-note">${tt('rankScrGz')}</p>` : '';
+
+/* ===== v2.0.3 사용 설명서 (홈 공지 아래 바 → 대분류 → 소분류 → 그림) =====
+   그림은 사이트의 guide/ 폴더 (guide/1-1.webp …), 열 때만 불러옴 */
+const GUIDE = [
+  ['1', ['시작하기', 'Getting started'], [
+    ['1-1', '회원가입·로그인하기', 'Sign up and log in'], ['1-2', '초대 링크로 모임에 가입하기', 'Join a group with an invite link'], ['1-3', '홈 화면 둘러보기', 'Tour the home screen']]],
+  ['2', ['모임', 'Groups'], [
+    ['2-1', '모임 만들기', 'Create a group'], ['2-2', '모임원 초대하기', 'Invite members'], ['2-3', '모임원의 역할 설정하기', 'Set member roles'],
+    ['2-4', '모임 설정하기', 'Group settings'], ['2-5', '모임 랭킹 확인하기', 'Group ranking']]],
+  ['3', ['약속', 'Tee times'], [
+    ['3-1', '약속 만들기', 'Create a tee time'], ['3-2', '참석·불참 체크하기', 'Mark attending or not'], ['3-3', '약속 수정·삭제하기', 'Edit or delete a tee time'],
+    ['3-4', '스코어 입력하기 : 필드', 'Enter scores: field'], ['3-5', '모든 팀원의 스코어를 한번에 입력하기', "Enter everyone's scores at once"],
+    ['3-6', '스코어 입력하기 : 스크린', 'Enter scores: screen'], ['3-7', '약속 결과 확인하기', 'Tee time results']]],
+  ['4', ['내 기록', 'My records'], [
+    ['4-1', '새 라운드 기록하기 : 필드', 'New round: field'], ['4-2', '새 라운드 기록하기 : 스크린', 'New round: screen'], ['4-3', '스코어 기록하기 : 필드', 'Keep score: field'],
+    ['4-4', '스크린 기록 확인하기', 'Screen round details'], ['4-5', '기록 목록·달력 확인하기', 'Round list and calendar'], ['4-6', '내 통계 확인하기', 'My stats'],
+    ['4-7', '공식으로 등록되어 있는 골프장 둘러보기', 'Browse official courses'], ['4-8', '골프장별 기록 확인하기', 'Records by course']]],
+  ['5', ['친구', 'Friends'], [
+    ['5-1', '친구 추가하기', 'Add friends'], ['5-2', '친구 기록 보기', "View a friend's records"], ['5-3', '친구 랭킹 확인하기', 'Friend ranking']]],
+  ['6', ['랭킹', 'Ranking'], [
+    ['6-1', '모임 랭킹 확인하기', 'Group ranking']]],
+  ['7', ['내 계정', 'My account'], [
+    ['7-1', '프로필·닉네임·공개 범위 설정하기', 'Profile, nickname and privacy'], ['7-2', '요금제 확인하기', 'Plans']]],
+];
+const GUIDE_ICO = '<svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>';
+const gL = a => lang === 'en' ? a[1] : a[0];
+const gSubT = x => lang === 'en' ? x[2] : x[1];
+function guideBar() {
+  return `<div class="gdbar tap" onclick="go('guide')"><span class="gd-ico">${GUIDE_ICO}</span><b>${tt('guideH')}</b><span class="spacer"></span><span class="gd-more">${tt('guideSub')} ›</span></div>`;
+}
+function vGuide(arg) {
+  const a = String(arg || ''), sub = /^\d-\d+$/.test(a) ? a : null, cat = sub ? sub.split('-')[0] : /^\d$/.test(a) ? a : null;
+  const C = cat && GUIDE.find(g => g[0] === cat);
+  if (C && sub) {
+    const L = C[2], i = L.findIndex(x => x[0] === sub);
+    if (i >= 0) {
+      const x = L[i], prev = L[i - 1], next = L[i + 1];
+      const nav = `<div class="gd-nav">${prev ? `<button class="btn ghost sm" onclick="go('guide','${prev[0]}')">‹ ${esc(prev[0])}</button>` : '<span></span>'}${next ? `<button class="btn ghost sm" onclick="go('guide','${next[0]}')">${esc(next[0])} ›</button>` : '<span></span>'}</div>`;
+      return `<div class="row back"><button class="btn ghost sm" onclick="go('guide','${C[0]}')">← ${esc(gL(C[1]))}</button></div>
+        <h2 class="gd-h"><span class="gd-no num">${esc(x[0])}</span>${esc(gSubT(x))}</h2>
+        <div class="gd-img"><img src="guide/${esc(x[0])}.webp" alt="${esc(x[0] + ' ' + x[1])}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('err')"><div class="empty gd-err">${esc(tt('guideErr'))}</div></div>
+        ${nav}`;
+    }
+  }
+  if (C) {
+    return `<div class="row back"><button class="btn ghost sm" onclick="go('guide')">← ${tt('guideH')}</button></div>
+      <h2>${esc(C[0] + '. ' + gL(C[1]))}</h2>
+      <div class="card gd-list">${C[2].map(x => `<div class="gd-i tap" onclick="go('guide','${x[0]}')"><span class="gd-no num">${esc(x[0])}</span><span class="gd-t">${esc(gSubT(x))}</span><span class="gd-arr">›</span></div>`).join('')}</div>`;
+  }
+  return `<div class="row back"><button class="btn ghost sm" onclick="go('menu')">← ${tt('backHome')}</button></div>
+    <h2>${tt('guideH')}</h2>${lang === 'en' ? `<p class="hint">${tt('guideKoOnly')}</p>` : ''}
+    <div class="card gd-list">${GUIDE.map(g => `<div class="gd-i tap" onclick="go('guide','${g[0]}')"><span class="gd-no num">${g[0]}</span><span class="gd-t"><b>${esc(gL(g[1]))}</b></span><span class="gd-cnt">${tt('guideN', g[2].length)}</span><span class="gd-arr">›</span></div>`).join('')}</div>`;
+}
+Object.assign(I18N.ko, {   // v2.0.3
+  guideH: '사용 설명서', guideSub: '처음이라면', guideN: '{0}개', guideErr: '그림을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.', guideKoOnly: '',
+  rankScrGz: '스크린 랭킹은 Golfzon에서 불러온 경기만 들어가요.',
+});
+Object.assign(I18N.en, {   // v2.0.3
+  guideH: 'User guide', guideSub: 'New here?', guideN: '{0}', guideErr: "Couldn't load the image. Please try again in a moment.", guideKoOnly: 'The guide images are in Korean.',
+  rankScrGz: 'Screen rankings only include rounds imported from Golfzon.',
+});
+
+/* ===== v2.0.3 스크린 랭킹 새 항목 (스크린을 골랐을 때만 보임) ===== */
+const sxPick = k => L => L.filter(s => s[k] != null);
+const fmtM = v => (Math.round(v * 10) / 10) + 'm';
+Object.assign(RANK, {
+  psave:  { scr: true, asc: false, pick: L => L.filter(s => s.ps_b != null), val: L => sumK(L, 'ps_b') ? sumK(L, 'ps_a') / sumK(L, 'ps_b') : null,
+            show: v => (v * 100).toFixed(1) + '%', cell: s => pct1(s.ps_a, s.ps_b) },
+  near:   { scr: true, asc: false, pick: sxPick('near'), val: L => mean(L.map(s => +s.near)), show: v => v.toFixed(1) + '%', cell: s => (+s.near).toFixed(1) + '%' },
+  drvavg: { scr: true, asc: false, pick: sxPick('drv_avg'), val: L => mean(L.map(s => +s.drv_avg)), show: fmtM, cell: s => fmtM(+s.drv_avg) },
+  drvmax: { scr: true, asc: false, pick: sxPick('drv_max'), val: L => Math.max(...L.map(s => +s.drv_max)), show: fmtM, cell: s => fmtM(+s.drv_max),
+            hl: L => { const m = Math.max(...L.map(s => +s.drv_max)); return [L.findIndex(s => +s.drv_max === m)]; } },
+  birdie: { scr: true, asc: false, pick: sxPick('birdies'), val: L => mean(L.map(s => +s.birdies)), show: v => v.toFixed(2), cell: s => String(s.birdies) },
+});
+const rankKeys = () => Object.keys(RANK).filter(k => !RANK[k].scr || rankKind === 'screen');
+Object.assign(I18N.ko, {   // v2.0.3 스크린 랭킹 항목
+  mt_psave: '파세이브율', mt_near: '숏게임 근접률', mt_drvavg: '드라이버 평균', mt_drvmax: '드라이버 최대', mt_birdie: '라운드당 버디 이하',
+  ms_psave: '파세이브', ms_near: '숏게임', ms_drvavg: '드라이버', ms_drvmax: '최대 비거리', ms_birdie: '버디 이하',
+});
+Object.assign(I18N.en, {   // v2.0.3
+  mt_psave: 'Par save rate', mt_near: 'Short game proximity', mt_drvavg: 'Driver average', mt_drvmax: 'Driver max', mt_birdie: 'Birdies or better / round',
+  ms_psave: 'Par save', ms_near: 'Short game', ms_drvavg: 'Driver', ms_drvmax: 'Longest', ms_birdie: 'Birdies+',
+});
 
 document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });   // v1.2.1 iOS 화면 확대 막기
 render();
