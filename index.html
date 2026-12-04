@@ -1164,6 +1164,31 @@ svg.shots text.pn{fill:#fff;font-size:8.5px;font-weight:800}
 .scritem .kb{font-size:11px;padding:1px 6px;vertical-align:1px}
 .filters .seg{margin-right:8px}
 .hsc.scrh thead th.tt{background:var(--dk2);color:#fff}
+/* v2.0.1 */
+input.scrlink{width:100%;height:48px;font-size:15px}
+.scr-in input{height:44px;font-size:15px}
+.scrhint{font-size:11px;white-space:nowrap;letter-spacing:-.4px;margin:8px 0 0;overflow:hidden;text-overflow:ellipsis}
+.scrtop{display:flex;align-items:center;gap:12px;margin-top:12px}
+.scrtop .scrdiff{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.scrtop .scrdiff>div{display:flex;align-items:center;gap:8px}
+.scrtop .scrdiff>div>span:first-child{font-size:12.5px;color:var(--muted);width:30px;flex:none}
+.scrtop .rsum{margin:0;flex:none;flex-wrap:nowrap}
+.scrtop.nod{justify-content:flex-end}
+.scrhero .scrtop .rsum{margin-top:0}
+.stars{display:inline-flex;gap:1px;line-height:0}
+.stars .st{width:17px;height:17px}
+.stars.none{line-height:1;color:var(--muted)}
+.drvrow{display:flex;gap:10px;margin:0 0 10px}
+.drvrow span{flex:1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;text-align:center;line-height:1.2}
+.drvrow small{display:block;font-size:11px;color:var(--muted)}
+.drvrow b{font-size:17px;color:var(--dk)}
+.flditem .kb{font-size:11px;padding:1px 6px;vertical-align:1px}
+.scrtop .rsum{margin-left:auto;gap:8px}
+.scrtop .rsum .k{flex:none;min-width:70px;padding:8px 12px}
+.scrtop .rsum .k b{font-size:24px}
+.scrtop .scrdiff>div>span:first-child{font-size:13px}
+.stars .st{width:19px;height:19px}
+.scrtop .rsum{display:flex !important;grid-template-columns:none}
 </style>
 </head>
 <body spellcheck="false"><noscript><h1>Golf.MOIM · 골프 모임 앱</h1><p>골프 모임(동아리·친구·직장 모임)의 라운드 약속을 잡고, 18홀 스코어를 기록하고, 핸디캡과 모임 랭킹을 확인하는 골프 모임 앱입니다. 모임 참가와 기록은 무료예요.</p><ul><li>모임 만들기와 초대 코드</li><li>필드·스크린 약속과 참석 관리</li><li>홀별 스코어카드와 기록 통계</li><li>대한골프협회 코스레이팅 기반 핸디캡</li><li>모임 랭킹·친구 랭킹</li></ul></noscript>
@@ -2538,7 +2563,7 @@ let recState = { scope: 'all', club: '' };
 function setRec(k, v) { recState[k] = v; render(); }
 function setRecScope(v) { recState.scope = v; recState.club = ''; render(); }
 const clubOf = r => [...new Set(r.cards.map(c => c.snap.club))].join(' / ');
-function vRecords() {
+function vRecordsField() {
   const fmt0 = v => Number.isInteger(v) ? String(v) : v.toFixed(1);
   const pool = allMyRounds().sort(byDateAsc).filter(r => recState.scope === 'all' || isOfficialRound(r));
   const full = pool.filter(r => r.cards.length === 2 && r.cards.every(cardDone));
@@ -3109,7 +3134,6 @@ function pickResHTML() {
     return `<div class="card pk-sel">
       <div class="row"><b class="grow">${esc(comboName(c, pick.swap))}</b><button type="button" class="btn ghost sm" onclick="pickSwap()" title="${esc(tt('swapNines'))}">⇄ ${tt('swapNines')}</button></div>
       <div class="pk-tees">${['W', 'R'].filter(k => c.tees[k]).map(k => `<span>${k === 'W' ? 'White' : 'Red'}${!/^(white|red)$/i.test(c.tees[k].n || '') ? ` (${esc(c.tees[k].n)})` : ''} · CR <b class="num">${c.tees[k].cr ?? '-'}</b> · ${tt('slope')} ${c.tees[k].sl ?? '-'}</span>`).join('')}</div>
-      <p class="hint" style="margin:8px 0 0">${tt('teeHint')}</p>
       ${holesOk ? '' : `<p class="hint" style="margin:8px 0 0">${tt('parUnknownHint')}</p>`}
       <button type="button" class="btn ghost sm" style="margin-top:10px" onclick="pickClear()">${tt('pkChange')}</button>
     </div>`;
@@ -3160,7 +3184,7 @@ function vEventNew(gid) {
       <div><label class="f">${tt('eventTime')}</label><div class="tsel"><select id="ev-hh"><option value="">${tt('noTime')}</option>${[...Array(24).keys()].map(h => `<option value="${String(h).padStart(2, '0')}">${String(h).padStart(2, '0')}</option>`).join('')}</select><b>:</b><select id="ev-mm">${[...Array(60).keys()].map(m => `<option value="${String(m).padStart(2, '0')}">${String(m).padStart(2, '0')}</option>`).join('')}</select></div></div>
     </div>
     ${newEvKind === 'screen' ? `<label class="f">${tt('evPlace')}</label><input type="text" id="ev-place" maxlength="60" placeholder="${esc(tt('evPlacePh'))}">` : ''}
-    ${newEvKind === 'field' ? `<div id="pk-wrap">${coursePickHTML()}</div><p class="hint" style="margin:10px 0 0">${tt('teeHint')}</p>` : ''}
+    ${newEvKind === 'field' ? `<div id="pk-wrap">${coursePickHTML()}</div>` : ''}
     ${formFoot(`<button class="btn block" id="ev-create" onclick="makeEvent('${esc(gid)}')">${tt('createEvent')}</button>`, `go('group','${esc(gid)}')`)}
   </div>`;
 }
@@ -3438,7 +3462,6 @@ function vAccount() {
   return `<h2>${tt('accountH')}</h2>
     <form class="card auth accform" onsubmit="saveProfile(event)">
       ${avatarEditHTML()}
-      <div class="hint" style="margin:0 0 6px">${tt('signedInAs', esc(me.email || ''))}</div>
       <label class="f">${tt('handle')}</label><input type="text" id="p-handle" minlength="2" maxlength="20" required value="${esc(me.handle)}" ${locked ? 'readonly' : ''}>
       ${locked ? `<div class="hint hrule">${tt('handleNext', fmtD(next.toISOString()))}</div>` : ''}
       <label class="f">${tt('visLabel')}</label>
@@ -3887,27 +3910,27 @@ async function saveEventEdit(eid) {
    ========================================================= */
 Object.assign(I18N.ko, {   // v2.0.0
   teeL: '티', teeHint: '티(White/Red)는 스코어 기록 화면에서 사람마다 골라요',
-  scrKindQ: '어디서 쳤나요?', scrLink: '골프존 링크', scrManual: '직접 입력',
-  scrLinkPh: '골프존 앱의 스코어카드 공유 링크를 붙여넣어 주세요', scrLoad: '불러오기', scrLoading: '불러오는 중…',
-  scrLinkHint: '골프존 앱 → 스코어카드 → 공유 → 링크 복사 후 붙여넣기. 내 기록만 불러와요.',
-  scrCourse: '골프장 이름', scrCoursePh: '예) 골프존 카운티 안성', scrPar: '기준 파', scrStrokes: '총타수',
+  scrKindQ: '어디서 쳤나요?', scrLink: 'Golfzon 링크', scrManual: '직접 입력',
+  scrLinkPh: 'Golfzon 앱의 스코어카드 공유 링크를 붙여넣어 주세요', scrLoad: '불러오기', scrLoading: '불러오는 중…',
+  scrLinkHint: 'Golfzon 앱 › 스코어카드 › 공유 › 링크 복사 후 붙여넣기',
+  scrCourse: '골프장 이름', scrCoursePh: '예) Golfzon 카운티 안성', scrPar: '기준 파', scrStrokes: '총타수',
   scrDiffC: '코스 난이도', scrDiffG: '그린 난이도', scrDiffNone: '선택 안 함', scrSave: '저장', scrRedo: '다시 입력', scrDel: '기록 지우기', scrDelQ: '이 스크린 기록을 지울까요?',
   scrPreview: '이 기록을 저장할까요?', scrCancel: '취소',
   scrDiff: '코스 {0}/5 · 그린 {1}/5', scrDiffC1: '코스 {0}/5', scrDiffG1: '그린 {0}/5',
-  scrFromGz: '골프존', scrFromMe: '직접 입력', scrAce: '홀인원',
+  scrFromGz: 'Golfzon', scrFromMe: '직접 입력', scrAce: '홀인원',
   scrDrv: '드라이버 평균', scrDrvMax: '드라이버 최대', scrFw: '페어웨이 적중률', scrGir: '그린 적중률', scrPutts: '총 퍼팅',
   scrParSave: '파세이브율', scrNear: '숏게임 근접률', scrDist: '스코어 분포', scrHoles: '홀별 기록', scrShots: '티샷 산포도',
   scrBirdie: '버디', scrParN: '파', scrBogey: '보기', scrDouble: '더블', scrTriple: '트리플',
   scrMull: '멀리건', scrShotsNone: '티샷 기록이 없어요', scrRel: '파 대비',
-  gz_bad_link: '골프존 스코어카드 공유 링크가 아니에요. 링크를 다시 확인해 주세요.',
+  gz_bad_link: 'Golfzon 스코어카드 공유 링크가 아니에요. 링크를 다시 확인해 주세요.',
   gz_short_fail: '짧은 링크를 열지 못했어요. 링크를 한 번 열어서 주소창의 긴 주소(m.golfzon.com/…)를 붙여넣어 주세요.',
-  gz_fetch_fail: '골프존에서 기록을 불러오지 못했어요. 잠시 뒤 다시 해 보거나 직접 입력해 주세요.',
-  gz_not_found: '골프존에서 이 기록을 찾지 못했어요.',
+  gz_fetch_fail: 'Golfzon에서 기록을 불러오지 못했어요. 잠시 뒤 다시 해 보거나 직접 입력해 주세요.',
+  gz_not_found: 'Golfzon에서 이 기록을 찾지 못했어요.',
   gz_not18: '18홀을 다 친 기록만 불러올 수 있어요.',
   gz_dup: '이미 저장한 기록이에요 (같은 날짜·골프장·홀별 타수).',
   gz_dup_ev: '이 약속에서 다른 사람 칸에 이미 넣은 기록이에요.',
   scr_need: '골프장 이름, 기준 파(54~108), 총타수를 확인해 주세요.',
-  scrNone: '아직 기록이 없어요', scrNoneMe: '미입력', scrAllHint: '사람마다 골프존 링크를 붙여넣으면 한 번에 넣을 수 있어요',
+  scrNone: '아직 기록이 없어요', scrNoneMe: '미입력', scrAllHint: '사람마다 Golfzon 링크를 붙여넣으면 한 번에 넣을 수 있어요',
   scrResult: '결과', scrDirect: '직접', scrSaved: '저장했어요',
   rkKind: '종류', avChange: '사진 바꾸기', avAdd: '사진 넣기', avRemove: '사진 지우기', avRemoveQ: '프로필 사진을 지울까요?', avDone: '사진을 바꿨어요', avFail: '사진을 올리지 못했어요',
   screenRoundH: '스크린 기록', toRounds: '← 라운드 목록',
@@ -3916,7 +3939,7 @@ Object.assign(I18N.en, {   // v2.0.0
   teeL: 'Tee', teeHint: 'Each player picks White/Red on the score screen',
   scrKindQ: 'Where did you play?', scrLink: 'Golfzon link', scrManual: 'Enter manually',
   scrLinkPh: 'Paste the scorecard share link from the Golfzon app', scrLoad: 'Load', scrLoading: 'Loading…',
-  scrLinkHint: 'Golfzon app → Scorecard → Share → Copy link, then paste. Only your own card is loaded.',
+  scrLinkHint: 'Golfzon app › Scorecard › Share › Copy link, then paste',
   scrCourse: 'Course name', scrCoursePh: 'e.g. Golfzon County', scrPar: 'Par', scrStrokes: 'Strokes',
   scrDiffC: 'Course difficulty', scrDiffG: 'Green difficulty', scrDiffNone: 'Not set', scrSave: 'Save', scrRedo: 'Enter again', scrDel: 'Delete record', scrDelQ: 'Delete this screen record?',
   scrPreview: 'Save this record?', scrCancel: 'Cancel',
@@ -3999,16 +4022,20 @@ function teeRatings(c) {
 }
 function applyTee(cards, k) {
   cards.forEach(c => {
+    if (isMineCard(c)) { c.tee = k; return; }
     const r = teeRatings(c); if (!r || r[k] == null) return;
     c.tee = k; c.snap.tee = k; c.snap.rating = r[k]; c.snap.teeName = c.snap.teeNames?.[k] || (k === 'W' ? 'White' : 'Red');
   });
 }
-const curTee = cards => cards[0]?.snap?.tee || cards[0]?.tee || 'W';
+const curTee = cards => (isMineCard(cards[0] || { snap: {} }) ? cards[0]?.tee : cards[0]?.snap?.tee || cards[0]?.tee) || 'W';
+// 내 골프장(코스레이팅 없음)은 어느 티로 쳤는지만 남기고 코스레이팅은 그대로 (9홀 36)
+const isMineCard = c => !isOfficialId(c.courseId) && !c.snap?.ratings;
+const teeOkK = (c, k) => isMineCard(c) || teeRatings(c)?.[k] != null;
+const teeOk = cards => cards.length > 0 && cards.every(c => isMineCard(c) || teeRatings(c));
 function teeRowHTML(cards, onPick, editable = true) {
-  if (!cards.length || !cards.every(teeRatings)) return '';
-  const cur = curTee(cards), ok = k => cards.every(c => teeRatings(c)[k] != null);
-  const cr = cards.reduce((a, c) => a + (teeRatings(c)[cur] ?? cardRating(c)), 0);
-  return `<div class="teerow"><span class="teel">${tt('teeL')}</span><span class="seg teeseg2">${['W', 'R'].map(k => `<button type="button" class="${cur === k ? 'on' : ''} tee-${k}" ${ok(k) && editable ? '' : 'disabled'} onclick="${onPick}('${k}')">${k === 'W' ? 'White' : 'Red'}</button>`).join('')}</span><span class="spacer"></span><span class="hint num" style="margin:0">CR ${fmtCR(cr)}</span></div>`;
+  if (!teeOk(cards)) return '';
+  const cur = curTee(cards);
+  return `<div class="teerow"><span class="seg teeseg2">${['W', 'R'].map(k => `<button type="button" class="${cur === k ? 'on' : ''} tee-${k}" ${cards.every(c => teeOkK(c, k)) && editable ? '' : 'disabled'} onclick="${onPick}('${k}')">${k === 'W' ? 'White' : 'Red'}</button>`).join('')}</span></div>`;
 }
 function setRoundTee(k) { const r = curRound(); if (!r || curTee(r.cards) === k) return; pushUndo(); applyTee(r.cards, k); save(); render(); }
 // 약속: 고른 골프장 카드 + 그 사람 티
@@ -4074,7 +4101,7 @@ function vEvScore(arg) {
   if (ev && ev.kind === 'screen') {
     const att = evState.att.some(a => a.user_id === u && a.status === 'yes');
     if (!att) return back + `<div class="empty">${tt('notFound')}</div>`;
-    const editable = canEditScore(u), rec = evState.screens[u], fid = 'ev:' + u;
+    const editable = canEditScreen(u), rec = evState.screens[u], fid = 'ev:' + u;
     const head = back + `<h2>${esc(tt('scoreOf', nameIn(evState.names, u)))}</h2>
       <div class="hint" style="margin:-8px 0 10px">${esc(evTitle(ev))} · <span class="num">${esc(fmtD(ev.play_date))}</span> (${dow(ev.play_date)})</div>`;
     if (rec && !SCRF[fid]?.redo) return head + screenDetailHTML(rec) + (editable ? `<div class="card list" style="margin-top:28px"><div class="item tap" onclick="scrRedo('${esc(fid)}')"><span class="grow">${tt('scrRedo')}</span><span class="chev">›</span></div>
@@ -4098,7 +4125,7 @@ function setEvTeeCur(k) { const u = String(view.arg).split('|')[1]; if (u) setEv
 // 모든 팀원: 필드는 이름 옆 티(W/R) 버튼, 스크린은 사람마다 링크 붙여넣기
 function allTotalsHTML() {
   return `<div class="tsc-sum">${evPlayers().map((u, k) => {
-    const r = evState.rounds[u], t = roundTotals(r), tr = r.cards.every(teeRatings), tee = curTee(r.cards), ed = canEditScore(u);
+    const r = evState.rounds[u], t = roundTotals(r), tr = teeOk(r.cards), tee = curTee(r.cards), ed = canEditScore(u);
     const chip = tr ? `<button type="button" class="teechip tee-${tee}" ${ed ? `onclick="toggleEvTee('${esc(u)}')"` : 'disabled'} title="${esc(tt('teeL'))}">${tee}</button>` : '';
     return `<span class="${u === me.id ? 'me' : ''}"><i>${PL[k]}</i>${esc(nameIn(evState.names, u))}${chip} <b class="num">${t.scored ? t.strokes : '-'}</b>${t.scored ? `<small class="num">${fmtTot(t.rel)}</small>` : ''}</span>`; }).join('')}</div>`;
 }
@@ -4107,18 +4134,10 @@ function vEvAll(eid) {
   const ev = evState.ev;
   if (!ev) return `<div class="empty">${tt('notFound')}</div>`;
   const back = `<div class="row back"><button class="btn ghost sm" onclick="closeAll();flushAllEv();go('event','${esc(eid)}')">${tt('toEvent')}</button><span class="spacer"></span><span class="hint" id="ev-status" style="margin:0"></span></div>`;
-  if (ev.kind === 'screen') {
-    const ps = evState.att.filter(a => a.status === 'yes').map(a => a.user_id);
-    if (!ps.length) return back + `<p class="hint">${tt('needAttendees')}</p>`;
-    return back + `<h2>${tt('teamH')}</h2>
-      <div class="hint" style="margin:-8px 0 10px">${esc(evTitle(ev))} · <span class="num">${esc(fmtD(ev.play_date))}</span> (${dow(ev.play_date)}) · ${tt('scrAllHint')}</div>
-      <div class="card list scrall">${ps.map(u => scrAllRowHTML(u)).join('')}</div>`;
-  }
+  if (ev.kind === 'screen') { setTimeout(() => { if (view.name === 'evAll' && view.arg === eid) go('event', eid); }, 0); return `<div class="empty">${tt('loading')}</div>`; }   // v2.0.1 스크린은 각자 입력
   const ps = evPlayers();
   if (!ps.length) return back + `<p class="hint">${tt('needAttendees')}</p>`;
-  const canAny = ps.some(canEditScore);
   return back + `<h2>${tt('teamH')}</h2>
-    <div class="hint" style="margin:-8px 0 10px">${esc(evTitle(ev))} · <span class="num">${esc(fmtD(ev.play_date))}</span> (${dow(ev.play_date)})${canAny ? ' · ' + tt('teamTap') : ''}</div>
     <div id="tsc-all">${allTotalsHTML()}${allTablesHTML()}</div>`;
 }
 function scrAllRowHTML(u) {
@@ -4127,7 +4146,7 @@ function scrAllRowHTML(u) {
   const right = rec ? `<span class="num pscore">${rec.strokes}<small>${fmtTot(rec.strokes - rec.par)}</small></span>` : `<span class="hint" style="margin:0">${tt('scrNoneMe')}</span>`;
   let body = '';
   if (ed && F.S) body = `<div class="scr-mini">${scrMiniHTML(F.S)}<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm" ${F.busy ? 'disabled' : ''} onclick="scrSave('${esc(fid)}')">${tt('scrSave')}</button><button class="btn ghost sm" onclick="scrReset('${esc(fid)}')">${tt('scrCancel')}</button></div></div>`;
-  else if (ed && !rec) body = `<div class="row scr-in"><input type="url" id="scr-${esc(fid)}" value="${esc(F.text || '')}" placeholder="${esc(tt('scrLinkPh'))}" oninput="scrText('${esc(fid)}',this.value)" autocomplete="off">
+  else if (ed && !rec) body = `<div class="row scr-in"><input type="text" inputmode="url" id="scr-${esc(fid)}" value="${esc(F.text || '')}" placeholder="${esc(tt('scrLinkPh'))}" oninput="scrText('${esc(fid)}',this.value)" autocomplete="off">
       <button class="btn sm" ${F.busy ? 'disabled' : ''} onclick="scrLoad('${esc(fid)}')">${F.busy ? tt('scrLoading') : tt('scrLoad')}</button>
       <button class="btn ghost sm" onclick="go('evScore','${esc(evState.id)}|${esc(u)}')">${tt('scrDirect')}</button></div>`;
   if (F.err) body += `<p class="err" style="margin:6px 0 0">${esc(tt(F.err))}</p>`;
@@ -4139,7 +4158,7 @@ function screenEventHTML(ev, yes) {
   const rows = yes.map(u => ({ u, s: evState.screens[u] }));
   const done = rows.filter(x => x.s).sort((a, b) => a.s.strokes - b.s.strokes || (a.s.strokes - a.s.par) - (b.s.strokes - b.s.par));
   let rk = 0, prev;
-  return `<div class="sec-h">${tt('scoreList')}<span class="spacer"></span><button class="btn sm" onclick="go('evAll','${esc(ev.id)}')">${tt('teamBtn')}</button></div>
+  return `<div class="sec-h">${tt('scoreList')}</div>
     <div class="card list">${rows.map(({ u, s }) => `<div class="item tap" onclick="go('evScore','${esc(ev.id)}|${esc(u)}')">${avatar(nameIn(evState.names, u), u)}<span class="grow"><b>${esc(nameIn(evState.names, u))}</b>${u === me.id ? ` <span class="meb">${tt('you')}</span>` : ''}${s ? `<small class="hint" style="display:block;margin:0">${esc(s.course)}${s.src === 'gz' ? ' · ' + tt('scrFromGz') : ''}</small>` : ''}</span>
       <span class="num pscore">${s ? `${s.strokes}<small>${fmtTot(s.strokes - s.par)}</small>` : `<small>${tt('scrNoneMe')}</small>`}</span><span class="chev">›</span></div>`).join('')}</div>
     ${done.length ? `<div class="sec-h">${tt('resultH')}</div><div class="sc-wrap"><table class="stat rtable">
@@ -4150,7 +4169,10 @@ function screenEventHTML(ev, yes) {
           <td class="num">${x.s.fwr != null ? fmtPct(x.s.fwr) : '-'}</td><td class="num">${x.s.girr != null ? fmtPct(x.s.girr) : '-'}</td><td class="num">${x.s.putts ?? '-'}</td></tr>`; }).join('')}
     </table></div>` : ''}`;
 }
+// v2.0.1 스크린 기록은 본인 또는 약속장만
+const canEditScreen = u => u === me.id || evState.ev?.host === me.id;
 async function delEvScreen(u) {
+  if (!canEditScreen(u)) return;
   if (!await ask(tt('scrDelQ'))) return;
   try { await q(sb.rpc('save_screen_score', { p_event: evState.id, p_user: u, p_data: null })); delete evState.screens[u]; rankStale(); if (u === me.id) evRoundsStale = true; render(); }
   catch (e) { fail(e); }
@@ -4207,7 +4229,7 @@ function gzToS(E) {
     cd: gzDiff(E.ccDifficulty), gd: gzDiff(E.greenDifficulty), ace: E.holeinoneYn === 'Y', holes,
     drvAvg: nOr(A.averageDriverDistance), drvMax: nOr(A.maxDriverDistance), fwr: nOr(A.fairwayRate), girr: nOr(A.greenRate),
     putts: nOr(A.totalPutCount) ?? (holes.every(h => h.pt != null) ? holes.reduce((a, h) => a + h.pt, 0) : null),
-    cnt: { b: nOr(A.birdieCount), p: nOr(A.parCount), bo: nOr(A.bogeyCount), d: nOr(A.doubleBogeyCount), t: nOr(A.tripleBogeyCount) },
+    cnt: { b: holes.filter(h => h.s - h.p <= -1).length, p: holes.filter(h => h.s === h.p).length, bo: holes.filter(h => h.s - h.p === 1).length, d: holes.filter(h => h.s - h.p === 2).length, t: holes.filter(h => h.s - h.p >= 3).length },   // 버디 이하 · 트리플 이상
     near: nOr(SA.prNearshort), shots };
   S.sum = screenSum(S);
   return S;
@@ -4247,28 +4269,26 @@ function shotsSVG(shots) {
     <text x="${W - pad}" y="${H - 8}" text-anchor="end">±${xmax}</text>${pts}</svg>`;
 }
 function screenDetailHTML(S) {
-  const d = diffText(S), ps = parSave(S);
+  const ps = parSave(S);
   const tile = (k, v) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`;
-  let html = `<div class="card scrhero"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="kb screen">${tt('kind_screen')}</span><b class="grow">${esc(S.course)}</b><span class="badge plain">${tt(S.src === 'gz' ? 'scrFromGz' : 'scrFromMe')}</span>${S.ace ? `<span class="badge acebadge">${tt('scrAce')}</span>` : ''}</div>
-    <div class="rsum"><div class="k"><small>${tt('scrStrokes')}</small><b>${S.strokes}</b></div><div class="k gold"><small>${tt('scrRel')}</small><b>${fmtTot(S.strokes - S.par)}</b></div><div class="k"><small>${tt('scrPar')}</small><b>${S.par}</b></div></div>
-    ${d ? `<div class="hint" style="margin:10px 0 0">${esc(d)}</div>` : ''}</div>`;
+  const hasD = S.cd != null || S.gd != null;
+  let html = `<div class="card scrhero"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="kb screen">${tt('kind_screen')}</span><b class="grow">${esc(S.course)}</b>${S.ace ? `<span class="badge acebadge">${tt('scrAce')}</span>` : ''}</div>
+    <div class="scrtop ${hasD ? '' : 'nod'}">${hasD ? `<div class="scrdiff"><div><span>${tt('dCourse')}</span>${starsHTML(S.cd)}</div><div><span>${tt('dGreen')}</span>${starsHTML(S.gd)}</div></div>` : ''}
+    <div class="rsum"><div class="k"><small>${tt('scrStrokes')}</small><b>${S.strokes}</b></div><div class="k gold"><small>${tt('scrRel')}</small><b>${fmtTot(S.strokes - S.par)}</b></div></div></div></div>`;
   if (S.src !== 'gz') return html;
   html += `<div class="tiles ftiles">
-    ${tile(tt('scrDrv'), S.drvAvg != null ? S.drvAvg + 'm' : '-')}${tile(tt('scrDrvMax'), S.drvMax != null ? S.drvMax + 'm' : '-')}${tile(tt('scrFw'), fmtPct(S.fwr))}
+    ${tile(tt('scrFw'), fmtPct(S.fwr))}
     ${tile(tt('scrGir'), fmtPct(S.girr))}${tile(tt('scrPutts'), S.putts ?? '-')}${tile(tt('scrParSave'), ps && ps.b ? `${Math.round(ps.a / ps.b * 1000) / 10}%<small> ${ps.a}/${ps.b}</small>` : '-')}
     ${tile(tt('scrNear'), fmtPct(S.near))}</div>`;
-  const c = S.cnt || {};
-  html += `<div class="sec-h">${tt('scrDist')}</div><div class="card scrdist">${[['b', 'scrBirdie', 'bd'], ['p', 'scrParN', ''], ['bo', 'scrBogey', 'bg'], ['d', 'scrDouble', 'db'], ['t', 'scrTriple', 'db']].map(([k, l, cl]) => `<span><small>${tt(l)}</small><b class="num sv ${cl}">${c[k] ?? '-'}</b></span>`).join('')}</div>`;
   if (Array.isArray(S.holes) && S.holes.length === 18) {
     const half = i0 => { const H = S.holes.slice(i0, i0 + 9), sum = k => H.reduce((a, h) => a + (h[k] || 0), 0);
       return `<div class="sc-wrap"><table class="hsc scrh"><thead><tr><th class="lab">${tt('hole')}</th>${H.map((_, i) => `<th>${i0 + i + 1}</th>`).join('')}<th class="tt">${tt('sumShort')}</th></tr></thead><tbody>
         <tr class="par"><td class="lab">${tt('par')}</td>${H.map(h => `<td>${h.p}</td>`).join('')}<td class="tt">${sum('p')}</td></tr>
         <tr class="srow"><td class="lab">${tt('score')}</td>${H.map(h => `<td class="scc ${scMark(h.s - h.p)}"><span class="sv num">${h.s}</span></td>`).join('')}<td class="tt"><b>${sum('s')}</b></td></tr>
-        <tr class="putt"><td class="lab">${tt('puttsShort')}</td>${H.map(h => `<td>${h.pt ?? ''}</td>`).join('')}<td class="tt">${H.every(h => h.pt != null) ? sum('pt') : ''}</td></tr>
-        <tr class="mull"><td class="lab">${tt('scrMull')}</td>${H.map(h => `<td>${h.m ? h.m : ''}</td>`).join('')}<td class="tt">${sum('m') || ''}</td></tr></tbody></table></div>`; };
+        <tr class="putt"><td class="lab">${tt('puttsShort')}</td>${H.map(h => `<td>${h.pt ?? ''}</td>`).join('')}<td class="tt">${H.every(h => h.pt != null) ? sum('pt') : ''}</td></tr></tbody></table></div>`; };
     html += `<div class="sec-h">${tt('scrHoles')}</div><div class="card scrholes">${half(0)}${half(9)}</div>`;
   }
-  html += `<div class="sec-h">${tt('scrShots')}</div><div class="card">${shotsSVG(S.shots)}</div>`;
+  html += `<div class="sec-h">${tt('scrShots')}</div><div class="card">${S.drvAvg != null || S.drvMax != null ? `<div class="drvrow"><span><small>${tt('scrDrv')}</small><b class="num">${S.drvAvg != null ? S.drvAvg + 'm' : '-'}</b></span><span><small>${tt('scrDrvMax')}</small><b class="num">${S.drvMax != null ? S.drvMax + 'm' : '-'}</b></span></div>` : ''}${shotsSVG(S.shots)}</div>`;
   return html;
 }
 const DIFF_OPTS = cur => `<option value="">${tt('scrDiffNone')}</option>` + [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map(v => `<option value="${v}" ${+cur === v && cur !== '' && cur != null ? 'selected' : ''}>${v.toFixed(1)}</option>`).join('');
@@ -4279,8 +4299,8 @@ function screenFormHTML(fid) {
   if (F.S) return `<div class="sec-h">${tt('scrPreview')}</div>${screenDetailHTML(F.S)}${err}
     <div class="ffoot"><button class="btn block" ${F.busy ? 'disabled' : ''} onclick="scrSave('${esc(fid)}')">${tt('scrSave')}</button><button type="button" class="linkbtn" onclick="scrReset('${esc(fid)}')">${tt('scrCancel')}</button></div>`;
   if (F.mode === 'link') return `<div class="card">${tabs}
-    <input type="url" id="scr-${esc(fid)}" value="${esc(F.text || '')}" placeholder="${esc(tt('scrLinkPh'))}" oninput="scrText('${esc(fid)}',this.value)" autocomplete="off">
-    <p class="hint" style="margin:8px 0 0">${tt('scrLinkHint')}</p>${err}
+    <input type="text" inputmode="url" class="scrlink" id="scr-${esc(fid)}" value="${esc(F.text || '')}" placeholder="${esc(tt('scrLinkPh'))}" oninput="scrText('${esc(fid)}',this.value)" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <p class="hint scrhint">${tt('scrLinkHint')}</p>${err}
     <button class="btn block" style="margin-top:12px" ${F.busy ? 'disabled' : ''} onclick="scrLoad('${esc(fid)}')">${F.busy ? tt('scrLoading') : tt('scrLoad')}</button></div>`;
   return `<div class="card">${tabs}
     <label class="f">${tt('scrCourse')}</label><input type="text" id="sm-course" maxlength="60" value="${esc(F.course || '')}" placeholder="${esc(tt('scrCoursePh'))}" oninput="SCRF['${esc(fid)}'].course=this.value">
@@ -4342,16 +4362,15 @@ let nrState = { kind: 'field', date: '' };
 function setNrKind(k) { const d = document.getElementById('nr-date'); if (d) nrState.date = d.value; nrState.kind = k; render(); }
 function vNewRound() {
   if (!nrState.date) nrState.date = today();
-  const kindSeg = `<label class="f">${tt('scrKindQ')}</label><div class="seg full">${[['field', tt('kind_field')], ['screen', tt('kind_screen')]].map(([v, l]) => `<button type="button" class="${nrState.kind === v ? 'on' : ''}" onclick="setNrKind('${v}')">${l}</button>`).join('')}</div>`;
+  const kindSeg = `<div class="seg full" style="margin-top:4px">${[['field', tt('kind_field')], ['screen', tt('kind_screen')]].map(([v, l]) => `<button type="button" class="${nrState.kind === v ? 'on' : ''}" onclick="setNrKind('${v}')">${l}</button>`).join('')}</div>`;
   const dateIn = `<label class="f">${tt('date')}</label><input type="date" id="nr-date" value="${esc(nrState.date)}" onchange="nrState.date=this.value">`;
   if (nrState.kind === 'screen') return `<h2>${tt('newRoundH')}</h2><div class="card">${kindSeg}${dateIn}</div>${screenFormHTML('nr')}
-    <div class="ffoot"><button type="button" class="linkbtn" onclick="nrDone();go('home')">${tt('cancel')}</button></div>`;
+    ${SCRF.nr && SCRF.nr.S ? '' : `<div class="ffoot"><button type="button" class="linkbtn" onclick="nrDone();go('home')">${tt('cancel')}</button></div>`}`;
   setTimeout(syncBack, 0);
   return `<h2>${tt('newRoundH')}${info('nineHint')}</h2>
   <div class="card">
     ${kindSeg}${dateIn}
     <div id="pk-wrap">${coursePickHTML()}</div>
-    <p class="hint" style="margin:10px 0 0">${tt('teeHint')}</p>
     ${formFoot(`<button class="btn block" onclick="createRound()">${tt('start')}</button>`, "nrDone();go('home')")}
   </div>`;
 }
@@ -4501,9 +4520,9 @@ function vHome() {
         <div class="score sc2"><b>${r.strokes}</b><span class="hc2">${tt('scrRel')} <b>${fmtTot(r.strokes - r.par)}</b></span></div></div>`;
       const t = roundTotals(r);
       const full = r.cards.length === 2 && t.scored >= 18;
-      return `<div class="card list-item ${r.source === 'event' ? 'rgroup' : ''}" onclick="openRound('${esc(r.id)}')">
+      return `<div class="card list-item flditem ${r.source === 'event' ? 'rgroup' : ''}" onclick="openRound('${esc(r.id)}')">
         <div class="date">${esc(fmtD(r.date))}</div>
-        <div class="ri"><div>${esc(roundName(r))}${gbOf(r)}${full ? '' : ` <span class="badge wipb">${tt('wipB')}</span>`}</div>
+        <div class="ri"><div><span class="kb field">${tt('kind_field')}</span> ${esc(roundName(r))}${gbOf(r)}${full ? '' : ` <span class="badge wipb">${tt('wipB')}</span>`}</div>
           </div>
         ${full ? `<div class="score sc2"><b>${t.strokes}</b><span class="hc2">${tt('hcp')} <b>${t.hcp == null ? '-' : fmt1(t.hcp)}</b></span></div>`
           : `<div class="score sc2 wip"><b class="num">${t.scored}<small>/${r.cards.length * 9}</small></b></div>`}
@@ -4531,6 +4550,79 @@ function drawModeSeg() {
   ab.className = 'acctbtn' + (view.name === 'account' ? ' on' : '');
   ab.onclick = () => me ? go('account') : goAuth('in');
   ab.innerHTML = `${me && me.avatar ? `<span class="av img abav"><img src="${esc(avatarUrl(me.avatar))}" alt="" onerror="this.parentNode.remove()"></span>` : TAB_ICONS.account}<span>${me ? esc(me.handle || tt('tab_account')) : tt('nav_login')}</span>`;
+}
+
+/* =========================================================
+   v2.0.1 난이도 별 · 통계 필드/스크린 · 문구
+   ========================================================= */
+Object.assign(I18N.ko, {   // v2.0.1
+  dCourse: '코스', dGreen: '그린', pkSearchHint: '골프장 이름으로 검색하세요.',
+  scrStatGz: 'FW·GIR·퍼팅은 Golfzon으로 불러온 기록만 세요', scrTrend: '스코어 추이 (총타수)', scrHcpNote: '핸디캡은 기준 파 대비',
+});
+Object.assign(I18N.en, {   // v2.0.1
+  dCourse: 'Course', dGreen: 'Green', pkSearchHint: 'Search by course name.',
+  scrStatGz: 'FW·GIR·Putts count Golfzon-imported rounds only', scrTrend: 'Score trend (total strokes)', scrHcpNote: 'Handicap vs course par',
+});
+// 별 5개: 꽉 찬 별 · 반 별 · 테두리 별 (0.5 단위)
+function starsHTML(v) {
+  if (v == null || v === '' || isNaN(+v)) return '<span class="stars none">-</span>';
+  const n = Math.max(0, Math.min(5, Math.round(+v * 2) / 2));
+  const P = 'M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z';
+  const one = f => `<svg viewBox="0 0 24 24" class="st"><path d="${P}" fill="none" stroke="#F5B301" stroke-width="1.6" stroke-linejoin="round"/>${f ? `<path d="${P}" fill="#F5B301" stroke="#F5B301" stroke-width="1.6" stroke-linejoin="round" ${f === .5 ? 'style="clip-path:inset(0 50% 0 0)"' : ''}/>` : ''}</svg>`;
+  return `<span class="stars" title="${n}/5">${[0, 1, 2, 3, 4].map(i => one(n >= i + 1 ? 1 : n >= i + .5 ? .5 : 0)).join('')}</span>`;
+}
+// 통계 탭: 필드 / 스크린
+function setRecKind(k) { recState.kind = k; recState.sclub = ''; render(); }
+function vRecords() {
+  const k = recState.kind === 'screen' ? 'screen' : 'field';
+  const seg = `<div class="row" style="margin-top:4px">${segHTML([['field', tt('kind_field')], ['screen', tt('kind_screen')]], k, 'setRecKind')}</div>`;
+  return seg + (k === 'field' ? vRecordsField() : vRecordsScreen());
+}
+function vRecordsScreen() {
+  const fmt0 = v => Number.isInteger(v) ? String(v) : v.toFixed(1);
+  const pool = myScreens().filter(x => x && x.date && x.strokes != null && x.par != null).sort(byDateAsc);
+  const clubs = [...new Set(pool.map(x => x.course))];
+  if (recState.sclub && !clubs.includes(recState.sclub)) recState.sclub = '';
+  const recent = pool.filter(x => !recState.sclub || x.course === recState.sclub).slice(-20);
+  const pts = recent.map(x => ({ label: mmdd(x.date), tip: x.date + ' ' + x.course, v: x.strokes, cr: x.par }));
+  const { hcp } = handicapOf(pts.map(p => p.v - p.cr));
+  const hcpY = hcp == null ? null : mean(pts.map(p => p.cr)) + hcp;
+  const bestV = pts.length ? Math.min(...pts.map(p => p.v)) : null;
+  const scoreSec = `
+    <div class="rec scorebox">
+      <div class="rec-head">
+        <div class="name"><select onchange="setRec('sclub', this.value)" style="width:auto;max-width:100%;font-weight:700">
+          <option value="">${tt('allClubs')}</option>
+          ${clubs.map(c => `<option value="${esc(c)}" ${c === recState.sclub ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+        <span class="hint" style="margin:0">${tt('recentN', pts.length)}</span>
+      </div>
+      ${pts.length ? `<div class="legend"><span><i class="lg-avg"></i>${tt('avg')}</span><span><i class="lg-hcp"></i>${tt('hcp')}</span><span><i class="lg-best"></i>${tt('best')}</span></div>
+      ${trendChart(pts, { fmt: fmt0, best: true, hcp: { y: hcpY, v: hcp }, W: isMobile() ? 340 : 840, H: isMobile() ? 230 : 250 })}
+      <div class="vals">${[...pts].reverse().map(p => `<span class="${p.v === bestV ? 'best' : ''}">${esc(p.label)} <b>${p.v}</b></span>`).join('')}</div>`
+      : `<div class="note">${tt('noRec')}</div>`}
+    </div>`;
+  // 샷 지표: Golfzon으로 불러온 기록만 (직접 입력은 '-')
+  const r20 = pool.slice(-20);
+  const sm = x => (x.src === 'gz' && x.sum) ? x.sum : null;
+  const tot = key => r20.reduce((a, x) => a + ((sm(x) || {})[key] || 0), 0);
+  const metric = (name, val, total, pct) => {
+    const mp = r20.map(x => ({ label: mmdd(x.date), tip: x.date + ' ' + x.course, v: sm(x) ? val(sm(x)) : null }));
+    const f = pct ? (v => (v * 100).toFixed(1) + '%') : (v => v.toFixed(1));
+    return `<div class="rec">
+      <div class="rec-head"><div class="name metric-name">${name}</div><div class="stat"><b>${total}</b></div></div>
+      ${trendChart(mp, { pct, fmt: f, W: isMobile() ? 330 : 420, H: 170 })}
+    </div>`;
+  };
+  return `<div class="sec-h">${tt('scoreBox')}</div>
+  ${scoreSec}
+  <p class="hint" style="margin:6px 0 0">${tt('scrHcpNote')}</p>
+  <div class="sec-h">${tt('shotStats')}</div>
+  <p class="hint" style="margin:0 0 8px">${tt('scrStatGz')}</p>
+  <div class="recgrid">
+    ${metric(tt('m_fw'), a => a.fw_n ? a.fw / a.fw_n : null, pct1(tot('fw'), tot('fw_n')), true)}
+    ${metric(tt('m_gir'), a => a.gir_n ? a.gir / a.gir_n : null, pct1(tot('gir'), tot('gir_n')), true)}
+    ${metric(tt('m_putts'), a => a.putt_n ? a.putts / a.putt_n * 18 : null, per18(tot('putts'), tot('putt_n')), false)}
+  </div>`;
 }
 
 document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });   // v1.2.1 iOS 화면 확대 막기
