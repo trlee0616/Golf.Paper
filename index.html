@@ -4600,11 +4600,11 @@ function drawModeSeg() {
    ========================================================= */
 Object.assign(I18N.ko, {   // v2.0.1
   dCourse: '코스', dGreen: '그린', pkSearchHint: '골프장 이름으로 검색하세요.',
-  scrStatGz: 'FW·GIR·퍼팅은 Golfzon으로 불러온 기록만 세요', scrTrend: '스코어 추이 (총타수)', scrHcpNote: '핸디캡은 스코어(기준 파와의 차이)로 계산',
+  scrStatGz: '샷 지표는 Golfzon으로 불러온 기록만 세요', scrTrend: '스코어 추이 (총타수)', scrHcpNote: '핸디캡은 스코어(기준 파와의 차이)로 계산',
 });
 Object.assign(I18N.en, {   // v2.0.1
   dCourse: 'Course', dGreen: 'Green', pkSearchHint: 'Search by course name.',
-  scrStatGz: 'FW·GIR·Putts count Golfzon-imported rounds only', scrTrend: 'Score trend (total strokes)', scrHcpNote: 'Handicap vs course par',
+  scrStatGz: 'Shot stats count Golfzon-imported rounds only', scrTrend: 'Score trend (total strokes)', scrHcpNote: 'Handicap vs course par',
 });
 // 별 5개: 꽉 찬 별 · 반 별 · 테두리 별 (0.5 단위)
 function starsHTML(v) {
@@ -4665,7 +4665,29 @@ function vRecordsScreen() {
     ${metric(tt('m_fw'), a => a.fw_n ? a.fw / a.fw_n : null, pct1(tot('fw'), tot('fw_n')), true)}
     ${metric(tt('m_gir'), a => a.gir_n ? a.gir / a.gir_n : null, pct1(tot('gir'), tot('gir_n')), true)}
     ${metric(tt('m_putts'), a => a.putt_n ? a.putts / a.putt_n * 18 : null, per18(tot('putts'), tot('putt_n')), false)}
+    ${sxMetrics(r20)}
   </div>`;
+}
+// v2.0.4 스크린 통계 새 항목 (랭킹과 같은 계산: 파세이브율·숏게임 근접률·드라이버 평균·최대·라운드당 버디 이하)
+function sxMetrics(r20) {
+  const ex = r20.map(x => ({ x, e: x.src === 'gz' ? screenExtra(x) : null }));
+  const vals = k => ex.map(o => o.e && o.e[k] != null ? +o.e[k] : null).filter(v => v != null);
+  const chart = (name, total, get, opt) => {
+    const mp = ex.map(o => ({ label: mmdd(o.x.date), tip: o.x.date + ' ' + o.x.course, v: o.e ? get(o.e) : null }));
+    return `<div class="rec">
+      <div class="rec-head"><div class="name metric-name">${name}</div><div class="stat"><b>${total}</b></div></div>
+      ${trendChart(mp, { W: isMobile() ? 330 : 420, H: 170, ...opt })}
+    </div>`;
+  };
+  const avg = k => { const v = vals(k); return v.length ? mean(v) : null; };
+  const pa = ex.reduce((a, o) => a + (o.e?.ps_a || 0), 0), pb = ex.reduce((a, o) => a + (o.e?.ps_b || 0), 0);
+  const nr = avg('near'), da = avg('drv_avg'), dm = vals('drv_max'), bd = avg('birdies');
+  const m1 = v => (Math.round(v * 10) / 10) + 'm';
+  return chart(tt('mt_psave'), pct1(pa, pb), e => e.ps_b ? e.ps_a / e.ps_b : null, { pct: true, fmt: v => (v * 100).toFixed(1) + '%' })
+    + chart(tt('mt_near'), nr == null ? '-' : nr.toFixed(1) + '%', e => e.near == null ? null : e.near / 100, { pct: true, fmt: v => (v * 100).toFixed(1) + '%' })
+    + chart(tt('mt_drvavg'), da == null ? '-' : m1(da), e => e.drv_avg, { fmt: m1 })
+    + chart(tt('mt_drvmax'), dm.length ? m1(Math.max(...dm)) : '-', e => e.drv_max, { fmt: m1 })
+    + chart(tt('mt_birdie'), bd == null ? '-' : bd.toFixed(2), e => e.birdies, { fmt: v => Number.isInteger(v) ? String(v) : v.toFixed(2) });
 }
 
 /* ===== v2.0.3 스크린 랭킹은 Golfzon에서 불러온 경기만 =====
