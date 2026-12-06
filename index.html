@@ -1220,17 +1220,9 @@ input.scrlink{width:100%;height:48px;font-size:15px}
 .ntc{background:#C2410C;box-shadow:0 4px 14px rgba(194,65,12,.22)}
 .medal{color:#14201B}
 .beta-tag{background:#B8430A}
-/* 섹션 색: 위쪽 띠·주 버튼은 언제나 초록, 섹션 색은 아이콘·강조에만 */
-body[data-theme=groups]{--dk:#0E3B2E;--dk2:#1F5C47;--sec:#1E3A6E;--sec2:#2E5AAC}
-body[data-theme=friends]{--dk:#0E3B2E;--dk2:#1F5C47;--sec:#7A5A00;--sec2:#A67C00}
-body[data-theme=rank]{--dk:#0E3B2E;--dk2:#1F5C47;--sec:#B3410E;--sec2:#E0600F}
-body[data-theme=account]{--dk:#0E3B2E;--dk2:#1F5C47;--sec:#1b1b1b;--sec2:#3a3a3a}
-body[data-theme=home]{--dk:#0E3B2E;--dk2:#1F5C47;--sec:#4C3A8F;--sec2:#6A55B8}
+/* v2.1.1 위쪽 띠만 언제나 초록, 화면 안(카드·버튼·숫자·그래프)은 각 탭 색 */
 body[data-theme] .mainbar{background:#0E3B2E}
 body[data-theme] .top nav button.on{background:#1F5C47}
-body[data-theme] .tabbar button.on{color:var(--sec)}
-body[data-theme] .gtabbar button.on{color:var(--sec)}
-body[data-theme] .estate .eicon .ico{color:var(--sec)}
 /* 긴 닉네임: 이름은 말줄임, 버튼은 자리가 없으면 아랫줄로 */
 .mrow{flex-wrap:wrap}
 .mrow .grow{flex:1 1 110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1255,6 +1247,16 @@ form.mdl-box p{margin-bottom:10px}
 .modeseg{min-width:0}
 @media (max-width:420px){.modeseg button{padding:8px 9px;font-size:12.5px;white-space:nowrap}}
 @media (max-width:340px){.modeseg{overflow-x:auto;scrollbar-width:none}.modeseg button{padding:8px 5px;font-size:11.5px;letter-spacing:-.02em}}
+
+/* ===== v2.1.1 ===== */
+/* 홈 기록 박스: 보라색, 두 줄 × 4칸 */
+.s-home{--sc:#4C3A8F;--sct:#ECE8F8}
+.hr-row + .hr-row{margin-top:8px}
+.hr-k{display:block;font-size:12px;font-weight:800;color:var(--sc);margin:0 2px 4px;text-align:left}
+.hr4{gap:5px}
+.hr4 .sm-st{padding:8px 2px}
+.hr4 .sm-st b{font-size:17px}
+.hr4 .sm-st span{font-size:11px !important;letter-spacing:-.02em}
 </style>
 </head>
 <body spellcheck="false"><noscript><h1>Golf.MOIM · 골프 모임 앱</h1><p>골프 모임(동아리·친구·직장 모임)의 라운드 약속을 잡고, 18홀 스코어를 기록하고, 핸디캡과 모임 랭킹을 확인하는 골프 모임 앱입니다. 모임 참가와 기록은 무료예요.</p><ul><li>모임 만들기와 초대 코드</li><li>필드·스크린 약속과 참석 관리</li><li>홀별 스코어카드와 기록 통계</li><li>대한골프협회 코스레이팅 기반 핸디캡</li><li>모임 랭킹·친구 랭킹</li></ul></noscript>
@@ -2104,7 +2106,7 @@ function vMenu() {
     return `${noticeBox()}${guideBar()}<div class="sm-hello"><b>${tt('sm_login')}</b></div><div class="beta-strip">${tt('betaGuest')}</div>
     <div class="guest-cta"><button class="btn block" onclick="goAuth('in')">${tt('signIn')}</button><button class="btn ghost block" onclick="goAuth('up')">${tt('guestSignUp')}</button></div>
     <div class="sgrid">${card('groups', `<div class="sm-row">${st('-', tt('sm_groupsN'))}</div>`)}
-      ${card('home', `<div class="sm-row">${st('-', tt('sm_rounds'))}${st('-', tt('sm_avg5'))}${st('-', tt('sm_lastL'))}</div>`)}
+      ${card('home', homeRecHTML(null, st))}
       ${card('friends', `<div class="sm-row">${st(ko ? '-명' : '-', tt('sm_friends'))}${st(ko ? '-개' : '-', tt('sm_pending'))}</div>`)}
       ${card('rank', `<div class="sm-row sm-six">${Object.keys(RANK).map(k => st('-', tt('ms_' + k))).join('')}</div>`)}</div>`;
   }
@@ -2122,8 +2124,7 @@ function vMenu() {
   if (!evRoundsStale) {
     const done = allMyRounds().filter(r => r.date && r.cards.length && r.cards.every(cardDone)).sort((a, b) => a.date.localeCompare(b.date));
     const last = done[done.length - 1], r5 = done.slice(-5).map(r => roundTotals(r).strokes);
-    hB = done.length ? `<div class="sm-row">${stat(done.length, tt('sm_rounds'))}${stat((r5.reduce((a, b) => a + b, 0) / r5.length).toFixed(1), tt('sm_avg5'))}${stat(roundTotals(last).strokes, nn(last.date))}</div>`
-      : `<div class="sm-none">${tt('sm_noRounds')}</div>`;
+    hB = homeRecHTML(done, stat);
   }
   // 친구
   let fB = L;
@@ -5338,6 +5339,29 @@ Object.assign(I18N.en, {   // v2.1.0
   removeMemberQ:'Remove {0} from the group?\nThey won’t be able to rejoin. (You can allow them again at the bottom of the Members tab.)',
   contactIg:'Questions: Instagram {0}',
 });
+
+
+/* ===== v2.1.1 홈 기록 박스: 필드 줄 + 스크린 줄 ===== */
+// done: 다 친 필드 라운드(날짜순). null이면 로그인 전 빈 칸
+function homeRecHTML(done, stat) {
+  const f1 = v => v == null || !Number.isFinite(v) ? '-' : (Number.isInteger(v) ? String(v) : v.toFixed(1));
+  const row = (k, cells) => `<div class="hr-row"><span class="hr-k">${tt(k)}</span><div class="sm-row hr4">${cells.map(([v, l]) => stat(v, tt(l))).join('')}</div></div>`;
+  if (!done) return row('kind_field', [['-', 'sm_rounds'], ['-', 'hrAvg5'], ['-', 'best'], ['-', 'hcp']]) + row('kind_screen', [['-', 'sm_rounds'], ['-', 'hrAvg5'], ['-', 'best'], ['-', 'hrMonth']]);
+  // 필드
+  const fs = done.map(r => roundTotals(r).strokes);
+  const f5 = fs.slice(-5);
+  const offs = done.filter(r => r.cards.length === 2 && isOfficialRound(r)).slice(-20).map(r => { const t = roundTotals(r); return t.strokes - t.rating; });
+  const hcp = handicapOf(offs).hcp;
+  // 스크린 (내 기록 + 약속 기록)
+  let sc = [];
+  try { sc = myScreens().filter(S => S && S.date && Number.isFinite(+S.strokes) && +S.strokes > 0).sort((a, b) => String(a.date).localeCompare(String(b.date))); } catch (e) { sc = []; }
+  const ss = sc.map(S => +S.strokes), s5 = ss.slice(-5), ym0 = today().slice(0, 7);
+  if (!fs.length && !ss.length) return `<div class="sm-none">${tt('sm_noRounds')}</div>`;
+  return row('kind_field', [[fs.length || '-', 'sm_rounds'], [f5.length ? f1(mean(f5)) : '-', 'hrAvg5'], [fs.length ? Math.min(...fs) : '-', 'best'], [hcp == null ? '-' : fmtHcp(hcp), 'hcp']])
+    + row('kind_screen', [[ss.length || '-', 'sm_rounds'], [s5.length ? f1(mean(s5)) : '-', 'hrAvg5'], [ss.length ? Math.min(...ss) : '-', 'best'], [sc.filter(S => String(S.date).startsWith(ym0)).length, 'hrMonth']]);
+}
+Object.assign(I18N.ko, { hrMonth:'이번 달', hrAvg5:'최근 5회' });
+Object.assign(I18N.en, { hrMonth:'This month', hrAvg5:'Last 5 avg' });
 
 </script>
 </body>
