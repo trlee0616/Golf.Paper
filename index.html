@@ -1257,6 +1257,13 @@ form.mdl-box p{margin-bottom:10px}
 .hr4 .sm-st{padding:8px 2px}
 .hr4 .sm-st b{font-size:17px}
 .hr4 .sm-st span{font-size:11px !important;letter-spacing:-.02em}
+/* v2.2 회원 탈퇴 입력 창 */
+.del-box{max-height:calc(100vh - 40px);overflow:auto}
+.del-box .del-t{margin:0 0 6px;font-size:17px;font-weight:800;color:#B42318}
+.del-box .del-w{margin:0 0 14px;font-size:14px;line-height:1.55;color:var(--ink);word-break:keep-all}
+.del-l{display:block}.del-l span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 4px}
+.del-l .mdl-in{margin-bottom:10px}
+.del-err{min-height:20px;margin:0 0 10px;font-size:13.5px;font-weight:700;color:#B42318;word-break:keep-all}
 </style>
 </head>
 <body spellcheck="false"><noscript><h1>Golf.MOIM · 골프 모임 앱</h1><p>골프 모임(동아리·친구·직장 모임)의 라운드 약속을 잡고, 18홀 스코어를 기록하고, 핸디캡과 모임 랭킹을 확인하는 골프 모임 앱입니다. 모임 참가와 기록은 무료예요.</p><ul><li>모임 만들기와 초대 코드</li><li>필드·스크린 약속과 참석 관리</li><li>홀별 스코어카드와 기록 통계</li><li>대한골프협회 코스레이팅 기반 핸디캡</li><li>모임 랭킹·친구 랭킹</li></ul></noscript>
@@ -1945,7 +1952,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const fmtRel = v => v == null ? '' : (v > 0 ? '+' + v : String(v));
 const fmtTot = v => v == null ? '' : v === 0 ? 'E' : fmtRel(v);   // 합계만 이븐파 = E
 const fmt1 = v => v == null || !Number.isFinite(v) ? '-' : (Math.round(v * 10) / 10 === 0 ? 'E' : (v > 0 ? '+' : '') + (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, ''));
-const fmtHcp = v => fmt1(v);
+const fmtHcp = v => fmtHcpV(v);
 const fmtCR = v => (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, '');
 const courseLabel = c => `${c.club} ${c.nine}`;
 const parOf = c => c.holes.reduce((a, h) => a + (+h.par || 0), 0);
@@ -2108,7 +2115,7 @@ function vMenu() {
     <div class="sgrid">${card('groups', `<div class="sm-row">${st('-', tt('sm_groupsN'))}</div>`)}
       ${card('home', homeRecHTML(null, st))}
       ${card('friends', `<div class="sm-row">${st(ko ? '-명' : '-', tt('sm_friends'))}${st(ko ? '-개' : '-', tt('sm_pending'))}</div>`)}
-      ${card('rank', `<div class="sm-row sm-six">${Object.keys(RANK).map(k => st('-', tt('ms_' + k))).join('')}</div>`)}</div>`;
+      ${card('rank', `<div class="sm-row sm-six">${Object.keys(RANK).map(k => st('-', msL(k))).join('')}</div>`)}</div>`;
   }
   if (!CLOUD) return `<div class="menu-grid">${NAV.map(([n]) => `<button class="mtile t-${n}" onclick="go('${n}')"><span class="mt-ico">${TAB_ICONS[n]}</span><b>${tt('tab_' + n)}</b></button>`).join('')}</div>`;
   menuLoad();
@@ -2139,7 +2146,7 @@ function vMenu() {
     if (!gid) rB = `<div class="sm-none">${tt('rankNoGroups')}</div>`;
     else if (rState.sums[gid]) {
       const ps = groupSummaries(rankRows(rState.sums[gid])), gname = (groupsCache.find(g => g.id === gid) || {}).name || '';
-      rB = `<div class="sm-rg">${esc(gname)} · ${tt('kind_' + rankKind)}</div><div class="sm-row sm-six">${rankKeys().map(k => { const r = rankOf(ps, k, me.id); return stat(r == null ? '-' : r >= 100 ? '100+' : ordinal(r), tt('ms_' + k)); }).join('')}</div>`;
+      rB = `<div class="sm-rg">${esc(gname)} · ${tt('kind_' + rankKind)}</div><div class="sm-row sm-six">${rankKeys().map(k => { const r = rankOf(ps, k, me.id); return stat(r == null ? '-' : r >= 100 ? '100+' : ordinal(r), msL(k)); }).join('')}</div>`;
     }
   }
   return `${noticeBox()}${guideBar()}<div class="sm-hello"><b>${esc(tt('sm_hello', me.handle || ''))}</b>${myPlanBadge()}</div>
@@ -2601,7 +2608,7 @@ function trendChart(pts, opt) {
     <text x="${L - 5}" y="${y(avg) + 8}" text-anchor="end" font-size="10" font-weight="700" fill="#5B6B64">${opt.pct ? (avg * 100).toFixed(1) + '%' : fmt(avg)}</text>`;
   // 핸디캡선 (노랑 실선, 오른쪽 끝에 값)
   if (hy != null) marks += `<line x1="${L}" x2="${W - Rt}" y1="${y(hy)}" y2="${y(hy)}" stroke="#f0a500" stroke-width="2.5"/>
-    <text x="${W - Rt - 2}" y="${y(hy) + (y(hy) - Tp < 14 ? 13 : -5)}" text-anchor="end" font-size="11" font-weight="800" fill="#9a6700" stroke="#fff" stroke-width="3" paint-order="stroke">${tt('hcp')} ${fmtHcp(opt.hcp.v)}</text>`;
+    <text x="${W - Rt - 2}" y="${y(hy) + (y(hy) - Tp < 14 ? 13 : -5)}" text-anchor="end" font-size="11" font-weight="800" fill="#9a6700" stroke="#fff" stroke-width="3" paint-order="stroke">${opt.hcp.l || tt('hcp')} ${fmtHcp(opt.hcp.v)}</text>`;
   // 점 (선 그래프) — 베스트는 노란 큰 동그라미
   if (!opt.pct) marks += pts.map((p, i) => p.v == null
       ? ''
@@ -2638,8 +2645,8 @@ function vRecordsField() {
   const recent = full.filter(r => !recState.club || clubOf(r) === recState.club).slice(-20);
   const pts = recent.map(r => { const t = roundTotals(r); return { label: mmdd(r.date), tip: r.date + ' ' + roundName(r), v: t.strokes, cr: t.rating, off: isOfficialRound(r) }; });
   const offPts = pts.filter(p => p.off);   // v1.1.2 핸디캡은 공식 골프장 라운드만
-  const { hcp } = handicapOf(offPts.map(p => p.v - p.cr));
-  const hcpY = hcp == null ? null : mean(offPts.map(p => p.cr)) + hcp;
+  const hcp = whsMine().hcp;
+  const hcpY = hcp == null || !offPts.length ? null : mean(offPts.map(p => p.cr)) + hcp;
   const bestV = pts.length ? Math.min(...pts.map(p => p.v)) : null;
   const scoreSec = `
     <div class="rec scorebox">
@@ -2867,7 +2874,7 @@ function rankTableHTML(players, metric, nameOf, hideCells = () => false) {
   let rank = 0, prev;
   return `<table class="rank">
     <colgroup><col class="c-rk"><col class="c-pl"><col class="c-mv">${'<col class="c-rd">'.repeat(NCELL)}</colgroup>
-    <tr><th class="stk s1">#</th><th class="stk s2">${tt('player')}</th><th>${tt('mt_' + metric)}</th><th colspan="${NCELL}">${tt('colRecent')}</th></tr>
+    <tr><th class="stk s1">#</th><th class="stk s2">${tt('player')}</th><th>${mtL(metric)}</th><th colspan="${NCELL}">${tt('colRecent')}</th></tr>
     ${rows.map((p, i) => {
       if (p.v !== prev) { rank = i + 1; prev = p.v; }
       const mine = me && p.user_id === me.id, hide = hideCells(p);
@@ -2889,7 +2896,7 @@ function rankOf(players, metric, uidv) {
   const i = rows.findIndex(p => p.id === uidv); if (i < 0) return null;
   return rows.findIndex(p => p.v === rows[i].v) + 1;
 }
-const metricSelect = (cur, fn) => `<label>${tt('metric')}<select onchange="${fn}(this.value)">${rankKeys().map(k => `<option value="${k}" ${cur === k ? 'selected' : ''}>${tt('mt_' + k)}</option>`).join('')}</select></label>`;
+const metricSelect = (cur, fn) => `<label>${tt('metric')}<select onchange="${fn}(this.value)">${rankKeys().map(k => `<option value="${k}" ${cur === k ? 'selected' : ''}>${mtL(k)}</option>`).join('')}</select></label>`;
 
 /* =========================================================
    내 모임
@@ -3492,7 +3499,7 @@ function statTiles(L) {
   const recent = L.slice(-20), tile = (k, v) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`;
   return `<div class="tiles ftiles">
     ${tile(tt('st_avg'), recent.length ? (+RANK.avg.val(recent)).toFixed(1) : '-')}
-    ${tile(tt('st_hcp'), (() => { const o = recent.filter(s => s.official || s.kind === 'screen'); return o.length ? fmtHcp(RANK.hcp.val(o)) : '-'; })())}
+    ${tile(L.some(s => s.kind === 'screen') ? tt('mt_hcpS') : tt('st_hcp'), (() => { const o = recent.filter(s => s.official || s.kind === 'screen'); return o.length ? fmtHcp(RANK.hcp.val(o)) : '-'; })())}
     ${tile(tt('st_fw'), (() => { const v = RANK.fw.val(recent); return v == null ? '-' : RANK.fw.show(v); })())}
     ${tile(tt('st_gir'), (() => { const v = RANK.gir.val(recent); return v == null ? '-' : RANK.gir.show(v); })())}
     ${tile(tt('st_putts'), (() => { const v = RANK.putts.val(recent); return v == null ? '-' : RANK.putts.show(v); })())}
@@ -4673,7 +4680,7 @@ function vRecordsScreen() {
   const recent = pool.filter(x => !recState.sclub || x.course === recState.sclub).slice(-20);
   const pts = recent.map(x => ({ label: mmdd(x.date), tip: x.date + ' ' + x.course, v: x.strokes, cr: x.par }));
   const { hcp } = handicapOf(pts.map(p => p.v - p.cr));
-  const hcpY = hcp == null ? null : mean(pts.map(p => p.cr)) + hcp;
+  const hcpY = hcp == null ? null : mean(pts.map(p => p.cr)) + hcp, hcpL = tt('mt_hcpS');
   const bestV = pts.length ? Math.min(...pts.map(p => p.v)) : null;
   const scoreSec = `
     <div class="rec scorebox">
@@ -4683,8 +4690,8 @@ function vRecordsScreen() {
           ${clubs.map(c => `<option value="${esc(c)}" ${c === recState.sclub ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
         <span class="hint" style="margin:0">${tt('recentN', pts.length)}</span>
       </div>
-      ${pts.length ? `<div class="legend"><span><i class="lg-avg"></i>${tt('avg')}</span><span><i class="lg-hcp"></i>${tt('hcp')}</span><span><i class="lg-best"></i>${tt('best')}</span></div>
-      ${trendChart(pts, { fmt: fmt0, best: true, hcp: { y: hcpY, v: hcp }, W: isMobile() ? 340 : 840, H: isMobile() ? 230 : 250 })}
+      ${pts.length ? `<div class="legend"><span><i class="lg-avg"></i>${tt('avg')}</span><span><i class="lg-hcp"></i>${hcpL}</span><span><i class="lg-best"></i>${tt('best')}</span></div>
+      ${trendChart(pts, { fmt: fmt0, best: true, hcp: { y: hcpY, v: hcp, l: hcpL }, W: isMobile() ? 340 : 840, H: isMobile() ? 230 : 250 })}
       <div class="vals">${[...pts].reverse().map(p => `<span class="${p.v === bestV ? 'best' : ''}">${esc(p.label)} <b>${p.v}</b></span>`).join('')}</div>`
       : `<div class="note">${tt('noRec')}</div>`}
     </div>`;
@@ -4783,6 +4790,12 @@ function vGuide(arg) {
         ${nav}`;
     }
   }
+  if (C && C[2].length === 1 && C[2][0][0] === C[0]) {
+    const x = C[2][0];
+    return `<div class="row back"><button class="btn ghost sm" onclick="go('guide')">← ${tt('guideH')}</button></div>
+      <h2 class="gd-h"><span class="gd-no num">${esc(x[0])}</span>${esc(gSubT(x))}</h2>
+      <div class="gd-img"><img src="guide/${esc(x[0])}.webp" alt="${esc(x[0] + ' ' + x[1])}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('err')"><div class="empty gd-err">${esc(tt('guideErr'))}</div></div>`;
+  }
   if (C) {
     return `<div class="row back"><button class="btn ghost sm" onclick="go('guide')">← ${tt('guideH')}</button></div>
       <h2>${esc(C[0] + '. ' + gL(C[1]))}</h2>
@@ -4790,7 +4803,7 @@ function vGuide(arg) {
   }
   return `<div class="row back"><button class="btn ghost sm" onclick="go('menu')">← ${tt('backHome')}</button></div>
     <h2>${tt('guideH')}</h2>${lang === 'en' ? `<p class="hint">${tt('guideKoOnly')}</p>` : ''}
-    <div class="card gd-list">${GUIDE.map(g => `<div class="gd-i tap" onclick="go('guide','${g[0]}')"><span class="gd-no num">${g[0]}</span><span class="gd-t"><b>${esc(gL(g[1]))}</b></span><span class="gd-cnt">${tt('guideN', g[2].length)}</span><span class="gd-arr">›</span></div>`).join('')}</div>`;
+    <div class="card gd-list">${GUIDE.map(g => `<div class="gd-i tap" onclick="go('guide','${g[0]}')"><span class="gd-no num">${g[0]}</span><span class="gd-t"><b>${esc(gL(g[1]))}</b></span>${g[2].length > 1 ? `<span class="gd-cnt">${tt('guideN', g[2].length)}</span>` : ''}<span class="gd-arr">›</span></div>`).join('')}</div>`;
 }
 Object.assign(I18N.ko, {   // v2.0.3
   guideH: '사용 설명서', guideSub: '처음이라면', guideN: '{0}개', guideErr: '그림을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.', guideKoOnly: '',
@@ -5350,8 +5363,7 @@ function homeRecHTML(done, stat) {
   // 필드
   const fs = done.map(r => roundTotals(r).strokes);
   const f5 = fs.slice(-5);
-  const offs = done.filter(r => r.cards.length === 2 && isOfficialRound(r)).slice(-20).map(r => { const t = roundTotals(r); return t.strokes - t.rating; });
-  const hcp = handicapOf(offs).hcp;
+  const hcp = whsMine().hcp;
   // 스크린 (내 기록 + 약속 기록)
   let sc = [];
   try { sc = myScreens().filter(S => S && S.date && Number.isFinite(+S.strokes) && +S.strokes > 0).sort((a, b) => String(a.date).localeCompare(String(b.date))); } catch (e) { sc = []; }
@@ -5362,6 +5374,215 @@ function homeRecHTML(done, stat) {
 }
 Object.assign(I18N.ko, { hrMonth:'이번 달', hrAvg5:'최근 5회' });
 Object.assign(I18N.en, { hrMonth:'This month', hrAvg5:'Last 5 avg' });
+
+
+/* ===== v2.2 Golf.MOIM 핸디캡 (WHS 방식) ===== */
+// 대상: 공식 골프장 18홀을 다 친 필드 라운드. 날짜 순서대로 하나씩 계산 (홀 상한에 그 전 핸디캡이 필요해서)
+const WHS_T = [null, null, null, [1, -2], [1, -1], [1, 0], [2, -1], [2, 0], [2, 0], [3, 0], [3, 0], [3, 0], [4, 0], [4, 0], [4, 0], [5, 0], [5, 0], [6, 0], [6, 0], [7, 0]];
+const whsN = n => n >= 20 ? 8 : n >= 3 ? WHS_T[n][0] : 0;
+const whsR1 = v => { const x = Math.round(v * 10) / 10; return x === 0 ? 0 : x; };
+const whsTee = r => (r.cards[0] && (r.cards[0].snap?.tee || r.cards[0].tee)) || 'W';
+function whsSlope(r) {
+  const tee = whsTee(r), okS = v => Number.isFinite(v) && v >= 55 && v <= 155;
+  const s = r.cards.map(c => +(NINES[c.courseId]?.tees?.[tee]?.sl));
+  if (s.length === 2 && s.every(okS)) return Math.round((s[0] + s[1]) / 2);
+  const ids = r.cards.map(c => c.courseId);
+  const cb = COMBOS.find(c => (c.front === ids[0] && c.back === ids[1]) || (c.front === ids[1] && c.back === ids[0]));
+  const v = +(cb?.tees?.[tee]?.sl);
+  return okS(v) ? Math.round(v) : 113;
+}
+// 홀 순서: 파 큰 홀 → (둘 다 거리가 있으면) 긴 홀 → 홀 번호
+function whsHoles(r) {
+  const H = [];
+  r.cards.forEach((c, ci) => c.snap.holes.forEach((h, i) => {
+    const d = +h.dist, yd = unitOf(c.snap) === 'yd';
+    H.push({ par: +h.par || 4, d: d > 0 ? (yd ? d * 0.9144 : d) : null, no: ci * 9 + i, s: c.holes[i]?.score });
+  }));
+  H.slice().sort((a, b) => b.par - a.par || (a.d != null && b.d != null ? b.d - a.d : 0) || a.no - b.no).forEach((h, k) => { h.rank = k; });
+  return H;
+}
+function whsAGS(H, ch) {
+  const n = H.length;
+  return H.reduce((a, h) => {
+    let cap;
+    if (ch == null) cap = h.par + 5;
+    else if (ch >= 0) cap = h.par + 2 + Math.floor(ch / n) + (h.rank < ch % n ? 1 : 0);
+    else { const p = -ch; cap = h.par + 2 - Math.floor(p / n) - (h.rank >= n - p % n ? 1 : 0); }
+    return a + Math.min(h.par + h.s, cap);
+  }, 0);
+}
+function whsHiOf(eff) {
+  const n = eff.length; if (n < 3) return null;
+  const [k, adj] = n >= 20 ? [8, 0] : WHS_T[n];
+  const low = eff.slice().sort((x, y) => x - y).slice(0, k);
+  return Math.min(54, whsR1(mean(low) + adj));
+}
+const whsEligible = r => !!(r && r.date && r.cards && r.cards.length === 2 && r.cards.every(c => c.snap && c.snap.holes && c.snap.holes.length === 9 && c.holes.length === 9) && r.cards.every(cardDone) && isOfficialRound(r));
+const whsDayMinus = (d, n) => { const x = new Date(d + 'T00:00:00Z'); if (isNaN(x)) return ''; x.setUTCDate(x.getUTCDate() - n); return x.toISOString().slice(0, 10); };
+function whsOf(rounds) {
+  const L = rounds.map((r, i) => [r, i]).filter(x => whsEligible(x[0])).sort((a, b) => a[0].date.localeCompare(b[0].date) || a[1] - b[1]).map(x => x[0]);
+  const rows = [], eff = []; let hi = null;
+  L.forEach(r => {
+    const t = roundTotals(r), cr = +t.rating, par = t.par, sl = whsSlope(r);
+    if (!Number.isFinite(cr) || cr <= 0) return;
+    const ch = hi == null ? null : Math.round(hi * sl / 113 + (cr - par));
+    const ags = whsAGS(whsHoles(r), ch);
+    const diff = whsR1((ags - cr) * 113 / sl);
+    eff.push(diff);
+    let esr = 0;
+    if (hi != null) { esr = diff <= hi - 10 ? 2 : diff <= hi - 7 ? 1 : 0; if (esr) for (let j = Math.max(0, eff.length - 20); j < eff.length; j++) eff[j] = whsR1(eff[j] - esr); }
+    let calc = whsHiOf(eff.slice(-20));
+    if (calc != null && eff.length >= 20) {
+      const lim = whsDayMinus(r.date, 365), lows = rows.filter(x => x.hi != null && x.date >= lim).map(x => x.hi);
+      if (lows.length) {
+        const low = Math.min(...lows);
+        if (calc - low > 3) calc = whsR1(low + 3 + (calc - low - 3) / 2);
+        calc = Math.min(calc, whsR1(low + 5));
+      }
+    }
+    hi = calc;
+    rows.push({ id: r.id, date: r.date, diff, ags, cr, par, sl, ch, esr, hi });
+  });
+  return { hcp: hi, rows, n: rows.length };
+}
+const whsMine = () => whsOf(allMyRounds());
+// 골프 표기: 0보다 낮으면 앞에 + (플러스 핸디캡)
+function fmtHcpV(v) { if (v == null || v === '' || !Number.isFinite(+v)) return '-'; const x = whsR1(+v); return (x < 0 ? '+' : '') + Math.abs(x).toFixed(1); }
+
+// 랭킹: 필드는 각자 앱이 저장한 라운드별 핸디캡(hidx) 중 가장 최근 값. 아직 저장 전이면 옛 방식(3라운드부터)
+// 스크린은 옛 방식 그대로 ("스크린 핸디캡")
+RANK.hcp = {
+  asc: true,
+  pick: L => L.filter(s => s.official || s.kind === 'screen'),
+  val: L => {
+    const F = L.filter(s => s.kind !== 'screen');
+    if (!F.length) return L.length ? handicapOf(L.map(toPar)).hcp : null;
+    const last = F[F.length - 1];
+    if (last.diff != null || last.hidx != null) return last.hidx == null ? null : +last.hidx;
+    return F.length >= 3 ? handicapOf(F.map(toPar)).hcp : null;
+  },
+  show: v => fmtHcp(v), cell: s => s.strokes,
+  hl: L => {
+    const F = L.filter(s => s.kind !== 'screen');
+    if (!F.length) return handicapOf(L.map(toPar)).used;
+    const last = F[F.length - 1];
+    if (last.diff == null && last.hidx == null) return F.length >= 3 ? handicapOf(L.map(toPar)).used : [];
+    if (last.hidx == null) return [];
+    const D = L.map((s, i) => [s, i]).filter(x => x[0].kind !== 'screen' && x[0].diff != null).slice(-20);
+    return D.sort((a, b) => +a[0].diff - +b[0].diff).slice(0, whsN(D.length)).map(x => x[1]);
+  },
+};
+const mtL = k => k === 'hcp' && rankKind === 'screen' ? tt('mt_hcpS') : tt('mt_' + k);
+const msL = k => k === 'hcp' && rankKind === 'screen' ? tt('ms_hcpS') : tt('ms_' + k);
+
+// 라운드별 디퍼런셜·핸디캡을 서버 요약(round_summaries)에 저장 → 랭킹이 내 통계와 같은 숫자
+let whsSent = {}, whsTimer = null, whsBusy = false;
+function whsPushSoon() { clearTimeout(whsTimer); whsTimer = setTimeout(() => whsPush().catch(e => console.error(e)), 600); }
+async function whsPush() {
+  if (!CLOUD || !me || whsBusy) return;
+  if (!Object.keys(NINES).length || !OFFICIAL_IDS || !OFFICIAL_IDS.size) return;   // 골프장 정보가 없으면 계산하지 않음
+  const W = whsMine(), by = {};
+  W.rows.forEach(x => { by[x.id] = x; });
+  const out = [];
+  allMyRounds().forEach(r => {
+    if (!r || !r.id || r._screen) return;
+    const x = by[r.id], d = x ? x.diff : null, h = x ? x.hi : null, key = (d ?? '') + '|' + (h ?? '');
+    if (whsSent[r.id] === key) return;
+    if (!x && whsSent[r.id] === undefined && !isFull(r)) return;
+    out.push({ id: String(r.id).slice(0, 80), d, h, key });
+  });
+  if (!out.length) return;
+  whsBusy = true;
+  try {
+    for (let i = 0; i < out.length; i += 500) {
+      const part = out.slice(i, i + 500);
+      const n = await q(sb.rpc('set_my_whs', { p: part.map(o => ({ id: o.id, d: o.d, h: o.h })) }));
+      part.forEach(o => { whsSent[o.id] = o.key; });
+      if (n) rankStale();
+    }
+  } finally { whsBusy = false; }
+}
+(function () {
+  const ss = window.syncSummaries;
+  if (typeof ss === 'function') window.syncSummaries = async function () { const r = await ss.apply(this, arguments); whsPushSoon(); return r; };
+  const le = window.loadMyEventRounds;
+  if (typeof le === 'function') window.loadMyEventRounds = async function () { const r = await le.apply(this, arguments); whsPushSoon(); return r; };
+})();
+
+/* ===== v2.2 회원 탈퇴: 닉네임 · 이메일 · 비밀번호를 직접 입력 ===== */
+function delAccForm() {
+  return new Promise(res => {
+    const el = document.createElement('div'); el.className = 'mdl';
+    el.innerHTML = `<div class="mdl-bg"></div><form class="mdl-box del-box" role="dialog" aria-modal="true" autocomplete="off">
+      <p class="del-t"></p><div class="del-w"></div>
+      <label class="del-l"><span></span><input class="mdl-in" name="h" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label class="del-l"><span></span><input class="mdl-in" name="e" type="email" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label class="del-l"><span></span><input class="mdl-in" name="p" type="password" maxlength="200" autocomplete="current-password"></label>
+      <div class="del-err" role="alert"></div>
+      <div class="mdl-f"><button type="button" class="btn ghost mdl-no"></button><button type="submit" class="btn danger-solid mdl-ok"></button></div></form>`;
+    el.querySelector('.del-t').textContent = tt('delTitle');
+    el.querySelector('.del-w').textContent = tt('deleteAccountQ');
+    const labs = el.querySelectorAll('.del-l span'); labs[0].textContent = tt('delNick'); labs[1].textContent = tt('delEmail'); labs[2].textContent = tt('delPw');
+    el.querySelector('.mdl-no').textContent = tt('cancel'); el.querySelector('.mdl-ok').textContent = tt('deleteAccount');
+    const f = el.querySelector('form'), errEl = el.querySelector('.del-err'), okB = el.querySelector('.mdl-ok');
+    const close = v => { el.remove(); res(v); };
+    const err = m => { errEl.textContent = m || ''; };
+    f.onsubmit = async ev => {
+      ev.preventDefault(); if (okB.disabled) return;
+      const h = f.h.value.trim(), e = f.e.value.trim(), p = f.p.value;
+      if (!h || !e || !p) return err(tt('delFill'));
+      if (h !== String(me.handle || '').trim()) return err(tt('delBadNick'));
+      if (e.toLowerCase() !== String(me.email || '').trim().toLowerCase()) return err(tt('delBadEmail'));
+      okB.disabled = true; err(tt('delChecking'));
+      try {
+        // 따로 만든 확인용 연결로 비밀번호만 확인 (지금 로그인 상태는 건드리지 않음)
+        const chk = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'gm-del-check' } });
+        const r = await chk.auth.signInWithPassword({ email: me.email, password: p });
+        try { if (r.data?.session) await chk.auth.signOut({ scope: 'local' }); } catch (x) {}
+        if (r.error || !r.data?.user || r.data.user.id !== me.id) { okB.disabled = false; f.p.value = ''; f.p.focus(); return err(r.error && errKind(r.error) === 'net' ? tt('offline') : tt('delBadPw')); }
+      } catch (x) { okB.disabled = false; return err(errKind(x) === 'net' ? tt('offline') : tt('delBadPw')); }
+      close(true);
+    };
+    el.querySelector('.mdl-no').onclick = () => close(false); el.querySelector('.mdl-bg').onclick = () => close(false);
+    el.addEventListener('keydown', ev => { if (ev.key === 'Escape') close(false); });
+    document.body.appendChild(el); f.h.focus();
+  });
+}
+async function deleteAccount() {
+  if (!me) return;
+  if (!await delAccForm()) return;
+  if (!await ask(tt('deleteAccountQ2'), true)) return;
+  try {
+    await q(sb.rpc('delete_my_account'));
+    dirty = false; clearTimeout(saveTimer);
+    try { await sb.auth.signOut(); } catch (e) {}
+    alert(tt('deleted')); go('menu');
+  } catch (e) { fail(e); }
+}
+
+/* ===== v2.2 사용 설명서 8번 (소분류 없이 그림 1장) ===== */
+GUIDE.push(['8', ['Golf.MOIM 핸디캡 계산 방식', 'How the Golf.MOIM handicap works'], [['8', 'Golf.MOIM 핸디캡 계산 방식', 'How the Golf.MOIM handicap works']]]);
+
+Object.assign(I18N.ko, {   // v2.2
+  hcpNote: 'Golf.MOIM 핸디캡은 세계 핸디캡 시스템(WHS) 방식으로 계산해요. 공식 골프장 18홀 라운드만 쓰고, 3라운드부터 나와요. 협회 공식 핸디캡과는 다를 수 있어요. 자세한 계산은 사용 설명서 8번에 있어요.',
+  groupRankInfo: '평균은 모든 약속, 핸디캡은 각자의 Golf.MOIM 핸디캡(공식 골프장 18홀, 3라운드부터)이에요. 최근 20라운드 기준이에요.',
+  officialHint: '대한골프협회 코스레이팅이 있는 공식 골프장이에요. Golf.MOIM 핸디캡은 공식 골프장 라운드만으로 계산해요.',
+  st_hcp: 'Golf.MOIM 핸디캡', mt_hcpS: '스크린 핸디캡', ms_hcpS: '스크린 핸디캡',
+  delTitle: '회원 탈퇴', delNick: '닉네임', delEmail: '아이디 (이메일)', delPw: '비밀번호',
+  delFill: '닉네임, 아이디, 비밀번호를 모두 입력해 주세요.', delBadNick: '닉네임이 맞지 않아요.', delBadEmail: '아이디(이메일)가 맞지 않아요.',
+  delBadPw: '비밀번호가 맞지 않아요.', delChecking: '확인하는 중…',
+  deleteAccountQ: '탈퇴하면 내 기록과 내가 모임장인 모임이 모두 지워지고 되돌릴 수 없어요. 확인을 위해 아래 정보를 입력해 주세요.',
+});
+Object.assign(I18N.en, {   // v2.2
+  hcpNote: 'The Golf.MOIM handicap follows the World Handicap System (WHS) method using full 18-hole rounds at official courses, shown from 3 rounds. It may differ from an official association handicap.',
+  groupRankInfo: 'Averages use all tee times; handicap is each player\'s Golf.MOIM handicap (official 18-hole rounds, from 3 rounds). Last 20 rounds.',
+  officialHint: 'Official courses with a Korea Golf Association course rating. The Golf.MOIM handicap uses official-course rounds only.',
+  st_hcp: 'Golf.MOIM handicap', mt_hcpS: 'Screen handicap', ms_hcpS: 'Scr hcp',
+  delTitle: 'Delete account', delNick: 'Nickname', delEmail: 'ID (email)', delPw: 'Password',
+  delFill: 'Please enter your nickname, ID and password.', delBadNick: "The nickname doesn't match.", delBadEmail: "The ID (email) doesn't match.",
+  delBadPw: 'Wrong password.', delChecking: 'Checking…',
+  deleteAccountQ: 'Your rounds and the groups you organize will be deleted for good. To confirm, enter the details below.',
+});
 
 </script>
 </body>
